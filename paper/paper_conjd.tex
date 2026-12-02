@@ -49,8 +49,8 @@
 \title[Unbalanced Tournament Detectors for Harborth's Conjecture]{%
   Unbalanced Tournament Detectors for Harborth's Conjecture:\\
   Complete Zero-SAT Resolution of Conjecture~D for All $e_2 \le 2$ ($N \ge 5$),\\
-  $e_2 = 3$ ($N \le 17$), and Complete Closure of All $N \le 15$\\
-  (Including the First $e_2 = 4$ Cases $N = 14$, $(7, 4)$ and $N = 15$, $(8, 4)$)%
+  $e_2 = 3$ ($N \le 20$), Complete Closure of All $N \le 15$,\\
+  and Higher Unbalanced Boxes Including $N = 17, (10, 4)$ and $N = 18, (10, 5)$%
 }
 
 \author{Thomas Schulze}
@@ -69,11 +69,11 @@ on rectangular bidegree boxes $\Pbox_{e_1, e_2} \subset \F_2(w_1, \dots, w_N)[X,
 We establish four main results over $\F_2(w_1, \dots, w_N)$ (each lifting immediately to generic non-degeneracy over $\Q(w_1, \dots, w_N)$), completely without SAT solvers:
 \begin{enumerate}
   \item \emph{Complete pure-mathematics resolution for $\min(e_1, e_2) \le 2$ and all $N \ge 5$} (Theorem~\ref{thm:main-e2}): for every $N \ge 5$, every $e_1, e_2 \ge 0$ with $e_1 + e_2 = N - 3$ and $\min(e_1, e_2) \le 2$ (or $|e_1 - e_2| \le 2$), and every $N$-vertex tournament $L$, $\Bform_{N, L}$ is non-degenerate on $\Pbox_{e_1, e_2}$. The proof uses zero computer assistance across all four residue classes $N \equiv 0, 1, 2, 3 \pmod 4$, combining diagonal reduction, exact Seidel-switching invariance, an exact matroid-union characterization of coalesced moment matrices, a $g$-$4$-cycle parity theorem over $\F_2$, and a shifted Schur--Vandermonde determinant identity.
-  \item \emph{Complete zero-SAT resolution for $\min(e_1, e_2) = 3$ and all $N \le 17$} (Theorem~\ref{thm:main-e3}): non-degeneracy of $\Bform_{N, L}$ on $\Pbox_{N - 6, 3}$ for every $N \in \{12, 13, 14, 15, 16, 17\}$ and every $N$-tournament $L$. The proofs for $N = 12$ and $N = 13$ are $100\%$ pure mathematics; for $N \in \{14, 15, 16, 17\}$ they combine exact peel/coalesce, telescoping odd-$N$ borders, dual-engine $(2, 2)$ zero-$\delta$ factorizations, and Edmonds matroid-union packings with exact exceptional-class classifications ($T_4[C_3^4]$, $T_5[C_3^4, T_2]$, $T_5[C_3^5]$, $T_6[C_3^5, T_1]$, and the exact four $H_9$-free classes at $N = 17$) and explicit $\F_{16}$/$\F_{32}$ evaluation witnesses with full matrix-inverse checks.
-  \item \emph{First two $e_2 = 4$ theorems: complete zero-SAT closure of $N = 14$, $(7, 4)$ and $N = 15$, $(8, 4)$} (Theorem~\ref{thm:main-e4}): non-degeneracy of $\Bform_{14, L}$ on $\Pbox_{7, 4}$ for every $14$-tournament $L$ (with \emph{zero} exceptional switching classes, via a three-scale simultaneous $(1, 1)$ coalescing factorization annihilating $D_{12}$ at $O(s^2)$, an exact $4$-case residue criterion, and a Burnside-verified $121$-orbit elimination under $G = \F_2^3 \rtimes S_4$), and non-degeneracy of $\Bform_{15, L}$ on $\Pbox_{8, 4}$ for every $15$-tournament $L$ (via an exact $1$-coalesce + $1$-peel reduction $N = 15 \to 12$ reusing the $N = 15$ unique-exception lemma and a single explicit $\F_{16}$ inverse witness $B \cdot B^{-1} = I_{32}$ for $T_5[C_3^5]$).
-  \item \emph{Complete closure of all $N \le 15$ and crossing-number consequences} (Corollary~\ref{cor:main-iocr}): building self-containedly on the characteristic-$2$ crossing-parity pairing and balanced local detector of Schaefer and \v{S}tefankovi\v{c} (2026, Lemma~3.1, Corollary~3.1, and Theorem~3), we obtain the full algebraic lower bound $\iocr(K_{l, m, N}) \ge \dim S(l, m, N)$ for \emph{every} $1 \le N \le 15$ and \emph{all} $l, m \ge 1$, for all $N \ge 7$ with $l \in \{1, \dots, 4, N - 5, \dots, N - 1\} \cup \Z_{\ge N}$ (plus $l = 5$ for odd $N \ge 7$) and all $m \ge 1$, and upgraded ranges at $N = 16$ ($l \notin \{5, 6, 7, 8\}$) and $N = 17$ ($l \notin \{6, 7, 8, 9\}$).
+  \item \emph{Complete zero-SAT resolution for $\min(e_1, e_2) = 3$ and all $N \le 20$} (Theorem~\ref{thm:main-e3}): non-degeneracy of $\Bform_{N, L}$ on $\Pbox_{N - 6, 3}$ for every $N \in \{12, 13, 14, 15, 16, 17, 18, 19, 20\}$ and every $N$-tournament $L$. The proofs for $N = 12$ and $N = 13$ are $100\%$ pure mathematics; for $N \in \{14, \dots, 20\}$ they combine exact peel/coalesce, telescoping odd-$N$ borders, dual-engine $(2, 2)$ zero-$\delta$ factorizations, and Edmonds matroid-union packings ($M_{\mathrm{aff}}(\F_2^3)^{\vee 3}$, $M_{\mathrm{aff}}^{\vee 3} \vee M_{T_{k_0}}$, and $M_{\mathrm{aff}(\F_2^4)}^{\vee 2} \vee M_{\mathrm{aff}(\F_2^3)}$) with exhaustive zero-SAT boundary classifications and direct every-leaf $\F_{16}$/$\F_{32}$ matrix-inverse certifications (including $403/403$ $I_{36}$ at $N = 18$, $166/166$ $I_{40}$ with zero Case-2 leaves at $N = 19$, and $20{,}844/20{,}844$ $I_{42}$ at $N = 20$).
+  \item \emph{Higher unbalanced boxes ($e_2 \in \{4, 5\}$): zero-SAT closure of $N = 14, (7, 4)$, $N = 15, (8, 4)$, $N = 17, (10, 4)$, and the first unbalanced $e_2 = 5$ case $N = 18, (10, 5)$} (Theorem~\ref{thm:main-e4}): covering $N = 14, (7, 4)$ (zero exceptions, 121 $G$-orbits), $N = 15, (8, 4)$ (``1-coalesce + 1-peel'' $15 \to 12$, single $\F_{16}$ witness $I_{32}$), $N = 17, (10, 4)$ (zero-peel ``2-coalesce'' $17 \to 14$ onto $H_8$ and $B^{(3)}_{14}|_{\Pbox_{7, 2}}$, direct every-leaf $2{,}529/2{,}529$ $\F_{32}$ $I_{40}$ certs), and $N = 18, (10, 5)$ (two-scale ``1-coalesce + 1-peel'' $18 \to 15$ onto $H_9$ and $B^{(3)}_{15}|_{\Pbox_{7, 3}}$, direct every-leaf $3{,}086/3{,}086$ $\F_{32}$ $I_{50}$ certs).
+  \item \emph{Complete closure of all $N \le 15$, upgraded $N = 16\text{--}20$ coverage, and crossing-number consequences} (Corollary~\ref{cor:main-iocr}): building self-containedly on the characteristic-$2$ crossing-parity pairing and balanced local detector of Schaefer and \v{S}tefankovi\v{c} (2026, Lemma~3.1, Corollary~3.1, and Theorem~3), we obtain the full algebraic lower bound $\iocr(K_{l, m, N}) \ge \dim S(l, m, N)$ for \emph{every} $1 \le N \le 15$ and \emph{all} $l, m \ge 1$; for all $N \ge 7$ with $l \in \{1, \dots, 4, N - 5, \dots, N - 1\} \cup \Z_{\ge N}$ (plus $l = 5$ for odd $N \ge 7$); and upgraded ranges at $N = 16$ ($l \notin \{5, 6, 7, 8\}$), $N = 17$ ($l \notin \{6, 7\}$, $7/8$ boxes closed), $N = 18$ ($l \notin \{5, 6, 8, 9, 10\}$, $6/8$ boxes closed), $N = 19$ ($l \notin \{6, \dots, 11\}$, $6/9$ boxes closed), and $N = 20$ ($l \notin \{5, \dots, 12\}$, $5/9$ boxes closed).
 \end{enumerate}
-Every computational step is verified from scratch by eight self-contained pure-Python standard-library scripts (zero SAT solvers, zero third-party packages, zero \texttt{assert} statements).
+Every computational step is verified from scratch by thirteen self-contained pure-Python standard-library scripts (zero SAT solvers, zero third-party packages, zero \texttt{assert} statements).
 \end{abstract}
 
 \maketitle
@@ -134,31 +134,36 @@ Both $B^{(3)}_{N, L}|_{\Pbox_{e_1 - 1, e_2 - 1}}$ and $\mathcal{N}_{N, L}$ enjoy
 For every integer $N \ge 5$, every pair of integers $e_1, e_2 \ge 0$ with $e_1 + e_2 = N - 3$ satisfying either $\min(e_1, e_2) \le 2$ or $|e_1 - e_2| \le 2$, and every tournament $L$ on $N$ vertices, the bilinear form $\Bform_{N, L}$ is non-degenerate on $\Pbox_{e_1, e_2}$ over $\F_2(w_1, \dots, w_N)$ (and hence generically non-degenerate over $\Q(w_1, \dots, w_N)$). The proof is $100\%$ pure mathematics with zero computer assistance.
 \end{theorem}
 
-\begin{theorem}[Complete Zero-SAT Resolution for $e_2 = 3$ and All $N \le 17$]
+\begin{theorem}[Complete Zero-SAT Resolution for $e_2 = 3$ and All $N \le 20$]
 \label{thm:main-e3}
-For every integer $N \in \{12, 13, 14, 15, 16, 17\}$ (and, via Theorem~\ref{thm:main-e2}, for every $6 \le N \le 17$) and every tournament $L$ on $N$ vertices, the bilinear form $\Bform_{N, L}$ is non-degenerate on $\Pbox_{N - 6, 3}$ (and symmetrically $\Pbox_{3, N - 6}$) over $\F_2(w_1, \dots, w_N)$ (and generically over $\Q(w_1, \dots, w_N)$):
+For every integer $N \in \{12, 13, 14, 15, 16, 17, 18, 19, 20\}$ (and, via Theorem~\ref{thm:main-e2}, for every $6 \le N \le 20$) and every tournament $L$ on $N$ vertices, the bilinear form $\Bform_{N, L}$ is non-degenerate on $\Pbox_{N - 6, 3}$ (and symmetrically $\Pbox_{3, N - 6}$) over $\F_2(w_1, \dots, w_N)$ (and generically over $\Q(w_1, \dots, w_N)$):
 \begin{itemize}
   \item $N = 12, (6, 3)$ and $N = 13, (7, 3)$ are proved by $100\%$ pure mathematics (unique exception $T_4[C_3^4]$ at $N = 12$, closed analytically; zero exceptions at $N = 13$).
   \item $N = 14, (8, 3)$ is proved by a pure-mathematics unique-exception classification ($T_5[C_3^4, T_2]$) plus a single explicit $\F_{16}$ evaluation witness ($B \cdot B^{-1} = I_{24}$).
-  \item $N = 15, (9, 3)$ and $N = 16, (10, 3)$ are proved by exact algebraic factorizations (zero-peel $2$-coalescing with telescoping border at $N = 15$; dual-engine `2-coalesce + 1-peel' and zero-$\delta$ `(2, 2)` $2$-target at $N = 16$), zero-SAT finite exhaustive checks classifying the unique exceptions $T_5[C_3^5]$ and $T_6[C_3^5, T_1]$, and single explicit $\F_{16}$ evaluation witnesses ($\mathcal{N} \cdot \mathcal{N}^{-1} = I_{28}$ and $B \cdot B^{-1} = I_{30}$).
-  \item $N = 17, (11, 3)$ is proved by an exact `2-coalesce + 1-peel' telescoping factorization onto $H_9$ and $B^{(3)}_{13}|_{\Pbox_{7, 1}}$, a pure-mathematics Edmonds `4 + 4 + 3 + 2 = 13` matroid-union packing criterion, a zero-SAT classification of all $H_9$-free $17$-tournaments into exactly four Seidel-switching classes ($E_1 = T_5[C_3^3, S_4, S_4]$, $E_2 = T_6[C_3^4, S_4, T_1]$, $E_3 = T_6[C_3^4, T_1, S_4] \sim E_2^{\mathrm{op}}$, $E_4 = T_6[C_3^5, T_2]$), and four explicit $\F_{32}$ evaluation witnesses ($\mathcal{N} \cdot \mathcal{N}^{-1} = I_{34}$).
+  \item $N = 15, (9, 3)$ and $N = 16, (10, 3)$ are proved by exact algebraic factorizations (zero-peel $2$-coalescing with telescoping border at $N = 15$; dual-engine `2-coalesce + 1-peel' and zero-$\delta$ $(2, 2)$ $2$-target at $N = 16$), zero-SAT finite exhaustive checks classifying the unique exceptions $T_5[C_3^5]$ and $T_6[C_3^5, T_1]$, and single explicit $\F_{16}$ evaluation witnesses ($\mathcal{N} \cdot \mathcal{N}^{-1} = I_{28}$ and $B \cdot B^{-1} = I_{30}$).
+  \item $N = 17, (11, 3)$ is proved by an exact `2-coalesce + 1-peel' telescoping factorization onto $H_9$ and $B^{(3)}_{13}|_{\Pbox_{7, 1}}$, a pure-mathematics Edmonds $4 + 4 + 3 + 2 = 13$ matroid-union packing criterion, a zero-SAT classification of all $H_9$-free $17$-tournaments into exactly four Seidel-switching classes ($E_1 = T_5[C_3^3, S_4, S_4]$, $E_2 = T_6[C_3^4, S_4, T_1]$, $E_3 = T_6[C_3^4, T_1, S_4] \sim E_2^{\mathrm{op}}$, $E_4 = T_6[C_3^5, T_2]$), and four explicit $\F_{32}$ evaluation witnesses ($\mathcal{N} \cdot \mathcal{N}^{-1} = I_{34}$).
+  \item $N = 18, (12, 3)$ is proved by an exact zero-peel `3-coalesce' factorization onto $H_9$ and $B^{(3)}_{14}|_{\Pbox_{8, 1}}$, an Edmonds $3$-affine-base criterion on $M_{\mathrm{aff}}(\F_2^3)^{\vee 3}$ ($321 / 1{,}012$ winning $G_{192}$-orbits), an exhaustive zero-SAT reduction from $N = 17, (11, 3)$ ($222$ Case-1 + $181$ Case-2 leaves across $145$ boundary orbits), and direct every-leaf $\F_{32}$ certification $B \cdot B^{-1} = I_{36}$ on all $403 / 403$ leaves.
+  \item $N = 19, (13, 3)$ is proved by a bordered $40 \times 40$ zero-peel `3-coalesce' telescoping factorization onto $H_{10}$ and $B^{(3)}_{15}|_{\Pbox_{9, 1}}$, an Edmonds $M_{\mathrm{aff}}^{\vee 3} \vee M_{T_{k_0}}$ criterion ($467 / 1{,}397$ winning $G_{192}$-orbits), an exhaustive reduction from $N = 18, (12, 3)$ yielding $166$ Case-1 leaves (from $61$ witness-verified canonical $18$-classes) and \emph{zero} Case-2 leaves across all $85$ boundary orbits, and direct every-leaf $\F_{32}$ certification $\mathcal{N} \cdot \mathcal{N}^{-1} = I_{40}$ on all $166 / 166$ leaves.
+  \item $N = 20, (14, 3)$ is proved by an unbordered $42 \times 42$ two-scale `3-coalesce + 1-peel' factorization onto $H_{11}$ and $B^{(3)}_{15}|_{\Pbox_{9, 1}}$, an Edmonds $M_{\mathrm{aff}(\F_2^4)}^{\vee 2} \vee M_{\mathrm{aff}(\F_2^3)}$ criterion ($B_1(5) + B_2(5) + B_3(4) + \{u_*\}$), an exhaustive reduction from $N = 19, (13, 3)$ yielding $3{,}621$ Case-1 leaves (from $9$ witness-verified canonical $19$-classes) and $17{,}223$ Case-2 leaves across all $829$ ranked $G_{192}$-orbits, and direct every-leaf $\F_{32}$ certification $B \cdot B^{-1} = I_{42}$ on all $20{,}844 / 20{,}844$ leaves.
 \end{itemize}
 \end{theorem}
 
-\begin{theorem}[First Two $e_2 = 4$ Theorems: Zero-SAT Closure of $N = 14, (7, 4)$ and $N = 15, (8, 4)$]
+\begin{theorem}[Higher Unbalanced Boxes ($e_2 \in \{4, 5\}$): Zero-SAT Closure of $N = 14, (7, 4)$, $N = 15, (8, 4)$, $N = 17, (10, 4)$, and $N = 18, (10, 5)$]
 \label{thm:main-e4}
 \leavevmode
 \begin{enumerate}
   \item[\textup{(a)}] For every tournament $L$ on $N = 14$ vertices, $\Bform_{14, L}$ is non-degenerate on $\Pbox_{7, 4}$ (and symmetrically $\Pbox_{4, 7}$) over $\F_2(w_1, \dots, w_{14})$ (and generically over $\Q(w_1, \dots, w_{14})$), via a zero-SAT proof with \emph{zero} exceptional switching classes.
-  \item[\textup{(b)}] For every tournament $L$ on $N = 15$ vertices, $\Bform_{15, L}$ is non-degenerate on $\Pbox_{8, 4}$ (and symmetrically $\Pbox_{4, 8}$) over $\F_2(w_1, \dots, w_{15})$ (and generically over $\Q(w_1, \dots, w_{15})$), via an exact `1-coalesce + 1-peel' reduction $N = 15 \to 12$ reusing the $N = 15$ unique-exception classification ($T_5[C_3^5]$) and a single explicit $\F_{16}$ inverse witness ($B \cdot B^{-1} = I_{32}$).
+  \item[\textup{(b)}] For every tournament $L$ on $N = 15$ vertices, $\Bform_{15, L}$ is non-degenerate on $\Pbox_{8, 4}$ (and symmetrically $\Pbox_{4, 8}$) over $\F_2(w_1, \dots, w_{15})$, via an exact `1-coalesce + 1-peel' reduction $N = 15 \to 12$ reusing the $N = 15$ unique-exception classification ($T_5[C_3^5]$) and a single explicit $\F_{16}$ inverse witness ($B \cdot B^{-1} = I_{32}$).
+  \item[\textup{(c)}] For every tournament $L$ on $N = 17$ vertices, $\Bform_{17, L}$ is non-degenerate on $\Pbox_{10, 4}$ (and symmetrically $\Pbox_{4, 10}$) over $\F_2(w_1, \dots, w_{17})$, via an exact zero-peel `2-coalesce' reduction $N = 17 \to 14$ onto $H_8$ and $B^{(3)}_{14}|_{\Pbox_{7, 2}}$, a $4$-rainbow-triple criterion ($12 / 47$ partitions), exhaustive reduction from $N = 15$ ($195$ Case-1 + $2{,}334$ Case-2 leaves across $6$ boundary partitions), and direct every-leaf $\F_{32}$ certification $B \cdot B^{-1} = I_{40}$ on all $2{,}529 / 2{,}529$ leaves.
+  \item[\textup{(d)}] \emph{First unbalanced $e_2 = 5$ theorem:} For every tournament $L$ on $N = 18$ vertices, $\Bform_{18, L}$ is non-degenerate on $\Pbox_{10, 5}$ (and symmetrically $\Pbox_{5, 10}$) over $\F_2(w_1, \dots, w_{18})$, via a two-scale `1-coalesce + 1-peel' reduction $N = 18 \to 15$ onto $H_9$ and $B^{(3)}_{15}|_{\Pbox_{7, 3}}$, a $U_3 + 4$-rainbow-triple criterion ($12 / 54$ partitions), exhaustive reduction from part~\textup{(c)} ($180$ Case-1 leaves from $28$ witness-verified canonical $17$-classes + $2{,}906$ Case-2 leaves across $4$ ranked boundary partitions), and direct every-leaf $\F_{32}$ certification $B \cdot B^{-1} = I_{50}$ on all $3{,}086 / 3{,}086$ leaves.
 \end{enumerate}
 \end{theorem}
 
-\begin{corollary}[Complete Closure of All $N \le 15$ and Crossing-Number Consequences]
+\begin{corollary}[Complete Closure of All $N \le 15$, Upgraded $N = 16\text{--}20$ Coverage, and Crossing-Number Consequences]
 \label{cor:main-iocr}
 \leavevmode
 \begin{enumerate}
-  \item[\textup{(a)}] \emph{Complete Conjecture~D for all $N \le 15$:} For every integer $3 \le N \le 15$, every pair of integers $e_1, e_2 \ge 0$ with $e_1 + e_2 = N - 3$, and every $N$-tournament $L$, $\Bform_{N, L}$ is non-degenerate on $\Pbox_{e_1, e_2}$ over $\F_2(w_1, \dots, w_N)$ (zero SAT).
+  \item[\textup{(a)}] \emph{Complete Conjecture~D for all $N \le 15$ and upgraded $N = 16\text{--}20$ boxes:} For every integer $3 \le N \le 15$, every pair of integers $e_1, e_2 \ge 0$ with $e_1 + e_2 = N - 3$, and every $N$-tournament $L$, $\Bform_{N, L}$ is non-degenerate on $\Pbox_{e_1, e_2}$ over $\F_2(w_1, \dots, w_N)$ (zero SAT). Furthermore, up to coordinate exchange $(e_1, e_2) \leftrightarrow (e_2, e_1)$, Conjecture~D is resolved for $5/7$ boxes at $N = 16$, $7/8$ boxes at $N = 17$ (only $(9, 5)$ open), $6/8$ boxes at $N = 18$ (only $(11, 4), (9, 6)$ open), $6/9$ boxes at $N = 19$ (only $(12, 4), (11, 5), (10, 6)$ open), and $5/9$ boxes at $N = 20$ (only $(13, 4), (12, 5), (11, 6), (10, 7)$ open).
   \item[\textup{(b)}] \emph{Crossing-number lower bounds:} Using the characteristic-$2$ crossing-parity pairing and balanced local detector of Schaefer and \v{S}tefankovi\v{c}~\textup{\cite[Lemma~3.1, Corollary~3.1, and Theorem~3]{SS}}, the tripartite polynomial space $S(l, m, N)$ constructed self-containedly in Section~\ref{sec:consequences} yields the full algebraic lower bound
   \[
     \iocr(K_{l, m, N}) \ge \dim S(l, m, N)
@@ -167,8 +172,11 @@ For every integer $N \in \{12, 13, 14, 15, 16, 17\}$ (and, via Theorem~\ref{thm:
   \begin{itemize}
     \item \textbf{every} $1 \le N \le 15$ and \textbf{all} integers $l, m \ge 1$;
     \item \textbf{every} $N \ge 7$, \textbf{all} $l \in \{1, 2, 3, 4\} \cup \{N - 5, N - 4, N - 3, N - 2, N - 1\} \cup \Z_{\ge N}$ (plus $l = 5$ for all odd $N \ge 7$), and \textbf{all} $m \ge 1$;
-    \item $N = 16$, all $l \in \Z_{\ge 1} \setminus \{5, 6, 7, 8\}$, and all $m \ge 1$ (only boxes $(9, 4)$ and $(8, 5)$ remain open at $N = 16$);
-    \item $N = 17$, all $l \in \Z_{\ge 1} \setminus \{6, 7, 8, 9\}$, and all $m \ge 1$ (only boxes $(10, 4)$ and $(9, 5)$ remain open at $N = 17$).
+    \item $N = 16$, all $l \in \Z_{\ge 1} \setminus \{5, 6, 7, 8\}$, and all $m \ge 1$;
+    \item $N = 17$, all $l \in \Z_{\ge 1} \setminus \{6, 7\}$, and all $m \ge 1$ (newly closing $l \in \{8, 9\}$);
+    \item $N = 18$, all $l \in \Z_{\ge 1} \setminus \{5, 6, 8, 9, 10\}$, and all $m \ge 1$ (newly closing $l \in \{7, 11, 12\}$);
+    \item $N = 19$, all $l \in \Z_{\ge 1} \setminus \{6, 7, 8, 9, 10, 11\}$, and all $m \ge 1$ (newly closing $l \in \{12, 13\}$);
+    \item $N = 20$, all $l \in \Z_{\ge 1} \setminus \{5, 6, 7, 8, 9, 10, 11, 12\}$, and all $m \ge 1$ (newly closing $l \in \{13, 14\}$).
   \end{itemize}
 \end{enumerate}
 \end{corollary}
@@ -625,7 +633,7 @@ where $A_j := \det[H^{(j)}_{R'} \mid h^{(j)}]$ appends $h^{(j)}_r := \sum_{x \in
 \smallskip\noindent\emph{Step 4 ($t \to \infty$ scaling on $B'_1$).}
 Scale $w_y \mapsto t w_y$ for $y \in B'_1$ ($\Pi_1 := \prod_{y \in B'_1} w_y$, $t \to \infty$). On $A_j$, multiplying rows $0 \le r \le s$ by $t^{s + 1}$ and $r = s + 1 + r'$ ($0 \le r' \le s - 1$) by $t^{s - r'}$ (exponent $E_A(s) = (s + 1)^2 + s(s + 1)/2$) gives block upper-triangular limit $\lim_{t \to \infty} t^{E_A(s)} A_j = \Pi_1^{-(s + 1)} V(B_3)^{-1} V(B'_1)^{-1} \varepsilon_j$ (where $\varepsilon_2 = 1$). On $D_j$, multiplying rows $0 \le r \le s$ by $t^{s + 1}$ and $r = s + 1 + r'$ ($0 \le r' \le s - 2$) by $t^{s - r'}$ (exponent $E_D(s) = (s + 1)^2 + (s - 1)(s + 2)/2$) kills the bottom-left $(s - 1) \times s$ block and yields $\lim_{t \to \infty} t^{E_D(s)} D_j = \det L_D^{(j)}$, where the top-right row $r = s$ equals $\Pi_1^{-1}\sum_{x \in T_a^{(j)} \cap B_3} \lambda_x^{(B_3)} w_x^{s + 1} + \sum_{y \in T_a^{(j)} \cap B'_1} \lambda_y^{(B'_1)} w_y^{-1}$.
 
-\smallskip\noindent\emph{Step 5 ($w_{x_*} = \zeta \to \infty$ killshot via Lemma~\ref{lem:schur-vand}).}
+\smallskip\noindent\emph{Step 5 ($w_{x_*} = \zeta \to \infty$ nonvanishing conclusion via Lemma~\ref{lem:schur-vand}).}
 Choose $x_* \in B_3$ in $\supp(c_3^{(1)})$ if $\varepsilon_1 = 0$, or with $c_3^{(1)}(x_*) \ne c_3^{(2)}(x_*)$ if $\varepsilon_1 = 1$; in either case, \emph{exactly one} of $\varepsilon_1 c_3^{(2)}(x_*)$ and $c_3^{(1)}(x_*)$ equals $1$. Set $B'_3 := B_3 \setminus \{x_*\}$ and send $w_{x_*} = \zeta \to \infty$. In $L_D^{(j)}$, scaling rows $0 \le r \le s - 1$ by $\zeta^1$ kills row $r = s$, cols $C_0$ ($O(\zeta^{-1})$), while on row $r = s$, cols $C_1$ the $x = x_*$ term contributes $\Pi_1^{-1}\one[x_* \in T_a^{(j)}]$, forming the exact bottom-right block $M_{\mathrm{BR}}(B'_1; S_j, x_*)$! By Lemmas~\ref{lem:square-hankel} and~\ref{lem:schur-vand},
 \begin{multline*}
   \lim_{\zeta \to \infty} \zeta^{2s + 1} \lim_{t \to \infty} t^{E_D(s) + E_A(s)} (D_2 A_1 + D_1 A_2) \\
@@ -639,22 +647,22 @@ Combine Proposition~\ref{prop:small} ($e_2 = 0$, $|e_1 - e_2| \le 2$, and $e_2 =
 \end{proof}
 
 %=============================================================================
-\section{Zero-SAT Resolution of $e_2 = 3$ for $N = 12, 13, 14, 15, 16, 17$}
+\section{Zero-SAT Resolution of $e_2 = 3$ for $N = 12, \dots, 20$}
 \label{sec:e3}
 %=============================================================================
 
-We now prove Theorem~\ref{thm:main-e3}, resolving $\Pbox_{N - 6, 3}$ for every $N \in \{12, 13, 14, 15, 16, 17\}$ (for $6 \le N \le 11$, $\Pbox_{N - 6, 3}$ already has $|e_1 - e_2| \le 2$ or $e_2 \le 2$, covered by Theorem~\ref{thm:main-e2}). Throughout this section, for an unordered triple $S = \{r, a_1, a_2\} \subset V$ and residual set $R = V \setminus S$, its four pattern atoms $A_{\varepsilon_1 \varepsilon_2} := \{u \in R : (L_{u, a_1} + L_{u, r}, L_{u, a_2} + L_{u, r}) = (\varepsilon_1, \varepsilon_2)\}$ are Seidel-switching invariant up to label permutation, and permuting $S$ together with switching subsets of $S$ generates the full affine group $\AGL(2, 2) \cong S_4$ acting transitively on all $24$ labelings of the four atoms. We write $c_0 \le c_1 \le c_2 \le c_3$ for the sorted atom sizes of $S$ on $R$ (or on a $1$-peeled subset $R_1$), $\Phi(S, U) := \sum_{i = 0}^3 \min(c_i, 2)$, and $\Phi_3(S, U) := \sum_{i = 0}^3 \min(c_i, 3)$. We denote by $T_m[H_1, \dots, H_m]$ the lexicographic blow-up of the transitive $m$-tournament $T_m$ by subtournaments $H_1, \dots, H_m$ (with $H_i \to H_j$ for all $1 \le i < j \le m$), and by $S_4$ the unique strong $4$-tournament (score sequence $(1, 1, 2, 2)$).
+We now prove Theorem~\ref{thm:main-e3}, resolving $\Pbox_{N - 6, 3}$ for every $N \in \{12, 13, 14, 15, 16, 17, 18, 19, 20\}$ (for $6 \le N \le 11$, $\Pbox_{N - 6, 3}$ already has $|e_1 - e_2| \le 2$ or $e_2 \le 2$, covered by Theorem~\ref{thm:main-e2}). Throughout this section, for an unordered triple $S = \{r, a_1, a_2\} \subset V$ and residual set $R = V \setminus S$, its four pattern atoms $A_{\varepsilon_1 \varepsilon_2} := \{u \in R : (L_{u, a_1} + L_{u, r}, L_{u, a_2} + L_{u, r}) = (\varepsilon_1, \varepsilon_2)\}$ are Seidel-switching invariant up to label permutation, and permuting $S$ together with switching subsets of $S$ generates the full affine group $\AGL(2, 2) \cong S_4$ acting transitively on all $24$ labelings of the four atoms; similarly, for an unordered $4$-subset $Q = \{r, a_1, a_2, a_3\} \subset V$, permutations and Seidel switches of $Q$ generate the order-$192$ symmetry group $G_{192} = \F_2^3 \rtimes S_4$ acting on the eight pattern atoms in $\F_2^3$. We write $c_0 \le c_1 \le c_2 \le c_3$ for the sorted atom sizes of $S$ on $R$ (or on a $1$-peeled subset $R_1$), $\Phi(S, U) := \sum_{i = 0}^3 \min(c_i, 2)$, and $\Phi_3(S, U) := \sum_{i = 0}^3 \min(c_i, 3)$. We denote by $T_m[H_1, \dots, H_m]$ the lexicographic blow-up of the transitive $m$-tournament $T_m$ by subtournaments $H_1, \dots, H_m$ (with $H_i \to H_j$ for all $1 \le i < j \le m$), and by $S_4$ the unique strong $4$-tournament (score sequence $(1, 1, 2, 2)$).
 
-Table~\ref{tab:e3-overview} summarizes all six proofs and explicitly records the epistemic status of every step.
+Table~\ref{tab:e3-overview} summarizes all nine proofs and explicitly records the epistemic status of every step.
 
 \begin{table}[ht]
 \centering
-\caption{Summary of the six zero-SAT $e_2 = 3$ theorems ($N = 12, \dots, 17$).}
+\caption{Summary of the nine zero-SAT $e_2 = 3$ theorems ($N = 12, \dots, 20$).}
 \label{tab:e3-overview}
-\setlength{\tabcolsep}{3.2pt}
+\setlength{\tabcolsep}{2.8pt}
 \begin{tabular}{@{}cclll@{}}
 \toprule
-$N$, Box & Bridge ($\dim$) & Reduction Engine(s) & Exception(s) & Status \\
+$N$, Box & Bridge ($\dim$) & Reduction Engine(s) & Surviving Leaves / Exc. & Status \\
 \midrule
 $12, (6, 3)$ & $B^{(3)}_{12}$ ($18$) & 1-pair+1-peel $\to H_{5}, B^{(3)}_9$ & $T_4[C_3^4]$ ($D{=}0$) & Pure math \\
 $13, (7, 3)$ & $\mathcal{N}_{13}$ ($22$) & 1-pair+$\widetilde{\mu}$+1-peel $\to H_{6}, B^{(3)}_{10}$ & None & Pure math \\
@@ -662,6 +670,9 @@ $14, (8, 3)$ & $B^{(3)}_{14}$ ($24$) & 2-coal.\ $\to H^{(2,3)}, B^{(3)}_{11}$ & 
 $15, (9, 3)$ & $\mathcal{N}_{15}$ ($28$) & 2-coal.+$\widetilde{\mu} \to H_7, B^{(3)}_{12}$ & $T_5[C_3^5]$ & Zero-SAT + $\F_{16}$ \\
 $16, (10, 3)$ & $B^{(3)}_{16}$ ($30$) & Eng.\ A ($H_8$) $\cup$ Eng.\ B ($H_6^2$) & $T_6[C_3^5, T_1]$ & Zero-SAT + $\F_{16}$ \\
 $17, (11, 3)$ & $\mathcal{N}_{17}$ ($34$) & 2-coal.+$\widetilde{\mu}$+1-peel $\to H_9, B^{(3)}_{13}$ & $4$ classes ($E_1$--$E_4$) & Zero-SAT + $\F_{32}$ \\
+$18, (12, 3)$ & $B^{(3)}_{18}$ ($36$) & 3-coal.\ $\to H_9^{(14)}, B^{(3)}_{14}$ & $403$ leaves ($222{+}181$) & Zero-SAT + $\F_{32}$ \\
+$19, (13, 3)$ & $\mathcal{N}_{19}$ ($40$) & 3-coal.+$\widetilde{\mu} \to H_{10}^{(15)}, B^{(3)}_{15}$ & $166$ leaves ($166{+}0$) & Zero-SAT + $\F_{32}$ \\
+$20, (14, 3)$ & $B^{(3)}_{20}$ ($42$) & 3-coal.+1-peel $\to H_{11}^{(15)}, B^{(3)}_{15}$ & $20{,}844$ ($3{,}621{+}17{,}223$) & Zero-SAT + $\F_{32}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -697,10 +708,10 @@ Call an unordered triple $S \subset V$ \emph{winning} if its sorted atom sizes o
 \]
 
 \smallskip\noindent\emph{Link 3 (Unique-exception classification: $T_4[C_3^4]$).}
-Suppose $L$ has no winning triple. Deleting any $v_0 \in V$, Theorem~\ref{thm:4s7} ($s = 1$) or direct maximal-$\Phi$ argument on $11$ vertices yields a triple $S_0 = \{0, 1, 2\}$ with $\Phi(S_0, V \setminus (S_0 \cup \{v_0\})) \ge 6$; restoring $v_0$ forces $c_3 = 5$, leaving only `(1, 1, 2, 5)` or `(0, 2, 2, 5)`. Normalize by $\AGL(2, 2)$ and switching in $R_1$ so $0 \to R_1$ and $|A_{00}| = 5$.
+Suppose $L$ has no winning triple. Deleting any $v_0 \in V$, Theorem~\ref{thm:4s7} ($s = 1$) or direct maximal-$\Phi$ argument on $11$ vertices yields a triple $S_0 = \{0, 1, 2\}$ with $\Phi(S_0, V \setminus (S_0 \cup \{v_0\})) \ge 6$; restoring $v_0$ forces $c_3 = 5$, leaving only $(1, 1, 2, 5)$ or $(0, 2, 2, 5)$. Normalize by $\AGL(2, 2)$ and switching in $R_1$ so $0 \to R_1$ and $|A_{00}| = 5$.
 \begin{itemize}
-  \item \emph{Case 1: `(1, 1, 2, 5)` ($|A_{01}| = 2$, $A_{10} = \{p\}$, $A_{11} = \{q\}$).} Testing $1$-swaps $\{0, 2, x\}$ ($x \in A_{00}$) kills any vertex with $\deg^-_{A_{00}}(x) = 2$ (winning the $(5, 4)$ or $(6, 3)$ split). Hence $A_{00}$ contains both $x_1$ ($\deg^- = 1$, majority $0$) and $x_2$ ($\deg^- = 3$, majority $1$). If $L_{1, 0} = L_{1, 2}$, $\{0, 2, x\}$ forces $1 + L_{1, 0} = c_0(x)$ for both $x_1, x_2$, impossible; if $L_{1, 0} \ne L_{1, 2}$, $\{0, 2, x\}$ forces $L_{q, x} = 1 + L_{1, 0}$ while $\{1, 2, x\}$ forces $L_{q, x} = 1 + c_0(x)$, contradiction.
-  \item \emph{Case 2: `(0, 2, 2, 5)` ($A_{01} = \{a_1 \to a_2\}$, $A_{10} = \{b_1 \to b_2\}$, $A_{11} = \emptyset$).} Testing $\{1, 2, x\}$ rules out $L_{0, 1} = L_{0, 2}$; WLOG $1 \to 0 \to 2$, forcing $A_{01} \to x \to A_{10}$ for every $x \in A_{00}$ with $\deg^-_{A_{00}}(x) \in \{1, 2, 3\}$. Testing $\{0, 1, x\}$ and $\{0, 2, x\}$ kills $\deg^- \in \{1, 3\}$ and forces $1 \to 2$, leaving $A_{00} = C_5$ or $\{s\} \to K \to \{t\}$ ($K = C_3$). If $A_{00} = C_5$, $\{0, k, a_2\}$ forces $a_2 \to A_{10}$ and then $\{1, k, a_2\}$ splits its $7$-side as $(3, 4)$ and wins. Thus $A_{00} = \{s\} \to K \to \{t\}$. Testing $\{0, 1, s\}$, $\{1, 2, s\}$ (and duals on $t$) plus the $2$-swaps $\{0, k, y\}$ ($y \in A_{01} \cup A_{10}$) and $\{1, k, a_2\}$, $\{1, k, a_1\}$ uniquely forces $b_2 \to a_1$, $a_1 \to s \to a_2$, and $b_1 \to t \to b_2$. Switching $\{1, b_2\}$ transforms $L$ isomorphically into $T_4[C_3^4]$ with blocks $\{0, a_1, b_2\} \to \{2, s, a_2\} \to K \to \{1, t, b_1\}$.
+  \item \emph{Case 1: $(1, 1, 2, 5)$ ($|A_{01}| = 2$, $A_{10} = \{p\}$, $A_{11} = \{q\}$).} Testing $1$-swaps $\{0, 2, x\}$ ($x \in A_{00}$) kills any vertex with $\deg^-_{A_{00}}(x) = 2$ (winning the $(5, 4)$ or $(6, 3)$ split). Hence $A_{00}$ contains both $x_1$ ($\deg^- = 1$, majority $0$) and $x_2$ ($\deg^- = 3$, majority $1$). If $L_{1, 0} = L_{1, 2}$, $\{0, 2, x\}$ forces $1 + L_{1, 0} = c_0(x)$ for both $x_1, x_2$, impossible; if $L_{1, 0} \ne L_{1, 2}$, $\{0, 2, x\}$ forces $L_{q, x} = 1 + L_{1, 0}$ while $\{1, 2, x\}$ forces $L_{q, x} = 1 + c_0(x)$, contradiction.
+  \item \emph{Case 2: $(0, 2, 2, 5)$ ($A_{01} = \{a_1 \to a_2\}$, $A_{10} = \{b_1 \to b_2\}$, $A_{11} = \emptyset$).} Testing $\{1, 2, x\}$ rules out $L_{0, 1} = L_{0, 2}$; WLOG $1 \to 0 \to 2$, forcing $A_{01} \to x \to A_{10}$ for every $x \in A_{00}$ with $\deg^-_{A_{00}}(x) \in \{1, 2, 3\}$. Testing $\{0, 1, x\}$ and $\{0, 2, x\}$ kills $\deg^- \in \{1, 3\}$ and forces $1 \to 2$, leaving $A_{00} = C_5$ or $\{s\} \to K \to \{t\}$ ($K = C_3$). If $A_{00} = C_5$, $\{0, k, a_2\}$ forces $a_2 \to A_{10}$ and then $\{1, k, a_2\}$ splits its $7$-side as $(3, 4)$ and wins. Thus $A_{00} = \{s\} \to K \to \{t\}$. Testing $\{0, 1, s\}$, $\{1, 2, s\}$ (and duals on $t$) plus the $2$-swaps $\{0, k, y\}$ ($y \in A_{01} \cup A_{10}$) and $\{1, k, a_2\}$, $\{1, k, a_1\}$ uniquely forces $b_2 \to a_1$, $a_1 \to s \to a_2$, and $b_1 \to t \to b_2$. Switching $\{1, b_2\}$ transforms $L$ isomorphically into $T_4[C_3^4]$ with blocks $\{0, a_1, b_2\} \to \{2, s, a_2\} \to K \to \{1, t, b_1\}$.
 \end{itemize}
 
 \smallskip\noindent\emph{Link 4 (Analytic closure of $T_4[C_3^4]$).}
@@ -750,7 +761,7 @@ Whenever an unordered triple $S$ has sorted atom sizes $c_0 \le c_1 \le c_2 \le 
 Suppose for contradiction $L$ has no triple with $c_3 \le 4$. Deleting any $v_0 \in V$ and applying Proposition~\ref{prop:n12}'s Link~3 to $L' := L \setminus \{v_0\}$ yields four cases:
 \begin{itemize}
   \item \emph{Case 0 ($L' \sim_{\Seidel} T_4[C_3^4]$):} If $v_0$ is constant on every $C_3$-block $K_i$ with bits $(b_0, b_1, b_2, b_3) \in \F_2^4$, one of the four triples $(v_0, x_i, x_j)$ for $(i, j) \in \{(0, 1), (1, 2), (2, 3), (0, 3)\}$ splits its $8$-side as $(4, 4)$ and wins. If $v_0$ is non-constant on some $K_i = (x_1 \to x_2 \to x_3 \to x_1)$ with $L_{x_1, v_0} = L_{x_2, v_0} \ne L_{x_3, v_0}$, pick $y \in K_{(i + 2) \bmod 4}$ whose two peers share the same bit to $v_0$; then $(v_0, x_1, y)$ and $(v_0, x_2, y)$ cannot both fail the $(5, 5)$-split criterion.
-  \item \emph{Cases 1--3 (`(1, 1, 3, 5)`, `(1, 2, 2, 5)`, `(0, 2, 3, 5)`):} Normalize by $\AGL(2, 2)$ and $\sigma = \Seidel(R_1) \circ \mathrm{op}$ so $0 \to R_1$, $|A_{00}| = 5$, and $1 \to 0$ (four orientations of $S_0 = \{0, 1, 2\}$). Every $5$-tournament has a vertex of in-degree $d \in \{1, 2\}$ and one of $d \in \{2, 3\}$, and if all $d \in \{0, 2, 4\}$ it is $C_5$ or $\mathrm{src} \to C_3 \to \mathrm{sink}$. Applying the $(5, 5)$, $(6, 4)$, $(7, 3)$, and $(8, 2)$ split criteria to $1$-swaps $\{p, q, k\}$ ($k \in A_{00}$) immediately kills all four orientations of `(1, 1, 3, 5)` and the non-surviving orientations of `(1, 2, 2, 5)` and `(0, 2, 3, 5)`. In the remaining orientations (`(0, 1, 1)` for `(1, 2, 2, 5)`, and `(0, 0, 1)`, `(0, 1, 1)` for `(0, 2, 3, 5)`), $1$-swaps on $q$ or $a^* \in A_{01}$ ($\deg^-_{A_{01}}(a^*) = 1$) followed by the $2$-swaps $(0, k, a^*), (1, k, a^*)$ (and $(0, k, b_1), (2, k, b_1)$ for $C_5$) yield immediate contradictions in every branch.
+  \item \emph{Cases 1--3 ($(1, 1, 3, 5)$, $(1, 2, 2, 5)$, $(0, 2, 3, 5)$):} Normalize by $\AGL(2, 2)$ and $\sigma = \Seidel(R_1) \circ \mathrm{op}$ so $0 \to R_1$, $|A_{00}| = 5$, and $1 \to 0$ (four orientations of $S_0 = \{0, 1, 2\}$). Every $5$-tournament has a vertex of in-degree $d \in \{1, 2\}$ and one of $d \in \{2, 3\}$, and if all $d \in \{0, 2, 4\}$ it is $C_5$ or $\mathrm{src} \to C_3 \to \mathrm{sink}$. Applying the $(5, 5)$, $(6, 4)$, $(7, 3)$, and $(8, 2)$ split criteria to $1$-swaps $\{p, q, k\}$ ($k \in A_{00}$) immediately kills all four orientations of $(1, 1, 3, 5)$ and the non-surviving orientations of $(1, 2, 2, 5)$ and $(0, 2, 3, 5)$. In the remaining orientations ($(0, 1, 1)$ for $(1, 2, 2, 5)$, and $(0, 0, 1)$, $(0, 1, 1)$ for $(0, 2, 3, 5)$), $1$-swaps on $q$ or $a^* \in A_{01}$ ($\deg^-_{A_{01}}(a^*) = 1$) followed by the $2$-swaps $(0, k, a^*), (1, k, a^*)$ (and $(0, k, b_1), (2, k, b_1)$ for $C_5$) yield immediate contradictions in every branch.
 \end{itemize}
 Thus every $13$-tournament has a winning triple, proving $\det \mathcal{N}_{13, L} \ne 0$.
 \end{proof}
@@ -775,10 +786,10 @@ For any unordered triple $S = \{r, a_1, a_2\} \subset V$ ($R = V \setminus S$, $
 Here $\det(B^{(3)}_{11, L|_R}|_{\Pbox_{5, 1}}) \ne 0$ for every $11$-tournament by Theorem~\ref{thm:4s7} ($s = 1$). By Theorem~\ref{thm:matroid}, $\det H^{(2, 3)}(E) \ne 0$ whenever $R$ contains three pairwise disjoint $3$-bases, which holds if and only if $\Phi_3(S, R) := \sum_{i = 0}^3 \min(c_i, 3) \ge 9$ (equivalently $c_3 \le 5$ and $c_0 + c_1 \ge 3$). Call such a triple \emph{winning}.
 
 \smallskip\noindent\emph{Step 2 (Pure-math unique-exception lemma: $T_5[C_3^4, T_2]$).}
-Suppose $L$ has no winning triple. Deleting any $v_0 \in V$ and applying Proposition~\ref{prop:n13}'s zero-exception lemma to $L \setminus \{v_0\}$ gives a triple $S_0$ with $c'_3 \le 4$ on $10$ vertices; restoring $v_0$ forces $c_3 = 5, c_2 = 4$, leaving only `(1, 1, 4, 5)` and `(0, 2, 4, 5)`. Normalize by $\AGL(2, 2)$ and $\sigma = \Seidel(R) \circ \mathrm{op}$ so $0 \to R$, $|A_{00}| = 5$, $|A_{01}| = 4$, and $1 \to 0$.
+Suppose $L$ has no winning triple. Deleting any $v_0 \in V$ and applying Proposition~\ref{prop:n13}'s zero-exception lemma to $L \setminus \{v_0\}$ gives a triple $S_0$ with $c'_3 \le 4$ on $10$ vertices; restoring $v_0$ forces $c_3 = 5, c_2 = 4$, leaving only $(1, 1, 4, 5)$ and $(0, 2, 4, 5)$. Normalize by $\AGL(2, 2)$ and $\sigma = \Seidel(R) \circ \mathrm{op}$ so $0 \to R$, $|A_{00}| = 5$, $|A_{01}| = 4$, and $1 \to 0$.
 \begin{itemize}
-  \item \emph{Case 1: `(1, 1, 4, 5)`.} The involution $\sigma \circ \Seidel(\{b, q\}) \circ \mathrm{swap}(0, 1)$ pairs $S_0 = (0, 0, 0)$ with $(0, 1, 1)$. For $(0, 0, 1)$ and $(0, 1, 0)$, $1$-swaps on $k \in A_{00}$ eliminate $d(k) \in \{1, 2\}$ (resp.\ $\{2, 3\}$), contradicting the $5$-tournament degree fact. For $(0, 1, 1)$, $1$-swaps on $k$ with $d(k) \in \{2, 3\}$ force homogeneity of $k$ to $A_{01} \cup \{q\}$, and testing $(1, 2, a^*)$ plus $(0, k, a^*), (1, k, a^*), (2, k, a^*)$ for an interior vertex $a^* \in A_{01}$ ($\deg^-_{A_{01}}(a^*) \in \{1, 2\}$) closes every subcase.
-  \item \emph{Case 2: `(0, 2, 4, 5)`.} The three orientations $(0, 0, 1), (0, 1, 0), (0, 0, 0)$ are eliminated by the same $(k, a^*)$ $1$-swap/$2$-swap scheme. For $S_0 = (0, 1, 1)$, $1$-swaps and $(1, 2, a^*)$ kill $d(k) = 3$, force $A_{01} \to k \to A_{10}$ for $d(k) = 2$, force $a^* \to A_{00} \cup A_{10}$ for every middle vertex $a^* \in A_{01}$, and eliminate both $A_{00} = C_5$ and $A_{00} = (1, 1, 2, 2, 4)$, leaving $A_{00} = \mathrm{src}(3) \to C_3(\{4, 5, 6\}) \to \mathrm{sink}(7)$. Testing $(3, 11, 12)$ kills $A_{01} = SC_4$, and for $A_{01} \in \{T_4, \mathrm{src} \to C_3, C_3 \to \mathrm{sink}\}$ the explicit triples $(0, 4, 11)$, $(0, 3, 4)$, $(1, 3, 9)$, $(2, 7, 8)$, $(0, 2, 7)$, $(4, 9, 13)$, $(4, 8, 12)$, and $(4, 7, 8)$ determine all $91$ edges uniquely; explicit Seidel switches map all three surviving completions isomorphically onto $L_* := T_5[C_3, C_3, C_3, C_3, T_2]$.
+  \item \emph{Case 1: $(1, 1, 4, 5)$.} The involution $\sigma \circ \Seidel(\{b, q\}) \circ \mathrm{swap}(0, 1)$ pairs $S_0 = (0, 0, 0)$ with $(0, 1, 1)$. For $(0, 0, 1)$ and $(0, 1, 0)$, $1$-swaps on $k \in A_{00}$ eliminate $d(k) \in \{1, 2\}$ (resp.\ $\{2, 3\}$), contradicting the $5$-tournament degree fact. For $(0, 1, 1)$, $1$-swaps on $k$ with $d(k) \in \{2, 3\}$ force homogeneity of $k$ to $A_{01} \cup \{q\}$, and testing $(1, 2, a^*)$ plus $(0, k, a^*), (1, k, a^*), (2, k, a^*)$ for an interior vertex $a^* \in A_{01}$ ($\deg^-_{A_{01}}(a^*) \in \{1, 2\}$) closes every subcase.
+  \item \emph{Case 2: $(0, 2, 4, 5)$.} The three orientations $(0, 0, 1), (0, 1, 0), (0, 0, 0)$ are eliminated by the same $(k, a^*)$ $1$-swap/$2$-swap scheme. For $S_0 = (0, 1, 1)$, $1$-swaps and $(1, 2, a^*)$ kill $d(k) = 3$, force $A_{01} \to k \to A_{10}$ for $d(k) = 2$, force $a^* \to A_{00} \cup A_{10}$ for every middle vertex $a^* \in A_{01}$, and eliminate both $A_{00} = C_5$ and $A_{00} = (1, 1, 2, 2, 4)$, leaving $A_{00} = \mathrm{src}(3) \to C_3(\{4, 5, 6\}) \to \mathrm{sink}(7)$. Testing $(3, 11, 12)$ kills $A_{01} = SC_4$, and for $A_{01} \in \{T_4, \mathrm{src} \to C_3, C_3 \to \mathrm{sink}\}$ the explicit triples $(0, 4, 11)$, $(0, 3, 4)$, $(1, 3, 9)$, $(2, 7, 8)$, $(0, 2, 7)$, $(4, 9, 13)$, $(4, 8, 12)$, and $(4, 7, 8)$ determine all $91$ edges uniquely; explicit Seidel switches map all three surviving completions isomorphically onto $L_* := T_5[C_3, C_3, C_3, C_3, T_2]$.
 \end{itemize}
 (Every local step is also independently corroborated in the script \texttt{verify\_conjd\_n14\_83\_pure.py}.)
 
@@ -845,7 +856,7 @@ For an ordered quadruple $(S_0; p)$ with $S_0 = \{r, a_1, a_2\}$, $p \notin S_0$
   \lim_{t \to 0} t^{-20} \det \mathcal{M}^{(2)}_{16, L}
   = \frac{a_r^{12}}{a_p^{44}} \bigl(\det H_8\bigr)^2 \det\!\Bigl(B^{(3)}_{12, L|_R}\Big|_{\Pbox_{6, 1}}\Bigr),
 \]
-where $H_8 := [H_3(T_1) \mid H_3(T_2) \mid H_2(T_p)]$ ($8 \times 8$) and $\det(B^{(3)}_{12, L|_R}|_{\Pbox_{6, 1}}) \ne 0$ by Theorem~\ref{thm:4s8} ($s = 1$). Applying Edmonds' Matroid Union Theorem to $M_{\mathrm{aff}} \vee M_{\mathrm{aff}} \vee M_{S_0}$ on the $3$-bit pattern map $\pi(u) = (\one_{T_1}(u), \one_{T_2}(u), \one_{T_p}(u)) \in \F_2^3$ ($8$-atom counts $c_0, \dots, c_7$) proves that $R$ admits a disjoint `4 + 4 + 3` packing $B_1 \sqcup B_2 \sqcup B_3 \sqcup \{u_*\}$ (two $M_{\mathrm{aff}}$-bases plus one $M_{S_0}$-basis) \emph{if and only if}: (i) $\max c_i \le 4$ with at most one $c_i = 4$, (ii) the four $S_0$-atoms satisfy $s_{\max} \le 6$ and $s_{\min 1} + s_{\min 2} \ge 3$, and (iii) all four $T_p$-hyperplanes have sizes in $[2, 10]$. Whenever (i)--(iii) hold (a \emph{winning Engine-A quadruple}), Hermite--Lagrange specialization on $B_1, B_2, B_3$ yields exact nonzero pole $\lim_{\varepsilon \to 0} \varepsilon^{15} \det H_8 \ne 0$.
+where $H_8 := [H_3(T_1) \mid H_3(T_2) \mid H_2(T_p)]$ ($8 \times 8$) and $\det(B^{(3)}_{12, L|_R}|_{\Pbox_{6, 1}}) \ne 0$ by Theorem~\ref{thm:4s8} ($s = 1$). Applying Edmonds' Matroid Union Theorem to $M_{\mathrm{aff}} \vee M_{\mathrm{aff}} \vee M_{S_0}$ on the $3$-bit pattern map $\pi(u) = (\one_{T_1}(u), \one_{T_2}(u), \one_{T_p}(u)) \in \F_2^3$ ($8$-atom counts $c_0, \dots, c_7$) proves that $R$ admits a disjoint $4 + 4 + 3$ packing $B_1 \sqcup B_2 \sqcup B_3 \sqcup \{u_*\}$ (two $M_{\mathrm{aff}}$-bases plus one $M_{S_0}$-basis) \emph{if and only if}: (i) $\max c_i \le 4$ with at most one $c_i = 4$, (ii) the four $S_0$-atoms satisfy $s_{\max} \le 6$ and $s_{\min 1} + s_{\min 2} \ge 3$, and (iii) all four $T_p$-hyperplanes have sizes in $[2, 10]$. Whenever (i)--(iii) hold (a \emph{winning Engine-A quadruple}), Hermite--Lagrange specialization on $B_1, B_2, B_3$ yields exact nonzero pole $\lim_{\varepsilon \to 0} \varepsilon^{15} \det H_8 \ne 0$.
 
 \smallskip\noindent\emph{Engine~B (Zero-$\delta$, zero-peel `2-Target (2, 2)' $\to H_6(S_1)^2 H_6(S_2)^2, B^{(3)}_{10}|_{\Pbox_{5, 0}}$).}
 For two disjoint ordered triples $S_1 = \{r_1, a_1, a_2\}$ and $S_2 = \{r_2, b_1, b_2\}$ ($R = V \setminus (S_1 \cup S_2)$, $|R| = 10$), simultaneous $2$-coalescing gives the exact $\varepsilon^{-36}$ limit $\mathcal{M}^{(2, 2)}_{16, L}$ ($30 \times 30$ on $\Pbox_{5, 2} \oplus K^6 \oplus K^6$, with $6 \times 6$ cross-corner $D_{12}$ of entries $\delta(k, \ell)(w_{r_1} + w_{r_2})^3 w_{r_2}^{m_1} w_{r_1}^{m_2}$). Decomposing $\Pbox_{5, 2} = (Y + w_{r_1})(Y + w_{r_2}) K[X]_{\le 5} \oplus Y(Y + w_{r_2}) K[X]_{\le 5} \oplus Y(Y + w_{r_1}) K[X]_{\le 5}$, specializing $(w_{r_1}, w_{r_2}) = (a_1 t^{-1}, a_2 t^{-1})$ ($a_1 \ne a_2$, $t \to 0$), and conjugating by $D_t = \diag(I_6, t^{-1} I_6, t^{-1} I_6, t^4 I_6, t^4 I_6)$ rescales $D_{12} = O(t^{-7})$ to $t^8 D_{12} = O(t) \to 0$ \emph{identically for arbitrary cross-edges $\delta(k, \ell) \in \F_2$}, yielding
@@ -859,7 +870,7 @@ Here $\det(B^{(3)}_{10, L|_R}|_{\Pbox_{5, 0}}) \ne 0$ for every $10$-tournament 
 The finite covering checks are verified without SAT in \texttt{verifiers/verify\_conjd\_n16\_103\_pure.py} (\S2). Suppose $L$ has neither a winning Engine-A quadruple nor a winning Engine-B pair.
 \begin{itemize}
   \item \emph{Case 1 (some $L \setminus \{v_0\} \sim_{\Seidel} T_5[C_3^5]$):} Normalizing $14 \to v_0$, exhaustive verification over all $2^{14} = 16{,}384$ edge vectors from $v_0$ eliminates $16{,}236$ vectors via $11$ explicit Engine-A quadruples and $143$ of the remaining $148$ via $44$ Engine-B pairs, leaving exactly the $5$ monotone block cuts (\texttt{0x0000}, \texttt{0x0007}, \texttt{0x003f}, \texttt{0x01ff}, \texttt{0x0fff}), all Seidel-switching equivalent to $L^* := T_6[C_3^5, T_1]$.
-  \item \emph{Case 2 (no $L \setminus \{v_0\} \sim_{\Seidel} T_5[C_3^5]$):} By Proposition~\ref{prop:n15-93}, choosing $S_0$ minimizing $(a_0, a_1, -a_3)$ lexicographically among all triples of $L$ gives $a_0 \le 6$ and $a_2 + a_3 \ge 3$ ($13$ partitions of $13$). Grouping into six subcases---$a_0 = 4$ (`96`, `432`, `6,016` branches), $(6,3,2,2)/(6,3,3,1)$ ($384$ configs each), $(5,3,3,2)/(5,4,2,2)/(5,4,3,1)$ (`3,840` configs), $(5,4,4,0)$ (`416` + `7,264` branches, $4$ completions all $\sim_{\Seidel} T_6[C_3^5, T_1]$), $(5,5,2,1)/(5,5,3,0)$ (`24` $K_9$-survivors, $4$ completions all $\sim_{\Seidel} T_6[C_3^5, T_1]$), and $(6,4,2,1)/(6,4,3,0)$ (`280` multisets)---eliminates every configuration without entering Case~1.
+  \item \emph{Case 2 (no $L \setminus \{v_0\} \sim_{\Seidel} T_5[C_3^5]$):} By Proposition~\ref{prop:n15-93}, choosing $S_0$ minimizing $(a_0, a_1, -a_3)$ lexicographically among all triples of $L$ gives $a_0 \le 6$ and $a_2 + a_3 \ge 3$ ($13$ partitions of $13$). Grouping into six subcases---$a_0 = 4$ ($96$, $432$, $6{,}016$ branches), $(6,3,2,2)/(6,3,3,1)$ ($384$ configs each), $(5,3,3,2)/(5,4,2,2)/(5,4,3,1)$ ($3{,}840$ configs), $(5,4,4,0)$ ($416$ + $7{,}264$ branches, $4$ completions all $\sim_{\Seidel} T_6[C_3^5, T_1]$), $(5,5,2,1)/(5,5,3,0)$ ($24$ $K_9$-survivors, $4$ completions all $\sim_{\Seidel} T_6[C_3^5, T_1]$), and $(6,4,2,1)/(6,4,3,0)$ ($280$ multisets)---eliminates every configuration without entering Case~1.
 \end{itemize}
 
 \smallskip\noindent\emph{Explicit $\F_{16}$ witness for $L^* = T_6[C_3^5, T_1]$.}
@@ -895,16 +906,16 @@ By Theorem~\ref{thm:seidel-inv}, switch on $\{u \in R : L_{u, r} = 1\}$ so $L_{u
 where $H_9 := [H_3(T_1) \mid H_3(T_2) \mid c_1 h_3(T_1) + c_2 h_3(T_2) \mid H_2(T_p)]$ ($9 \times 9$) and $\det(B^{(3)}_{13, L|_R}|_{\Pbox_{7, 1}}) \ne 0$ for every $13$-tournament by Theorem~\ref{thm:4s5} ($s = 2$).
 
 \smallskip\noindent\emph{Step 2 (Edmonds `4 + 4 + 3 + 2 = 13' matroid-union and Hermite--Lagrange criterion).}
-Assign each $u \in R$ its $3$-bit pattern $\pi(u) := (\one_{T_1}(u), \one_{T_2}(u), \one_{T_p}(u)) \in \F_2^3$ with $8$-atom counts $n_0, \dots, n_7$ ($\sum_{i=0}^7 n_i = 13$). Call $(S_0; p)$ \emph{$H_9$-winning} if: (i) $\max_i n_i \le 4$, (ii) the four $S_0$-atoms satisfy $s_{\max} \le 6$ and $s_{\min 1} + s_{\min 2} \ge 3$, and (iii) all four $T_p$-hyperplanes have sizes in $[2, 11]$. By multilinearity, $\det H_9 = c_1 \det[H_4(T_1) \mid H_3(T_2) \mid H_2(T_p)] + c_2 \det[H_3(T_1) \mid H_4(T_2) \mid H_2(T_p)]$ with $c_1 / c_2 = \alpha_2 / \alpha_1$ independent of $w_R$. On $R$, consider for $k \in \{1, 2\}$ the matroid union $M_{\mathrm{aff}} \vee M_{\mathrm{aff}} \vee M_{S_0} \vee M_{T_k}$, where $M_{\mathrm{aff}}$ is the rank-$4$ affine matroid of $\pi$, $M_{S_0}$ is the rank-$3$ truncation of the $4$-atom partition matroid, and $M_{T_k}$ is the rank-$2$ bipartition matroid of $T_k$. By Edmonds' Matroid Union Theorem, a zero-slack disjoint packing $R = B_1 \sqcup B_2 \sqcup B_3 \sqcup B_4$ (`4 + 4 + 3 + 2 = 13`) exists iff $|X| \le 2 r_{\mathrm{aff}}(X) + r_{S_0}(X) + r_{T_k}(X)$ for all $X \subseteq R$. Checking all rank pairs $(r_{\mathrm{aff}}, r_{S_0})$ under (i)--(iii), $T_k$ can fail only via a \emph{Type~I} obstruction (two size-$4$ $8$-atoms in distinct $S_0$-atoms on the same side of $T_k$) or a \emph{Type~II} obstruction (one side of $T_k$ has size $10$). Neither both $T_1, T_2$ can be Type~II (else their intersection has size $\ge 10 + 10 - 13 = 7 > 6$), nor both Type~I (at most two $8$-atoms have size $4$ by (ii)--(iii), so sharing a side of both $T_1$ and $T_2$ puts both in one $S_0$-atom of size $\ge 8$), nor one Type~I and one Type~II (the two size-$4$ $8$-atoms lie on opposite sides of the other $T_{3-k}$, forbidding a complementary side of size $3$). Hence at least one $k \in \{1, 2\}$ admits a `4 + 4 + 3 + 2 = 13` packing; specializing $w_u = z_m + \varepsilon y_u$ on $B_m$ ($m = 1, 2, 3, 4$) in the $9$-element confluent Hermite--Lagrange basis yields exact nonzero pole $\lim_{\varepsilon \to 0} \varepsilon^{16} \det H_{4, 3, 2} \ne 0$, proving $\det H_9 \ne 0$.
+Assign each $u \in R$ its $3$-bit pattern $\pi(u) := (\one_{T_1}(u), \one_{T_2}(u), \one_{T_p}(u)) \in \F_2^3$ with $8$-atom counts $n_0, \dots, n_7$ ($\sum_{i=0}^7 n_i = 13$). Call $(S_0; p)$ \emph{$H_9$-winning} if: (i) $\max_i n_i \le 4$, (ii) the four $S_0$-atoms satisfy $s_{\max} \le 6$ and $s_{\min 1} + s_{\min 2} \ge 3$, and (iii) all four $T_p$-hyperplanes have sizes in $[2, 11]$. By multilinearity, $\det H_9 = c_1 \det[H_4(T_1) \mid H_3(T_2) \mid H_2(T_p)] + c_2 \det[H_3(T_1) \mid H_4(T_2) \mid H_2(T_p)]$ with $c_1 / c_2 = \alpha_2 / \alpha_1$ independent of $w_R$. On $R$, consider for $k \in \{1, 2\}$ the matroid union $M_{\mathrm{aff}} \vee M_{\mathrm{aff}} \vee M_{S_0} \vee M_{T_k}$, where $M_{\mathrm{aff}}$ is the rank-$4$ affine matroid of $\pi$, $M_{S_0}$ is the rank-$3$ truncation of the $4$-atom partition matroid, and $M_{T_k}$ is the rank-$2$ bipartition matroid of $T_k$. By Edmonds' Matroid Union Theorem, a zero-slack disjoint packing $R = B_1 \sqcup B_2 \sqcup B_3 \sqcup B_4$ ($4 + 4 + 3 + 2 = 13$) exists iff $|X| \le 2 r_{\mathrm{aff}}(X) + r_{S_0}(X) + r_{T_k}(X)$ for all $X \subseteq R$. Checking all rank pairs $(r_{\mathrm{aff}}, r_{S_0})$ under (i)--(iii), $T_k$ can fail only via a \emph{Type~I} obstruction (two size-$4$ $8$-atoms in distinct $S_0$-atoms on the same side of $T_k$) or a \emph{Type~II} obstruction (one side of $T_k$ has size $10$). Neither both $T_1, T_2$ can be Type~II (else their intersection has size $\ge 10 + 10 - 13 = 7 > 6$), nor both Type~I (at most two $8$-atoms have size $4$ by (ii)--(iii), so sharing a side of both $T_1$ and $T_2$ puts both in one $S_0$-atom of size $\ge 8$), nor one Type~I and one Type~II (the two size-$4$ $8$-atoms lie on opposite sides of the other $T_{3-k}$, forbidding a complementary side of size $3$). Hence at least one $k \in \{1, 2\}$ admits a $4 + 4 + 3 + 2 = 13$ packing; specializing $w_u = z_m + \varepsilon y_u$ on $B_m$ ($m = 1, 2, 3, 4$) in the $9$-element confluent Hermite--Lagrange basis yields exact nonzero pole $\lim_{\varepsilon \to 0} \varepsilon^{16} \det H_{4, 3, 2} \ne 0$, proving $\det H_9 \ne 0$.
 
 \smallskip\noindent\emph{Step 3 (Exact 4-class classification of all $H_9$-free $17$-tournaments).}
 Call $L$ \emph{$H_9$-free} if no quadruple $(S_0; p)$ of $L$ is $H_9$-winning. First, \emph{no $16$-tournament $M$ has $M \setminus \{x\} \sim_{\Seidel} T_5[C_3^5]$ for every $x \in V(M)$}: the indicator $\operatorname{odd}_4(Q) := c_3(Q) \bmod 2$ on $4$-subsets is Seidel-switching invariant, and on $T_5[C_3^5]$ there are $f_4 = 5 \cdot 12 = 60$ odd $4$-subsets, with every vertex in $16$ and every $C_3$-block pair $\{u, v\}$ in $12$; if every $M \setminus \{x\} \sim_{\Seidel} T_5[C_3^5]$, double-counting gives $12 f_4(M) = 16 \cdot 60 \Rightarrow f_4(M) = 80$, so every vertex lies in $80 - 60 = 20$ odd $4$-subsets and every pair $\{u, v\}$ in $20 - 16 = 4$ odd $4$-subsets, contradicting $12 \le 4$ for a $C_3$-block pair in $M \setminus \{x\}$.
 
 Consequently, for any $17$-tournament $L$ and $v_1 \in V(L)$, some $v_2 \ne v_1$ satisfies $L \setminus \{v_1, v_2\} \not\sim_{\Seidel} T_5[C_3^5]$; invoking Proposition~\ref{prop:n15-93} (Step~3) and re-inserting $\{v_1, v_2\}$ shows every $17$-tournament has a triple $S_0$ with sorted $14$-vertex atom sizes $a_0 \ge a_1 \ge a_2 \ge a_3$ satisfying $a_0 \le 7$ and $a_2 + a_3 \ge 3$ ($18$ partitions of $14$). Choose $S_0$ minimizing $(a_0, a_1)$ lexicographically, normalize $A_0, \dots, A_3$ by $\AGL(2, 2)$ and switching so $L_{x, s_0} = 0$, and write $A^{\mathrm{int}} := \{u \in A : 1 \le d^-_A(u) \le |A| - 2\}$. The $18$ partitions split into three cases (all finite checks verified in \texttt{verifiers/verify\_conjd\_n17\_113\_pure.py}, \S2):
 \begin{itemize}
-  \item \emph{Case~A ($a_0 \in \{6, 7\}, a_1 \le 4$: $8$ partitions):} Any $u \in A_0$ with in-degree $d \in [2, a_0 - 3]$ inside $A_0$ splits $A_0 \setminus \{u\}$ into $(d, a_0 - 1 - d) \in [2, 4]^2$ and wins $H_9$ directly. By Landau's theorem, all $456$ isomorphism classes at $a_0 = 7$ (pure math) and $55/56$ classes at $a_0 = 6$ have such a vertex; the sole exception $A_0 \cong T_2[C_3, C_3]$ (score $(1, 1, 1, 4, 4, 4)$) forces homogeneity of $A_0$ to $A_1, A_2, A_3$, and exhaustive checking leaves `0` survivors across all four $a_0 = 6, a_1 \le 4$ partitions.
-  \item \emph{Case~B ($(4,4,4,2), (4,4,3,3), (5,3,3,3), (5,4,3,2), (5,4,4,1)$: $5$ partitions):} For $a_0 = 4$, every $u \in A_k^{\mathrm{int}}$ ($|A_k| \ge 3$) is homogeneous to every other atom; exhaustive checks leave `0` full $17$-vertex survivors. For $a_0 = 5$, Landau's theorem eliminates every $A_0$ with a degree-$2$ vertex, leaving only scores $(0, 1, 3, 3, 3)$ and $(1, 1, 1, 3, 4)$ (both $|A_0^{\mathrm{int}}| = 4$), forcing $A_0^{\mathrm{int}} \leftrightarrow A_k^{\mathrm{int}}$ homogeneity and eliminating all three partitions with `0` survivors.
-  \item \emph{Case~C ($(6,5,3,0), (6,5,2,1), (5,5,4,0), (5,5,3,1), (5,5,2,2)$: $5$ partitions):} Peeling $u \in A_0^{\mathrm{int}}$ forces $u$ to be $100\%$ homogeneous to $A_1$; at $a_0 = 5$ symmetrically every $v \in A_1^{\mathrm{int}}$ is homogeneous to $A_0$, while at $a_0 = 6$ peeling $v \in A_1^{\mathrm{int}}$ forces at most a $(1, 5)$-split on $A_0$ (yielding three disjoint subcases: homogeneous, extremal $(1, 5)$-split, and interior $(1, 5)$-split). Both $(1, 5)$-split subcases leave `0` interior survivors, and exact AC-3 + MRV backtracking + corner/$B$ completion across all $5$ partitions leaves `0` survivors on $(6,5,2,1)$, $(5,5,3,1)$, $(5,5,2,2)$, `1` survivor on $(6,5,3,0)$, and `28` survivors on $(5,5,4,0)$. Explicit $(S, \pi)$ switching-isomorphism certificates show all $29$ survivors fall into exactly four pairwise switching-inequivalent canonical classes:
+  \item \emph{Case~A ($a_0 \in \{6, 7\}, a_1 \le 4$: $8$ partitions):} Any $u \in A_0$ with in-degree $d \in [2, a_0 - 3]$ inside $A_0$ splits $A_0 \setminus \{u\}$ into $(d, a_0 - 1 - d) \in [2, 4]^2$ and wins $H_9$ directly. By Landau's theorem, all $456$ isomorphism classes at $a_0 = 7$ (pure math) and $55/56$ classes at $a_0 = 6$ have such a vertex; the sole exception $A_0 \cong T_2[C_3, C_3]$ (score $(1, 1, 1, 4, 4, 4)$) forces homogeneity of $A_0$ to $A_1, A_2, A_3$, and exhaustive checking leaves $0$ survivors across all four $a_0 = 6, a_1 \le 4$ partitions.
+  \item \emph{Case~B ($(4,4,4,2), (4,4,3,3), (5,3,3,3), (5,4,3,2), (5,4,4,1)$: $5$ partitions):} For $a_0 = 4$, every $u \in A_k^{\mathrm{int}}$ ($|A_k| \ge 3$) is homogeneous to every other atom; exhaustive checks leave $0$ full $17$-vertex survivors. For $a_0 = 5$, Landau's theorem eliminates every $A_0$ with a degree-$2$ vertex, leaving only scores $(0, 1, 3, 3, 3)$ and $(1, 1, 1, 3, 4)$ (both $|A_0^{\mathrm{int}}| = 4$), forcing $A_0^{\mathrm{int}} \leftrightarrow A_k^{\mathrm{int}}$ homogeneity and eliminating all three partitions with $0$ survivors.
+  \item \emph{Case~C ($(6,5,3,0), (6,5,2,1), (5,5,4,0), (5,5,3,1), (5,5,2,2)$: $5$ partitions):} Peeling $u \in A_0^{\mathrm{int}}$ forces $u$ to be $100\%$ homogeneous to $A_1$; at $a_0 = 5$ symmetrically every $v \in A_1^{\mathrm{int}}$ is homogeneous to $A_0$, while at $a_0 = 6$ peeling $v \in A_1^{\mathrm{int}}$ forces at most a $(1, 5)$-split on $A_0$ (yielding three disjoint subcases: homogeneous, extremal $(1, 5)$-split, and interior $(1, 5)$-split). Both $(1, 5)$-split subcases leave $0$ interior survivors, and exact AC-3 + MRV backtracking + corner/$B$ completion across all $5$ partitions leaves $0$ survivors on $(6,5,2,1)$, $(5,5,3,1)$, $(5,5,2,2)$, $1$ survivor on $(6,5,3,0)$, and $28$ survivors on $(5,5,4,0)$. Explicit $(S, \pi)$ switching-isomorphism certificates show all $29$ survivors fall into exactly four pairwise switching-inequivalent canonical classes:
   \[
     E_1 := T_5[C_3^3, S_4, S_4], \quad
     E_2 := T_6[C_3^4, S_4, T_1], \quad
@@ -924,14 +935,150 @@ Work over $\F_{32} := \F_2[\alpha]/(\alpha^5 + \alpha^2 + 1)$ (primitive polynom
 By Theorem~\ref{thm:seidel-inv}, this closes all four $H_9$-free switching classes, completing the proof.
 \end{proof}
 
-Combining Propositions~\ref{prop:n12}--\ref{prop:n17-113} (and Theorem~\ref{thm:main-e2} for $N \le 11$) proves Theorem~\ref{thm:main-e3}.
+%-----------------------------------------------------------------------------
+\subsection{$N = 18, (12, 3)$: Zero-peel `3-Coalesce' $N = 18 \to 14$, Edmonds $3$-affine-base packing, and $403$-leaf $\F_{32}$ closure}
+\label{subsec:n18-123}
+%-----------------------------------------------------------------------------
+
+\begin{proposition}[$N = 18, (12, 3)$ --- Zero-SAT Proof]
+\label{prop:n18-123}
+For every $18$-tournament $L$, $\det(B^{(3)}_{18, L}|_{\Pbox_{11, 2}}) \ne 0$ ($\dim = 36$), so $\Bform_{18, L}$ is non-degenerate on $\Pbox_{12, 3}$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:bridge} and Theorem~\ref{thm:seidel-inv}, $B^{(3)}_{18, L}|_{\Pbox_{11, 2}}$ is symmetric alternating and entry-for-entry invariant under Seidel switching and global arc reversal $L \mapsto L^{\mathrm{op}}$.
+
+\smallskip\noindent\emph{Step 1 (Exact zero-peel `3-Coalesce' factorization $N = 18 \to 14$).}
+For any ordered quadruple $(r, a_1, a_2, a_3)$ in $V$, set $Q := \{r, a_1, a_2, a_3\}$, $R := V \setminus Q$ ($|R| = 14$), $V_{\mathrm{rem}} := R \cup \{r\}$ ($|V_{\mathrm{rem}}| = 15$), and $T_k := \{u \in R : L_{u, a_k} \ne L_{u, r}\}$ ($k = 1, 2, 3$). Specializing $w_{a_k} := w_r + \varepsilon \alpha_k$ ($\alpha_1, \alpha_2, \alpha_3 \in K^\times$ pairwise distinct, $V_3 := (\alpha_1 + \alpha_2)(\alpha_1 + \alpha_3)(\alpha_2 + \alpha_3)$) and changing basis on $\Pbox_{11, 2}$ to $27$ bulk functions $f_{i, j} := \prod_{s=1}^3(X + w_{a_s}) X^i Y^j$ ($0 \le i \le 8, 0 \le j \le 2$) and $9$ border functions $\phi_{k, m} := \varepsilon \prod_{s \ne k}(X + w_{a_s}) Y^m$ ($\Delta_{\mathrm{init}} = \varepsilon^{18} V_3^3$) yields
+\[
+  \lim_{\varepsilon \to 0} \varepsilon^{36} \det\!\Bigl(B^{(3)}_{18, L}\Big|_{\Pbox_{11, 2}}\Bigr)
+  = \frac{(\lambda_r^{(V_{\mathrm{rem}})})^{18}}{\alpha_1^6 \alpha_2^6 \alpha_3^6 V_3^6} \det \mathcal{M}^{(3)}_{18, L},
+\]
+where $\mathcal{M}^{(3)}_{18, L}$ ($36 \times 36$ on $\Pbox_{8, 2} \oplus K^9$) has bulk block $B^{(3)}_{V_{\mathrm{rem}}}|_{\Pbox_{8, 2}}$, border corner $0_{9 \times 9}$, and $9$ border functionals $\ell_{k, m}(F) := \sum_{u \in T_k} \lambda_u^{(V_{\mathrm{rem}})}(w_u + w_r)^3 w_u^m F(w_u, w_r)$. Next specialize $w_r := a_r t^{-1}$ ($t \to 0$, zero peel vertices). Decomposing $\Pbox_{8, 2} = W_B \oplus W_r$ with $W_B := (Y + w_r)\Pbox_{8, 1}$ ($\dim = 18$) and $W_r := \{X^i Y^2\}_{0 \le i \le 8}$ ($\dim = 9$, $\Delta_{\mathrm{bas}} = w_r^{18}$) and conjugating by $D_t := \diag(I_{18}, I_9, t^4 I_9)$ yields
+\[
+  \lim_{t \to 0} t^{36} \det \mathcal{M}^{(3)}_{18, L}
+  = a_r^{36} \bigl(\det H_9\bigr)^2 \det\!\Bigl(B^{(3)}_{14, L|_R}\Big|_{\Pbox_{8, 1}}\Bigr),
+\]
+where $H_9 := [H_3(T_1) \mid H_3(T_2) \mid H_3(T_3)]$ ($9 \times 9$ over $\F_2(w_R)$) and $\det(B^{(3)}_{14, L|_R}|_{\Pbox_{8, 1}}) \ne 0$ for every $14$-tournament $L|_R$ by Theorem~\ref{thm:4s6} at $s = 2$ ($100\%$ pure math).
+
+\smallskip\noindent\emph{Step 2 (Exact Edmonds $3$-affine-base criterion for $\det H_9 \ne 0$).}
+Let $c = (c_0, \dots, c_7)$ ($\sum c_x = 14$) be the $8$-atom count vector of $Q$ on $R$ in $\F_2^3$ ($c_{\max 1} \ge c_{\max 2}$ the two largest entries). We prove $\det H_9 \ne 0$ iff: (i) $c_{\max 1} \le 5$, (ii) $c_{\max 1} + c_{\max 2} \le 8$, and (iii) every affine hyperplane of $\F_2^3$ has weight in $[3, 11]$ ($321 / 1{,}012$ $G_{192}$-orbits). Necessity follows from Lagrange vanishing $H_3(T) = H_3(R \setminus T)$ ($\deg \le 10 < 13$) and support bounds on single atoms ($14 - c_x \ge 9$), affine lines ($14 - (c_x + c_y) \ge 6$), and hyperplanes ($|\ell^{-1}(1)| \ge 3$). For sufficiency, Edmonds' Matroid Union Theorem on the rank-$4$ affine matroid $M_{\mathrm{aff}}(\F_2^3)$ gives three disjoint affinely independent $4$-sets $B_1, B_2, B_3 \subset R$, leaving a $2$-vertex residual set $U := R \setminus (B_1 \sqcup B_2 \sqcup B_3) = \{u_1, u_2\}$, iff $3 r(S) + |R \setminus S| \ge 12$ for all $S \subseteq R$, which is equivalent to (i)--(iii). Introduce distinct algebraically independent auxiliary parameters over $\F_2$ for the cluster centres $z_1, z_2, z_3$, the residual nodes $\{w_u\}_{u \in U}$, and the local offsets $\{y_u\}_{u \in B_1 \sqcup B_2 \sqcup B_3}$, and specialize $w_u := z_k + \varepsilon y_u$ for $u \in B_k$ ($k = 1, 2, 3$). Write $V_m(z) := \prod_{1 \le i < j \le m}(z_i + z_j)$ (here $V_3(z) := (z_1 + z_2)(z_1 + z_3)(z_2 + z_3)$), $V_4(y^{(k)}) := \prod_{u < v \in B_k}(y_u + y_v)$, $\lambda_u^{(B_k, y)} := \prod_{v \in B_k \setminus \{u\}}(y_u + y_v)^{-1}$, and define the cluster factors
+\[
+  q_k := \biggl[\prod_{j \ne k}(z_k + z_j) \prod_{u \in U}(z_k + w_u)\biggr]^{-1} \qquad (k = 1, 2, 3).
+\]
+Passing to the $9$-element monic Hermite--Lagrange row basis $P_{k, \alpha}(X) := (\prod_{\ell \ne k}(X + z_\ell)^3)(X + z_k)^\alpha$ ($1 \le k \le 3$, $0 \le \alpha \le 2$, change-of-basis determinant $\det R_{\mathrm{row}} = V_3(z)^9$) with row scaling $\varepsilon^{3 - \alpha}$ (total $\varepsilon^{18}$) isolates three local $3 \times 3$ moment blocks $C_k$ with entries $(C_k)_{\alpha, j} := \sum_{u \in B_k} \lambda_u^{(B_k, y)} y_u^\alpha \one_{T_j}(u)$ ($0 \le \alpha \le 2$, $1 \le j \le 3$). Letting $M_k \in \F_2^{4 \times 3}$ be the indicator matrix on $B_k$ with rows $(\one_{T_1}(u), \one_{T_2}(u), \one_{T_3}(u))$, affine independence of $B_k$ gives $\det_{\F_2}[\one \mid M_k] = 1$, hence $\det C_k = V_4(y^{(k)})^{-1} \ne 0$, yielding
+\[
+  \lim_{\varepsilon \to 0} \varepsilon^{18} \det H_9
+  = V_3(z)^{-6} \prod_{k = 1}^3 \bigl(q_k^3\, V_4(y^{(k)})^{-1}\bigr) \ne 0.
+\]
+
+\smallskip\noindent\emph{Step 3 (Exhaustive zero-SAT classification of $H_9^{(14)}$-free $18$-tournaments and direct every-leaf $\F_{32}$ certification).}
+Deleting any vertex $v$ from an $H_9^{(14)}$-free $18$-tournament $L$ yields $L_{17} := L \setminus \{v\}$. By Proposition~\ref{prop:n17-113} (Step~3), either:
+\begin{itemize}
+  \item \emph{Case 1:} $L_{17}$ is switching-and-relabeling equivalent to one of $E_1, E_2, E_3, E_4$. Scanning all $4 \times 2^{16} = 262{,}144$ $1$-vertex extensions with $0 \to 17$ (in \texttt{verify\_conjd\_n18\_123\_pure.py}, \S2.1) yields exactly $222$ $H_9^{(14)}$-free $18$-tournaments ($E_1$: $0$, $E_2$: $32$, $E_3$: $32$, $E_4$: $158$).
+  \item \emph{Case 2:} $L_{17}$ contains a $4$-set $Q$ satisfying the $N = 17$ criterion on $13$ vertices. Re-inserting $v$ forces $c^{(14)}$ into an exact ranked list of $145$ $G_{192}$-orbits ($18{,}004$ lookup tuples). Choosing $Q$ of minimum orbit rank $i^* \in \{0, \dots, 144\}$, normalizing $14 \to U$ and $14 \to 15$ (via optional global arc reversal followed by switching $U$, preserving $B^{(3)}_{18, L}|_{\Pbox_{11, 2}}$ by Theorem~\ref{thm:seidel-inv} and leaving $32$ internal $Q$-tournaments), ordering each atom along a R\'edei path, and running $2$-round pairwise AC-3 plus uncapped MRV backtracking with unique-minimum-orbit pruning (\S2.2) exhausts all $145$ orbits in $9{,}486$ MRV nodes ($105$ orbits dead at $0$ nodes) and yields $181$ surviving leaves.
+\end{itemize}
+With zero signature deduplication, every single one of the $403$ surviving leaves ($222$ Case~1 + $181$ Case~2) is validated as a tournament and directly certified over $\F_{32} := \F_2[\alpha]/(\alpha^5 + \alpha^2 + 1)$ via $36 \times 36$ Gauss--Jordan inversion and full $1{,}296$-entry verification $B \cdot B^{-1} = I_{36}$ ($403 / 403$ PASS, $0$ fail).
+\end{proof}
+
+%-----------------------------------------------------------------------------
+\subsection{$N = 19, (13, 3)$: Bordered $40 \times 40$ zero-peel `3-Coalesce' $N = 19 \to 15$, Edmonds $M_{\mathrm{aff}}^{\vee 3} \vee M_{T_{k_0}}$, and $166$-leaf $\F_{32}$ closure}
+\label{subsec:n19-133}
+%-----------------------------------------------------------------------------
+
+\begin{proposition}[$N = 19, (13, 3)$ --- Zero-SAT Proof]
+\label{prop:n19-133}
+For every $19$-tournament $L$, $\det \mathcal{N}_{19, L} \ne 0$ ($\dim = 40$ on $\Pbox_{12, 2} \oplus K$), so $\Bform_{19, L}$ is non-degenerate on $\Pbox_{13, 3}$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:bridge} and Theorem~\ref{thm:seidel-inv}, $\mathcal{N}_{19, L}$ ($40 \times 40$) is symmetric alternating and entry-for-entry invariant under Seidel switching and arc reversal.
+
+\smallskip\noindent\emph{Step 1 (Bordered zero-peel `3-Coalesce' telescoping factorization $N = 19 \to 15$).}
+For any ordered quadruple $(r, a_1, a_2, a_3)$ in $V$, set $Q := \{r, a_1, a_2, a_3\}$, $R := V \setminus Q$ ($|R| = 15$), $V_{\mathrm{rem}} := R \cup \{r\}$ ($|V_{\mathrm{rem}}| = 16$), $T_k := \{u \in R : L_{u, a_k} \ne L_{u, r}\}$, and choose coalescence parameters $\alpha_1, \alpha_2, \alpha_3$ algebraically independent over $\F_2(w_R)$, setting $c_k := \alpha_k^{-1} \prod_{\ell \ne k}(\alpha_k + \alpha_\ell)^{-1}$ ($k = 1, 2, 3$). Specializing $w_{a_k} := w_r + \varepsilon \alpha_k$ and changing basis on $\Pbox_{12, 2} \oplus K$ to $30$ bulk functions $f_{i, j} := \prod_{s=1}^3(X + w_{a_s}) X^i Y^j$ ($0 \le i \le 9, 0 \le j \le 2$), $9$ border functions $\phi^{(k)}_m := \varepsilon \prod_{\ell \ne k}(X + w_{a_\ell}) Y^m$, and $\widetilde{e}_\psi := \varepsilon^3 e_\psi$ ($\Delta_{\mathrm{init}} = \varepsilon^{21} V_3(\alpha)^3$) yields
+\[
+  \lim_{\varepsilon \to 0} \varepsilon^{42} \det \mathcal{N}_{19, L}
+  = \frac{(\lambda_r^{(V_{\mathrm{rem}})})^{20}}{\alpha_1^6 \alpha_2^6 \alpha_3^6 V_3(\alpha)^6} \det \mathcal{M}^{(3)}_{19, L},
+\]
+where $\mathcal{M}^{(3)}_{19, L}$ ($40 \times 40$ on $\Pbox_{9, 2} \oplus K^{10}$) has bulk block $B^{(3)}_{V_{\mathrm{rem}}}|_{\Pbox_{9, 2}}$, border functionals $\ell^{(k)}_m$, and $10$th border functional $\mu(F) := \sum_{k=1}^3 c_k \sum_{u \in T_k} \lambda_u^{(V_{\mathrm{rem}})}(w_u + w_r)^2 F(w_u, w_r)$. Replacing $\mu$ by the unitriangular telescoping combination $\widetilde{\mu} := \mu + \sum_{k=1}^3 c_k(w_r^{-1}\ell^{(k)}_0 + w_r^{-2}\ell^{(k)}_1 + w_r^{-3}\ell^{(k)}_2)$ cancels the leading $w_r^2, w_r, 1$ terms identically via $(w_u + w_r)^2 + (w_u + w_r)^3(w_r^{-1} + w_r^{-2} w_u + w_r^{-3} w_u^2) = a_r^{-1} t w_u^3 + O(t^2)$ under $w_r := a_r t^{-1}$ ($t \to 0$). Decomposing $\Pbox_{9, 2} = (Y + w_r)\Pbox_{9, 1} \oplus \{X^i Y^2\}_{0 \le i \le 9}$ ($\Delta_{\mathrm{bas}} = w_r^{20}$) and conjugating by $D_t := \diag(I_{20}, I_{10}, t^4 I_9, I_1)$ yields
+\[
+  \lim_{t \to 0} t^{32} \det \mathcal{M}^{(3)}_{19, L}
+  = a_r^{32} \bigl(\det H_{10}\bigr)^2 \det\!\Bigl(B^{(3)}_{15, L|_R}\Big|_{\Pbox_{9, 1}}\Bigr),
+\]
+where $H_{10} := [H_3(T_1) \mid H_3(T_2) \mid H_3(T_3) \mid \sum_{k=1}^3 c_k h_3(T_k)]$ ($10 \times 10$, $(h_3(T_k))_i := \sum_{u \in T_k} \lambda_u^{(R)} w_u^{i+3}$) and $\det(B^{(3)}_{15, L|_R}|_{\Pbox_{9, 1}}) \ne 0$ for every $15$-tournament $L|_R$ by Theorem~\ref{thm:4s7} at $s = 2$ ($100\%$ pure math).
+
+\smallskip\noindent\emph{Step 2 (Exact Edmonds $M_{\mathrm{aff}}^{\vee 3} \vee M_{T_{k_0}}$ criterion for $\det H_{10} \ne 0$).}
+Because $\alpha_1, \alpha_2, \alpha_3$ are algebraically independent over $\F_2(w_R)$, the rational functions $c_1, c_2, c_3 \in \F_2(\alpha_1, \alpha_2, \alpha_3)$ are linearly independent over $\F_2(w_R)$, so $\det H_{10} \ne 0$ iff at least one $H^{(k)}_{10}$ (giving $4$ columns to $T_k$ and $3$ to the other two) is non-singular. For the $8$-atom vector $c = (c_0, \dots, c_7)$ ($\sum c_x = 15$), there exists $r \in Q$ making $\det H_{10} \ne 0$ iff: (1) $\max c_x \le 5$, (2) $c_{\max 1} + c_{\max 2} \le 9$, and (3) every affine hyperplane of $\F_2^3$ has weight in $[3, 12]$ ($467 / 1{,}397$ $G_{192}$-orbits). Necessity follows from Lagrange vanishing ($\deg \le 12 < 14$) and support counts. For sufficiency, choosing $r \in Q$ so that a coordinate hyperplane $T_1$ separates any sum-$9$ pair (or satisfies $|T_1| \in [4, 11]$ when $c_{\max 1} + c_{\max 2} \le 8$), Edmonds' Matroid Union Theorem on $M_{\mathrm{aff}}^{\vee 3} \vee M_{T_1}$ (rank $14$ on $15$ vertices) partitions $R = B_1 \sqcup B_2 \sqcup B_3 \sqcup U_3$ into three disjoint affine bases $B_1, B_2, B_3$ of $\F_2^3$ plus a $3$-vertex residual set $U := U_3$ with $|U_3 \cap T_1| \in \{1, 2\}$. Taking distinct algebraically independent auxiliary parameters over $\F_2$ for cluster centres $z_1, z_2, z_3$, residual nodes $\{w_u\}_{u \in U_3}$, and local offsets $\{y_u\}_{u \in B_1 \sqcup B_2 \sqcup B_3}$, specialize $w_u := z_k + \varepsilon y_u$ on $B_k$ ($k = 1, 2, 3$) and set $q_k := \bigl[\prod_{j \ne k}(z_k + z_j) \prod_{u \in U_3}(z_k + w_u)\bigr]^{-1}$, $V_3(z) := \prod_{1 \le i < j \le 3}(z_i + z_j)$, and $V_4(y^{(k)}) := \prod_{u < v \in B_k}(y_u + y_v)$ (with local $3 \times 3$ moment blocks $C_k$ as in Proposition~\ref{prop:n18-123}). Applying the $10$-element monic Hermite--Lagrange row basis $\{P_{k, \alpha}, P_*(X) := \prod_{k=1}^3(X + z_k)^3\}$ with row scaling $\varepsilon^{18}$ and unit-determinant column operation $Q(X) = \prod_{k=1}^3(X + z_k)$ on column $3$ of $H_4(T_1)$ gives
+\[
+  \lim_{\varepsilon \to 0} \varepsilon^{18} \det H^{(1)}_{10}
+  = V_3(z)^{-6} \Bigl(\sum_{u \in U_3 \cap T_1} \lambda_u^{(U_3)}\Bigr) \prod_{k = 1}^3 \bigl(q_k^3\, V_4(y^{(k)})^{-1}\bigr) \ne 0,
+\]
+where $\sum_{u \in U_3 \cap T_1} \lambda_u^{(U_3)} = \lambda_s^{(U_3)} \ne 0$ by characteristic-$2$ Lagrange vanishing on $U_3$.
+
+\smallskip\noindent\emph{Step 3 (Exhaustive zero-SAT classification of $H_{10}^{(15)}$-free $19$-tournaments and direct every-leaf $\F_{32}$ certification).}
+Deleting vertex $v = 18$ from an $H_{10}^{(15)}$-free $19$-tournament $L$ yields $L_{18} := L \setminus \{v\}$ (\texttt{verifiers/verify\_conjd\_n19\_133\_pure.py}, \S2):
+\begin{itemize}
+  \item \emph{Case 1 ($L_{18}$ is $H_9^{(14)}$-free):} Re-enumerating all $403$ leaves from Proposition~\ref{prop:n18-123} and verifying an explicit $153$-arc witness $(\mathrm{sw}, \mathrm{perm}, \mathrm{rev})$ on all $403 / 403$ leaves collapses them into exactly $61$ canonical classes. Exhaustively scanning all $61 \times 2^{17} = 7{,}995{,}392$ $1$-vertex extensions ($0 \to 18$) yields exactly $166$ surviving $H_{10}^{(15)}$-free $19$-tournament leaves.
+  \item \emph{Case 2 ($L_{18}$ is not $H_9^{(14)}$-free):} Re-inserting $v$ into an $H_9^{(14)}$-winning $4$-set $Q$ forces $c^{(15)}$ into an exact ranked list of $85$ $G_{192}$-orbits ($11{,}256$ lookup tuples). Two-round pairwise AC-3 plus uncapped MRV backtracking with unique-minimum-orbit pruning exhausts all $85$ orbits in $102$ total MRV nodes ($83$ dead at $0$ nodes) and proves \emph{zero} Case-2 leaves exist ($0$ survivors).
+\end{itemize}
+Every single one of the $166$ surviving leaves is validated as a tournament and directly certified over $\F_{32}$ via $40 \times 40$ Gauss--Jordan inversion and full $1{,}600$-entry multiplication check $\mathcal{N} \cdot \mathcal{N}^{-1} = I_{40}$ ($166 / 166$ PASS, $0$ fail).
+\end{proof}
+
+%-----------------------------------------------------------------------------
+\subsection{$N = 20, (14, 3)$: Unbordered $42 \times 42$ `3-Coalesce + 1-Peel' $N = 20 \to 15$, Edmonds $M_{\mathrm{aff}(\F_2^4)}^{\vee 2} \vee M_{\mathrm{aff}(\F_2^3)}$, and $20{,}844$-leaf $\F_{32}$ closure}
+\label{subsec:n20-143}
+%-----------------------------------------------------------------------------
+
+\begin{proposition}[$N = 20, (14, 3)$ --- Zero-SAT Proof]
+\label{prop:n20-143}
+For every $20$-tournament $L$, $\det(B^{(3)}_{20, L}|_{\Pbox_{13, 2}}) \ne 0$ ($\dim = 42$, unbordered), so $\Bform_{20, L}$ is non-degenerate on $\Pbox_{14, 3}$.
+\end{proposition}
+
+\begin{proof}
+Because $\dim \Pbox_{13, 2} = 42$ is even, Lemma~\ref{lem:bridge} and Theorem~\ref{thm:seidel-inv} reduce the theorem directly to the unbordered $42 \times 42$ symmetric alternating matrix $B^{(3)}_{20, L}|_{\Pbox_{13, 2}}$, which is entry-for-entry Seidel-switching and arc-reversal invariant.
+
+\smallskip\noindent\emph{Step 1 (Two-scale `3-Coalesce + 1-Peel' factorization $N = 20 \to 15$).}
+For any ordered $5$-tuple $(r, a_1, a_2, a_3, p)$ in $V$, set $Q := \{r, a_1, a_2, a_3\}$, $R := V \setminus (Q \cup \{p\})$ ($|R| = 15$), $V_{\mathrm{rem}} := R \cup \{r, p\}$ ($|V_{\mathrm{rem}}| = 17$), $T_k^{\mathrm{rem}} := \{u \in V_{\mathrm{rem}} \setminus \{r\} : L_{u, a_k} \ne L_{u, r}\}$, $T_k := T_k^{\mathrm{rem}} \cap R$, and $T_p := \{u \in R : L_{u, p} \ne L_{u, r}\}$. Coalescing $w_{a_k} := w_r + \varepsilon \alpha_k$ ($k = 1, 2, 3$) on $\Pbox_{13, 2}$ ($\Delta_{\mathrm{init}} = \varepsilon^{18} V_3(\alpha)^3$) yields
+\[
+  \lim_{\varepsilon \to 0} \varepsilon^{36} \det\!\Bigl(B^{(3)}_{20, L}\Big|_{\Pbox_{13, 2}}\Bigr)
+  = \frac{(\lambda_r^{(V_{\mathrm{rem}})})^{18}}{\alpha_1^6 \alpha_2^6 \alpha_3^6 V_3(\alpha)^6} \det \mathcal{M}^{(3)}_{20, L},
+\]
+where $\mathcal{M}^{(3)}_{20, L}$ ($42 \times 42$ on $\Pbox_{10, 2} \oplus K^9$) has bulk block $B^{(3)}_{V_{\mathrm{rem}}}|_{\Pbox_{10, 2}}$ and $9$ border functionals $\ell^{(k)}_m$. Next specialize $(w_r, w_p) := (a_r t^{-2}, a_p t^{-1})$ ($t \to 0$) and decompose $\Pbox_{10, 2} = W_B \oplus W_r \oplus W_p$ ($\dim = 20 + 11 + 2$) via $W_B := (X + w_p)(Y + w_r)\Pbox_{9, 1}$, $W_r := \{X^i Y^2\}_{0 \le i \le 10}$, and $W_p := \{X^{10}(Y + w_r)Y^j\}_{j \in \{0, 1\}}$ ($\Delta_{\mathrm{bas}} = w_r^{22} w_p^{20}$). Conjugating by $D_t := \diag(I_{20}, t^{-2} I_{11}, t^9 I_9, t^{-1} I_2)$ yields $(W_B \oplus W_p) \times (L_1 \oplus L_2 \oplus L_3) \equiv 0$, $W_B \times W_B \to B^{(3)}_{15, L|_R}|_{\Pbox_{9, 1}}$, $(W_B \oplus W_r) \times W_r = O(t) \to 0$, $(W_B \oplus W_p) \times W_p = O(1)$ (which drops out of the Laplace block determinant), $W_r \times L_k \to a_r^4 a_p^{-1} H_3(T_k)$, and $W_r \times W_p \to a_r^{-1} a_p^{-1} H_2(T_p)$ (via the tied $t^3$ terms $(u, p)$ and $(u, r)$ summing $L_{u, p} + L_{u, r} = \one[u \in T_p]$). Dividing by $a_r^{44} a_p^{40}$ yields
+\[
+  \lim_{t \to 0} t^{-14} \det \mathcal{M}^{(3)}_{20, L}
+  = a_r^{24} a_p^{-62} \bigl(\det H_{11}\bigr)^2 \det\!\Bigl(B^{(3)}_{15, L|_R}\Big|_{\Pbox_{9, 1}}\Bigr),
+\]
+where $H_{11} := [H_3(T_1) \mid H_3(T_2) \mid H_3(T_3) \mid H_2(T_p)]$ ($11 \times 11$ over $\F_2(w_R)$) and $\det(B^{(3)}_{15, L|_R}|_{\Pbox_{9, 1}}) \ne 0$ for every $15$-tournament $L|_R$ by Theorem~\ref{thm:4s7} at $s = 2$ ($100\%$ pure math).
+
+\smallskip\noindent\emph{Step 2 (Exact Edmonds $M_{\mathrm{aff}(\F_2^4)}^{\vee 2} \vee M_{\mathrm{aff}(\F_2^3)}$ criterion for $\det H_{11} \ne 0$).}
+Let $c = (c_0, \dots, c_{15})$ ($\sum c_x = 15$) be the $16$-atom count vector of $\pi(u) = (\one_{T_1}(u), \one_{T_2}(u), \one_{T_3}(u), \one_{T_p}(u)) \in \F_2^4$ on $R$ ($e_4 := (0, 0, 0, 1)$), and for any subset $F \subseteq \F_2^4$ write $c(F) := \sum_{x \in F} c_x$ for its total vertex weight. Writing $r_4, r_3$ for the affine ranks in $\F_2^4$ and its $\F_2^3$ $Q$-projection, $\det H_{11} \ne 0$ iff $c(F) \le 2 r_4(F) + r_3(F) + 1$ for every nonempty affine flat $F \subset \F_2^4$: namely (1) $\max c_x \le 4$; (2) $c_x + c_{x \oplus e_4} \le 6$ and $c_x + c_y \le 7$ ($x \ne y$); (3) every affine $2$-flat sums to $\le 9$ if it contains direction $e_4$ and $\le 10$ otherwise; and (4) every $Q$-hyperplane has weight in $[3, 12]$ while every $p$-hyperplane has weight in $[2, 13]$. Necessity follows from support bounds $15 - c(F) \ge 3(4 - r_3) + 2(1 + r_3 - r_4) = 14 - 2 r_4 - r_3$ via Lagrange vanishing ($\deg \le 12 < 14$). For sufficiency, Edmonds' Matroid Union Theorem on $M_{\mathrm{aff}(\F_2^4)}^{\vee 2} \vee M_{\mathrm{aff}(\F_2^3)}$ (rank $14$ on $15$ vertices) partitions $R = B_1 \sqcup B_2 \sqcup B_3 \sqcup \{u_*\}$ into two disjoint affine bases $B_1, B_2$ of $\F_2^4$ (size $5$ each), one affine base $B_3$ of $\F_2^3$ (size $4$), and a $1$-vertex residual set $U := \{u_*\}$. Introduce distinct algebraically independent auxiliary parameters over $\F_2$ for cluster centres $z_1, z_2, z_3$, the residual node $w_{u_*}$, and local offsets $\{y_q\}_{q \in B_1 \sqcup B_2 \sqcup B_3}$, specialize $w_q := z_k + \varepsilon y_q$ on $B_k$ ($k = 1, 2, 3$), and set $V_3(z) := \prod_{1 \le i < j \le 3}(z_i + z_j)$, $V_{|B_k|}(y^{(k)}) := \prod_{u < v \in B_k}(y_u + y_v)$, $\lambda_q^{(B_k, y)} := \prod_{v \in B_k \setminus \{q\}}(y_q + y_v)^{-1}$, and
+\[
+  q_k := \biggl[\prod_{j \ne k}(z_k + z_j) \prod_{u \in \{u_*\}}(z_k + w_u)\biggr]^{-1} \qquad (k = 1, 2, 3).
+\]
+Passing to the $11$-element monic Hermite--Lagrange row basis $P_{1, \alpha} = (X + z_2)^4(X + z_3)^3(X + z_1)^\alpha$ ($0 \le \alpha \le 3$), $P_{2, \alpha} = (X + z_1)^4(X + z_3)^3(X + z_2)^\alpha$ ($0 \le \alpha \le 3$), $P_{3, \alpha} = (X + z_1)^4(X + z_2)^4(X + z_3)^\alpha$ ($0 \le \alpha \le 2$) with total row scaling $\varepsilon^{26}$ produces local $4 \times 4$ moment matrices $(C^{(5)}_{B_k})_{\alpha, j} := \sum_{q \in B_k} \lambda_q^{(B_k, y)} y_q^\alpha \pi_j(q)$ ($0 \le \alpha \le 3$, $1 \le j \le 4$; $k = 1, 2$, with $5 \times 4$ indicator matrix $M^{(4)}_k$ satisfying $\det_{\F_2}[\one \mid M^{(4)}_k] = 1$, hence $\det C^{(5)}_{B_k} = V_5(y^{(k)})^{-1} \ne 0$) and the local $3 \times 3$ moment matrix $(C^{(4)}_{B_3})_{\alpha, j} := \sum_{q \in B_3} \lambda_q^{(B_3, y)} y_q^\alpha \one_{T_j}(q)$ ($0 \le \alpha \le 2$, $1 \le j \le 3$, satisfying $\det C^{(4)}_{B_3} = V_4(y^{(3)})^{-1} \ne 0$), yielding
+\[
+  \lim_{\varepsilon \to 0} \varepsilon^{26} \det H_{11}
+  = \frac{(z_1 + z_2)\, V_3(z)^3}{(z_1 + z_2)^{16} (z_1 + z_3)^{12} (z_2 + z_3)^{12}}
+    \cdot \frac{q_1^4\, q_2^4\, q_3^3}{V_5(y^{(1)})\, V_5(y^{(2)})\, V_4(y^{(3)})} \ne 0.
+\]
+
+\smallskip\noindent\emph{Step 3 (Exhaustive zero-SAT classification of $H_{11}^{(15)}$-free $20$-tournaments and direct every-leaf $\F_{32}$ certification).}
+Call a $20$-tournament $L$ $H_{11}^{(15)}$-free if no unordered $5$-subset $S_5 \subset V$ wins Step~2 for any choice of $p \in S_5$. Deleting vertex $v = 19$ yields $L_{19} := L \setminus \{v\}$ (\texttt{verifiers/verify\_conjd\_n20\_143\_pure.py}, \S2):
+\begin{itemize}
+  \item \emph{Case 1 ($L_{19}$ is $H_{10}^{(15)}$-free):} Re-running the self-contained chain from Propositions~\ref{prop:n18-123}--\ref{prop:n19-133} ($403$ $18$-leaves $\to$ $61$ classes $\to$ $166$ $19$-leaves) and verifying an explicit $171$-arc witness $(\mathrm{sw}, \mathrm{perm}, \mathrm{rev})$ on all $166 / 166$ leaves collapses them into exactly $9$ canonical $19$-classes. Exhaustively scanning all $9 \times 2^{18} = 2{,}359{,}296$ $1$-vertex extensions ($0 \to 19$) yields exactly $3{,}621$ surviving Case-1 $H_{11}^{(15)}$-free $20$-tournaments.
+  \item \emph{Case 2 ($L_{19}$ is not $H_{10}^{(15)}$-free):} Re-inserting $v$ into an $H_{10}^{(15)}$-winning $4$-set $Q$ forces its $16$-vertex $8$-atom count vector $c^{(16)}$ into an exact ranked list of $829$ $G_{192}$-orbits ($111{,}371$ lookup tuples). Normalizing $Q = \{16, 17, 18, 19\}$ to its minimum-rank orbit $i^* \in \{0, \dots, 828\}$ with $16 \to U$, canonical internal $Q$-tournament modulo $\operatorname{Stab}_{G_{192}}(\mathcal{C}_{i^*}) \times \Z_2$ (optional arc reversal plus post-reversal switch of $U$), and R\'edei Hamiltonian paths inside each atom, then running $2$-round early-exit pairwise AC-3 and uncapped MRV backtracking exhausts all $829$ orbits in $148{,}333$ total MRV nodes ($526$ orbits dead at $0$ nodes) and yields $17{,}223$ surviving Case-2 $20$-tournament leaves (a superset of all Case-2 $H_{11}^{(15)}$-free $20$-tournaments).
+\end{itemize}
+With zero signature deduplication, every single one of the $20{,}844$ surviving leaves ($3{,}621$ Case~1 + $17{,}223$ Case~2) is validated as a tournament and directly certified over $\F_{32}$ via $42 \times 42$ Gauss--Jordan inversion and full $1{,}764$-entry multiplication check $B \cdot B^{-1} = I_{42}$ ($20{,}844 / 20{,}844$ PASS, $0$ fail).
+\end{proof}
+
+Combining Propositions~\ref{prop:n12}--\ref{prop:n20-143} (and Theorem~\ref{thm:main-e2} for $N \le 11$) proves Theorem~\ref{thm:main-e3}.
 
 %=============================================================================
-\section{First Two $e_2 = 4$ Theorems: Zero-SAT Closure of $N = 14, (7, 4)$ and $N = 15, (8, 4)$}
+\section{Higher Unbalanced Boxes ($e_2 \in \{4, 5\}$): Zero-SAT Closure of $N = 14, (7, 4)$, $N = 15, (8, 4)$, $N = 17, (10, 4)$, and $N = 18, (10, 5)$}
 \label{sec:e4}
 %=============================================================================
 
-We now prove Theorem~\ref{thm:main-e4}, establishing non-degeneracy of $\Bform_{14, L}$ on $\Pbox_{7, 4}$ ($\dim = 40$; Sections~5.1--5.3) and of $\Bform_{15, L}$ on $\Pbox_{8, 4}$ ($\dim = 45$; Section~5.4) completely without SAT solvers. For $N = 14, (7, 4)$, Lemma~\ref{lem:bridge} and Theorem~\ref{thm:seidel-inv} reduce the theorem to showing $\det(B^{(3)}_{14, L}|_{\Pbox_{6, 3}}) \ne 0$ ($\dim = 28$), with $B^{(3)}_{14, L}|_{\Pbox_{6, 3}}$ entry-for-entry invariant under arbitrary Seidel switching.
+We now prove Theorem~\ref{thm:main-e4}, establishing non-degeneracy of $\Bform_{14, L}$ on $\Pbox_{7, 4}$ ($\dim = 40$; Sections~5.1--5.3), $\Bform_{15, L}$ on $\Pbox_{8, 4}$ ($\dim = 45$; Section~\ref{subsec:n15-84}), $\Bform_{17, L}$ on $\Pbox_{10, 4}$ ($\dim = 55$; Section~\ref{subsec:n17-104}), and the first unbalanced $e_2 = 5$ case $\Bform_{18, L}$ on $\Pbox_{10, 5}$ ($\dim = 66$; Section~\ref{subsec:n18-105}) completely without SAT solvers. For $N = 14, (7, 4)$, Lemma~\ref{lem:bridge} and Theorem~\ref{thm:seidel-inv} reduce the theorem to showing $\det(B^{(3)}_{14, L}|_{\Pbox_{6, 3}}) \ne 0$ ($\dim = 28$), with $B^{(3)}_{14, L}|_{\Pbox_{6, 3}}$ entry-for-entry invariant under arbitrary Seidel switching.
 
 \subsection{Simultaneous 2-target $(1, 1)$ coalescing and three-scale $t^{16}$ factorization}
 
@@ -1137,7 +1284,7 @@ Switch on $\{u \in R : L_{u, r} = 1\}$ (Theorem~\ref{thm:seidel-inv}) so $L_{u, 
   \lim_{t \to 0} t^{-66} \det \mathcal{M}^{(1)}_{15, L}
   = \frac{1}{a_r^8 a_p^{50}} \bigl(\det H_7\bigr)^2 \det\!\Bigl(B^{(3)}_{12, L|_R}\Big|_{\Pbox_{5, 2}}\Bigr),
 \]
-where $H_7 := [H_4(T_1) \mid H_3(T_p)]$ ($7 \times 7$ over $\F_2(w_R)$). Here $\det(B^{(3)}_{12, L|_R}|_{\Pbox_{5, 2}}) \ne 0$ for \emph{every} $12$-tournament $L|_R$ by Proposition~\ref{prop:n12} ($100\%$ pure math). Moreover, whenever the unordered triple $\{r, a, p\}$ has sorted $12$-vertex atom sizes satisfying $c_3 \le 5$ and $c_0 + c_1 \ge 3$ (the exact same $9$ winning partitions as Proposition~\ref{prop:n15-93}), ordering $(r, a; p)$ so that $T_1$ separates the two largest atoms $A_3, A_2$ yields a `2 + 3 + 3 + 3 + 1` cluster packing and exact $\varepsilon^{-10}$ Hermite--Lagrange pole $\lim_{\varepsilon \to 0} \varepsilon^{10} \det H_7 \ne 0$ exactly as in Proposition~\ref{prop:n15-93} (Step~2).
+where $H_7 := [H_4(T_1) \mid H_3(T_p)]$ ($7 \times 7$ over $\F_2(w_R)$). Here $\det(B^{(3)}_{12, L|_R}|_{\Pbox_{5, 2}}) \ne 0$ for \emph{every} $12$-tournament $L|_R$ by Proposition~\ref{prop:n12} ($100\%$ pure math). Moreover, whenever the unordered triple $\{r, a, p\}$ has sorted $12$-vertex atom sizes satisfying $c_3 \le 5$ and $c_0 + c_1 \ge 3$ (the exact same $9$ winning partitions as Proposition~\ref{prop:n15-93}), ordering $(r, a; p)$ so that $T_1$ separates the two largest atoms $A_3, A_2$ yields a $2 + 3 + 3 + 3 + 1$ cluster packing and exact $\varepsilon^{-10}$ Hermite--Lagrange pole $\lim_{\varepsilon \to 0} \varepsilon^{10} \det H_7 \ne 0$ exactly as in Proposition~\ref{prop:n15-93} (Step~2).
 
 \smallskip\noindent\emph{Step 2 (Direct reuse of the $N = 15$ Unique-Exception Lemma and explicit $\F_{16}$ certificate).}
 By Proposition~\ref{prop:n15-93} (Step~3), every $15$-tournament $L$ either contains a winning triple ($c_3 \le 5, c_0 + c_1 \ge 3$), in which case Step~1 immediately gives $\det(B^{(3)}_{15, L}|_{\Pbox_{7, 3}}) \ne 0$, or is Seidel-switching equivalent (up to vertex relabeling) to $L_*^{(15)} := T_5[C_3^5]$. For $L_*^{(15)}$, over $\F_{16} := \F_2[\alpha]/(\alpha^4 + \alpha + 1)$ (primitive polynomial \texttt{0x13}) at the $15$ distinct canonical nodes $w_u := u \in \F_{16}$ ($u = 0, 1, \dots, 14$), direct Gaussian elimination and full $32 \times 32$ matrix multiplication $B \cdot B^{-1} = I_{32}$ across all $1{,}024$ entries (\texttt{verifiers/verify\_conjd\_n15\_84\_pure.py}, \S3) certifies
@@ -1148,14 +1295,94 @@ By Proposition~\ref{prop:n15-93} (Step~3), every $15$-tournament $L$ either cont
 By Theorem~\ref{thm:seidel-inv}, $\det(B^{(3)}_{15, L}|_{\Pbox_{7, 3}}) \ne 0$ across the entire switching class of $T_5[C_3^5]$, proving Proposition~\ref{prop:n15-84} and Theorem~\ref{thm:main-e4}\textup{(b)}.
 \end{proof}
 
+%-----------------------------------------------------------------------------
+\subsection{$N = 17, (10, 4)$: Zero-peel `2-Coalesce' $N = 17 \to 14$, $4$-rainbow-triple criterion, and $2{,}529$-leaf $\F_{32}$ closure}
+\label{subsec:n17-104}
+%-----------------------------------------------------------------------------
+
+\begin{proposition}[$N = 17, (10, 4)$ --- Zero-SAT Proof]
+\label{prop:n17-104}
+For every $17$-tournament $L$, $\det(B^{(3)}_{17, L}|_{\Pbox_{9, 3}}) \ne 0$ ($\dim = 40$, unbordered), so $\Bform_{17, L}$ is non-degenerate on $\Pbox_{10, 4}$.
+\end{proposition}
+
+\begin{proof}
+Because $\dim \Pbox_{9, 3} = 40$ is even, Lemma~\ref{lem:bridge} and Theorem~\ref{thm:seidel-inv} reduce the theorem to the unbordered $40 \times 40$ symmetric alternating matrix $B^{(3)}_{17, L}|_{\Pbox_{9, 3}}$, which is entry-for-entry Seidel-switching and arc-reversal invariant.
+
+\smallskip\noindent\emph{Step 1 (Zero-peel `2-Coalesce' factorization $N = 17 \to 14$).}
+For any ordered triple $(r, a_1, a_2)$ in $V$, put $S_0 := \{r, a_1, a_2\}$, $R := V \setminus S_0$ ($|R| = 14$), $V_{\mathrm{rem}} := R \cup \{r\}$ ($|V_{\mathrm{rem}}| = 15$), and $T_k := \{u \in R : L_{u, a_k} \ne L_{u, r}\}$ ($k = 1, 2$). Specializing $w_{a_k} := w_r + \varepsilon \alpha_k$ ($\alpha_1 \ne \alpha_2 \in K^\times$) on $\Pbox_{9, 3}$ ($\Delta_{\mathrm{init}} = \varepsilon^{12}(\alpha_1 + \alpha_2)^4$) yields
+\[
+  \lim_{\varepsilon \to 0} \varepsilon^{24} \det\!\Bigl(B^{(3)}_{17, L}\Big|_{\Pbox_{9, 3}}\Bigr)
+  = \frac{(\lambda_r^{(V_{\mathrm{rem}})})^{16}}{\alpha_1^8 \alpha_2^8 (\alpha_1 + \alpha_2)^8} \det \mathcal{M}^{(2)}_{17, L},
+\]
+where $\mathcal{M}^{(2)}_{17, L}$ ($40 \times 40$ on $\Pbox_{7, 3} \oplus K^8$) has bulk block $B^{(3)}_{V_{\mathrm{rem}}}|_{\Pbox_{7, 3}}$ and $8$ border functionals $\ell_{k, m}$. Specializing $w_r := a_r t^{-1}$ ($t \to 0$, zero peel vertices), decomposing $\Pbox_{7, 3} = (Y + w_r)\Pbox_{7, 2} \oplus \{X^i Y^3\}_{0 \le i \le 7}$ ($\Delta_{\mathrm{bas}} = w_r^{24}$), and conjugating by $D_t := \diag(I_{24}, I_8, t^5 I_8)$ yields
+\[
+  \lim_{t \to 0} t^{32} \det \mathcal{M}^{(2)}_{17, L}
+  = a_r^{32} \bigl(\det H_8\bigr)^2 \det\!\Bigl(B^{(3)}_{14, L|_R}\Big|_{\Pbox_{7, 2}}\Bigr),
+\]
+where $H_8 := [H_4(T_1) \mid H_4(T_2)]$ ($8 \times 8$ over $\F_2(w_R)$) and $\det(B^{(3)}_{14, L|_R}|_{\Pbox_{7, 2}}) \ne 0$ for every $14$-tournament $L|_R$ by Proposition~\ref{prop:n14-83}.
+
+\smallskip\noindent\emph{Step 2 (Exact $4$-rainbow-triple criterion for $\det H_8 \ne 0$).}
+Let $c_0 \le c_1 \le c_2 \le c_3$ ($\sum c_i = 14$) be the sorted atom sizes of $S_0$ on $R$. We prove $\det H_8 \ne 0$ iff $c_3 \le 6$ and $c_0 + c_1 \ge 4$ ($12 / 47$ partitions of $14$). Necessity follows from Lagrange vanishing $H_4(T_k) = H_4(R \setminus T_k)$ ($\deg \le 10 < 13$) and support counts on $R \setminus A_3$ ($14 - c_3 \ge 8$) and all three bipartitions ($c_0 + c_1 \ge 4$). For sufficiency, greedily removing $2$ vertices $U := \{u_1, u_2\}$ from largest atoms leaves $12$ vertices with every atom of size $\le 4$, which greedily partition into four rainbow triples $B_1, B_2, B_3, B_4$ (each meeting $3$ distinct atoms). Taking distinct algebraically independent auxiliary parameters over $\F_2$ for cluster centres $z_1, \dots, z_4$, residual nodes $\{w_u\}_{u \in U}$, and local offsets $\{y_u\}_{u \in R \setminus U}$, specialize $w_u := z_k + \varepsilon y_u$ on $B_k$ ($k = 1, \dots, 4$) and set $V_4(z) := \prod_{1 \le i < j \le 4}(z_i + z_j)$, $\lambda_u^{(B_k, y)} := \prod_{v \in B_k \setminus \{u\}}(y_u + y_v)^{-1}$, and $q_k := \bigl[\prod_{j \ne k}(z_k + z_j) \prod_{u \in U}(z_k + w_u)\bigr]^{-1}$. Passing to the $8$-element Hermite--Lagrange row basis $P_{k, \alpha}(X) := (\prod_{\ell \ne k}(X + z_\ell)^2)(X + z_k)^\alpha$ ($1 \le k \le 4$, $0 \le \alpha \le 1$, $\det R_{\mathrm{row}} = V_4(z)^4$) with row scaling $\varepsilon^{12}$ isolates four local $2 \times 2$ moment blocks $(C_k)_{\alpha, j} := \sum_{u \in B_k} \lambda_u^{(B_k, y)} y_u^\alpha \one_{T_j}(u)$ ($0 \le \alpha \le 1$, $j \in \{1, 2\}$); writing $B_k = \{a, b, c\}$ with distinct indicators for $a, b$ relative to $c$ gives $\det C_k = \lambda_a^{(B_k, y)}\lambda_b^{(B_k, y)}(y_a + y_b) = V_3(y^{(k)})^{-1} \ne 0$, yielding $\lim_{\varepsilon \to 0} \varepsilon^{12} \det H_8 = V_4(z)^{-2} \prod_{k=1}^4 q_k^2 \det C_k \ne 0$.
+
+\smallskip\noindent\emph{Step 3 (Exhaustive reduction from $N = 15$ and direct every-leaf $\F_{32}$ certification).}
+Deleting any two vertices $u_1, u_2$ from an $H_8$-free $17$-tournament $L$ yields $L_{15} := L \setminus \{u_1, u_2\}$. By Proposition~\ref{prop:n15-93} (Step~3), either:
+\begin{itemize}
+  \item \emph{Case 1:} $L_{15} \sim T_5[C_3^5]$. Exhaustive scan of all $2^{14} = 16{,}384$ $1$-vertex extensions ($0 \to 15$) leaves $30$ valid $1$-extensions, and all $\binom{31}{2} \cdot 2 = 930$ pairs $(m_{15}, m_{16}, e_{15, 16})$ yield $195$ $H_8$-free $17$-tournaments (\texttt{verifiers/verify\_conjd\_n17\_104\_pure.py}, \S2.1).
+  \item \emph{Case 2:} $L_{15}$ contains a triple $S_0$ with $12$-vertex atom sizes $b_3 \le 5, b_0 + b_1 \ge 3$. Re-inserting $u_1, u_2$ forces the $14$-vertex atom sizes of $S_0$ in $L$ into the exact $6$-partition boundary $\{(2, 2, 3, 7), (1, 3, 3, 7), (1, 2, 4, 7), (0, 3, 4, 7), (1, 2, 5, 6), (0, 3, 5, 6)\}$. Using R\'edei Hamiltonian paths inside each atom, exact $8$-bit internal-$S_0$ tracking (\texttt{ok8}), $2$-round pairwise AC-3, and uncapped MRV backtracking ($316{,}969$ total MRV nodes across all $6$ partitions, \S2.2) yields $2{,}334$ surviving leaves.
+\end{itemize}
+With zero signature deduplication, every single one of the $2{,}529$ surviving leaves ($195$ Case~1 + $2{,}334$ Case~2) is validated as a tournament and directly certified over $\F_{32}$ via $40 \times 40$ Gauss--Jordan inversion and full $1{,}600$-entry verification $B \cdot B^{-1} = I_{40}$ ($2{,}529 / 2{,}529$ PASS, $0$ fail), proving Theorem~\ref{thm:main-e4}\textup{(c)}.
+\end{proof}
+
+%-----------------------------------------------------------------------------
+\subsection{$N = 18, (10, 5)$: First unbalanced $e_2 = 5$ theorem via two-scale `1-Coalesce + 1-Peel' $N = 18 \to 15$ and $3{,}086$-leaf $\F_{32}$ closure}
+\label{subsec:n18-105}
+%-----------------------------------------------------------------------------
+
+\begin{proposition}[$N = 18, (10, 5)$ --- First Unbalanced $e_2 = 5$ Theorem, Zero-SAT Proof]
+\label{prop:n18-105}
+For every $18$-tournament $L$, $\det(B^{(3)}_{18, L}|_{\Pbox_{9, 4}}) \ne 0$ ($\dim = 50$, unbordered), so $\Bform_{18, L}$ is non-degenerate on $\Pbox_{10, 5}$.
+\end{proposition}
+
+\begin{proof}
+Because $\dim \Pbox_{9, 4} = 50$ is even, Lemma~\ref{lem:bridge} and Theorem~\ref{thm:seidel-inv} reduce the theorem directly to the unbordered $50 \times 50$ symmetric alternating matrix $B^{(3)}_{18, L}|_{\Pbox_{9, 4}}$, which is entry-for-entry Seidel-switching and arc-reversal invariant.
+
+\smallskip\noindent\emph{Step 1 (Two-scale `1-Coalesce + 1-Peel' factorization $N = 18 \to 15$).}
+For any ordered triple $(r, a, p)$ in $V$, set $R := V \setminus \{r, a, p\}$ ($|R| = 15$), $V_{\mathrm{rem}} := V \setminus \{a\} = R \cup \{r, p\}$ ($|V_{\mathrm{rem}}| = 17$), $T_1^{\mathrm{all}} := \{u \in V_{\mathrm{rem}} \setminus \{r\} : L_{u, a} \ne L_{u, r}\}$, $T_1 := T_1^{\mathrm{all}} \cap R$, and $T_p := \{u \in R : L_{u, p} \ne L_{u, r}\}$. Coalescing $w_a := w_r + \varepsilon \alpha$ on $\Pbox_{9, 4}$ ($\Delta_{\mathrm{init}} = \varepsilon^5$) yields
+\[
+  \lim_{\varepsilon \to 0} \varepsilon^{10} \det\!\Bigl(B^{(3)}_{18, L}\Big|_{\Pbox_{9, 4}}\Bigr)
+  = \frac{(\lambda_r^{(V_{\mathrm{rem}})})^{10}}{\alpha^{10}} \det \mathcal{M}^{(1)}_{18, L},
+\]
+where $\mathcal{M}^{(1)}_{18, L}$ ($50 \times 50$ on $\Pbox_{8, 4} \oplus K^5$) has bulk block $B^{(3)}_{V_{\mathrm{rem}}}|_{\Pbox_{8, 4}}$ and $5$ border functionals $\ell_m$. Specializing $(w_r, w_p) := (a_r t^{-2}, a_p t^{-1})$ ($t \to 0$), decomposing $\Pbox_{8, 4} = W_B \oplus W_r \oplus W_p$ ($\dim = 32 + 9 + 4$) via $W_B := (X + w_p)(Y + w_r)\Pbox_{7, 3}$, $W_r := \{X^i Y^4\}_{0 \le i \le 8}$, and $W_p := \{X^8(Y + w_r)Y^j\}_{0 \le j \le 3}$ ($\Delta_{\mathrm{bas}} = w_r^{36} w_p^{32}$), and conjugating by $D_t := \diag(I_{32}, t^{-2} I_9, t^{13} I_5, t^{-1} I_4)$ yields $(W_B \oplus W_p) \times L_1 \equiv 0$, $W_B \times W_B = B^{(3)}_{15, L|_R}|_{\Pbox_{7, 3}}$, $(W_B \oplus W_r) \times W_r = O(t) \to 0$, $(W_B \oplus W_p) \times W_p = O(1)$ (which drops out by Laplace expansion), $W_r \times L_1 \to a_r^6 a_p^{-1} H_5(T_1)$, and $W_r \times W_p \to a_r^{-1} a_p^{-1} H_4(T_p)$ (via the tied $t^3$ terms $(u, r)$ and $(u, p)$ summing $L_{u, r} + L_{u, p} = \one[u \in T_p]$). Dividing by $a_r^{72} a_p^{64}$ yields
+\[
+  \lim_{t \to 0} t^{-122} \det \mathcal{M}^{(1)}_{18, L}
+  = a_r^{-20} a_p^{-82} \bigl(\det H_9\bigr)^2 \det\!\Bigl(B^{(3)}_{15, L|_R}\Big|_{\Pbox_{7, 3}}\Bigr),
+\]
+where $H_9 := [H_5(T_1) \mid H_4(T_p)]$ ($9 \times 9$ over $\F_2(w_R)$) and $\det(B^{(3)}_{15, L|_R}|_{\Pbox_{7, 3}}) \ne 0$ for every $15$-tournament $L|_R$ by Proposition~\ref{prop:n15-84}.
+
+\smallskip\noindent\emph{Step 2 (Exact $U_3 + 4$-rainbow-triple criterion for $\det H_9 \ne 0$).}
+Let $c_0 \le c_1 \le c_2 \le c_3$ ($\sum c_i = 15$) be the sorted atom sizes of $\{r, a, p\}$ on $R$. There exists an ordering of $(r, a, p)$ making $\det H_9 \ne 0$ iff $c_3 \le 6$ and $c_0 + c_1 \ge 4$ ($12 / 54$ partitions of $15$). Necessity follows from Lagrange vanishing ($\deg \le 12 < 14$) and support counts ($15 - c_3 \ge 9$ and $c_0 + c_1 \ge 4$). For sufficiency, ordering $(r, a, p)$ so $T_1 = A_1 \cup A_3$ and $T_p = A_0 \cup A_1$ (up to complement) allows extracting a $3$-vertex residual subset $U := U_3 \subset R$ with $|U_3 \cap T_1| \in \{1, 2\}$ such that $R \setminus U_3$ ($12$ vertices, every atom $\le 4$) partitions into four rainbow triples $B_1, B_2, B_3, B_4$. Taking distinct algebraically independent auxiliary parameters over $\F_2$ for cluster centres $z_1, \dots, z_4$, residual nodes $\{w_u\}_{u \in U_3}$, and local offsets $\{y_u\}_{u \in R \setminus U_3}$, specialize $w_u := z_k + \varepsilon y_u$ on $B_k$ ($k = 1, \dots, 4$) and set $V_4(z) := \prod_{1 \le i < j \le 4}(z_i + z_j)$, $\widetilde{q}_k := \bigl[\prod_{j \ne k}(z_k + z_j) \prod_{u \in U_3}(z_k + w_u)\bigr]^{-1}$, and local $2 \times 2$ moment blocks $(C_k)_{\alpha, j} := \sum_{u \in B_k} \lambda_u^{(B_k, y)} y_u^\alpha \one_{T_j}(u)$ ($0 \le \alpha \le 1$, $j \in \{1, p\}$, $\det C_k = V_3(y^{(k)})^{-1} \ne 0$ as in Proposition~\ref{prop:n17-104}). Applying the $9$-element Hermite--Lagrange row basis $\{P_{k, \alpha}, P_*(X) := \prod_{k=1}^4(X + z_k)^2\}$ ($\det R_{\mathrm{row}} = V_4(z)^4$) with row scaling $\varepsilon^{12}$ and monic column operation $Q(X) := \prod_{k=1}^4(X + z_k)$ on column $4$ of $H_5(T_1)$ gives
+\[
+  \lim_{\varepsilon \to 0} \varepsilon^{12} \det H_9
+  = V_4(z)^{-2} \Bigl(\sum_{u \in U_3 \cap T_1} \lambda_u^{(U_3)}\Bigr) \prod_{k = 1}^4 \bigl(\widetilde{q}_k^2 \det C_k\bigr) \ne 0.
+\]
+
+\smallskip\noindent\emph{Step 3 (Exhaustive reduction from $N = 17, (10, 4)$ and direct every-leaf $\F_{32}$ certification).}
+Deleting vertex $v = 17$ from an $H_9$-free $18$-tournament $L$ yields $L_{17} := L \setminus \{v\}$ (\texttt{verifiers/verify\_conjd\_n18\_105\_pure.py}, \S2):
+\begin{itemize}
+  \item \emph{Case 1 ($L_{17}$ is $H_8$-free):} Re-enumerating all $2{,}724$ $H_8$-free $17$-tournaments ($390$ from $T_5[C_3^5] + 2$ scanning both orders + $2{,}334$ from the $6$ boundary partitions of Proposition~\ref{prop:n17-104}) and verifying an explicit $136$-arc witness $(\mathrm{sw}, \mathrm{perm}, \mathrm{rev})$ on all $2{,}724 / 2{,}724$ leaves collapses them into exactly $28$ canonical classes. Exhaustively scanning all $28 \times 2^{16} = 1{,}835{,}008$ $1$-vertex extensions ($0 \to 17$) yields exactly $180$ surviving Case-1 $H_9$-free $18$-tournaments.
+  \item \emph{Case 2 ($L_{17}$ is not $H_8$-free):} Re-inserting $v$ into an $H_8$-winning triple $S_0$ forces its $15$-vertex atom sizes in $L$ into the exact $4$-partition ranked boundary $(2, 3, 3, 7) \prec (2, 2, 4, 7) \prec (1, 3, 4, 7) \prec (0, 4, 4, 7)$. Normalizing $S_0$ to its $\prec$-minimal partition with $s_0 \to R$, $s_0 \to s_1$ (via optional arc reversal plus switching $R$, leaving \texttt{ok4}), and R\'edei paths inside each atom, $2$-round pairwise AC-3 plus uncapped MRV backtracking exhausts all $4$ partitions in $125{,}839$ total MRV nodes ($63 + 18 + 501 + 2{,}324 = 2{,}906$ surviving leaves).
+\end{itemize}
+With zero signature deduplication, every single one of the $3{,}086$ surviving leaves ($180$ Case~1 + $2{,}906$ Case~2) is validated as a tournament and directly certified over $\F_{32}$ via $50 \times 50$ Gauss--Jordan inversion and full $2{,}500$-entry multiplication check $B \cdot B^{-1} = I_{50}$ ($3{,}086 / 3{,}086$ PASS, $0$ fail), proving Theorem~\ref{thm:main-e4}\textup{(d)}.
+\end{proof}
+
 %=============================================================================
 \section{Crossing-Number Consequences, Verification Suite, and Disclosure}
 \label{sec:consequences}
 %=============================================================================
 
-\subsection{Complete closure of $N \le 15$ and self-contained proof of Corollary~\ref{cor:main-iocr}}
+\subsection{Complete $N = 5$--$20$ coverage and self-contained proof of Corollary~\ref{cor:main-iocr}}
 
-At $N = 14$ ($e_1 + e_2 = 11$, $12$ boxes) and $N = 15$ ($e_1 + e_2 = 12$, $13$ boxes), every local-detector box is now resolved without SAT solvers. Table~\ref{tab:n14-n15-boxes} records the complete resolution of all $25$ boxes at $N = 14$ and $N = 15$.
+At $N = 14$ ($e_1 + e_2 = 11$, $12$ boxes) and $N = 15$ ($e_1 + e_2 = 12$, $13$ boxes), every local-detector box is resolved without SAT solvers (Table~\ref{tab:n14-n15-boxes}); Table~\ref{tab:n5-n20-summary} summarizes the complete Conjecture~D and crossing-number coverage across all $5 \le N \le 20$.
 
 \begin{table}[ht]
 \centering
@@ -1180,6 +1407,28 @@ $15$ & $(9, 3)$ & $(3, 9)$ & Proposition~\ref{prop:n15-93} (zero-peel $\widetild
 $15$ & $(8, 4)$ & $(4, 8)$ & Proposition~\ref{prop:n15-84} (1-coal.+1-peel $15{\to}12$ + $\F_{16}$ witness) \\
 $15$ & $(7, 5)$ & $(5, 7)$ & Proposition~\ref{prop:small} ($|e_1 - e_2| = 2$, pure math) \\
 $15$ & $(6, 6)$ & self & Balanced detector~\cite[Theorem~3]{SS} (pure math) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Complete Conjecture~D box coverage (up to coordinate exchange $(e_1, e_2) \leftrightarrow (e_2, e_1)$) and $\iocr(K_{l, m, N}) \ge \dim S(l, m, N)$ ranges for $5 \le N \le 20$.}
+\label{tab:n5-n20-summary}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}cccll@{}}
+\toprule
+$N$ & Closed & Open Boxes & Newly Closed ($N \ge 16$) & Open $l$ for $\iocr(K_{l, m, N})$ \\
+\midrule
+$5\text{--}11$ & All & None & --- (100\% pure math) & None (all $l \ge 1$) \\
+$12, 13$ & $5/5$, $6/6$ & None & --- (100\% pure math) & None (all $l \ge 1$) \\
+$14, 15$ & $6/6$, $7/7$ & None & --- (zero-SAT complete) & None (all $l \ge 1$) \\
+$16$ & $5/7$ & $(9,4), (8,5)$ & $(10,3)$ (Prop.~\ref{prop:n16-103}) & $l \in \{5, 6, 7, 8\}$ \\
+$17$ & $7/8$ & $(9,5)$ & $(11,3), (10,4)$ (Props.~\ref{prop:n17-113}, \ref{prop:n17-104}) & $l \in \{6, 7\}$ only \\
+$18$ & $6/8$ & $(11,4), (9,6)$ & $(12,3), (10,5)$ (Props.~\ref{prop:n18-123}, \ref{prop:n18-105}) & $l \in \{5, 6, 8, 9, 10\}$ \\
+$19$ & $6/9$ & $(12,4), (11,5), (10,6)$ & $(13,3)$ (Prop.~\ref{prop:n19-133}) & $l \in \{6, 7, 8, 9, 10, 11\}$ \\
+$20$ & $5/9$ & $(13,4), (12,5), (11,6), (10,7)$ & $(14,3)$ (Prop.~\ref{prop:n20-143}) & $l \in \{5, \dots, 12\}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1269,7 +1518,7 @@ Now $P(x, u, x, v)$ has $x$-degree at most $d_x + d_y = M - 3$, so it vanishes i
   \item For $1 \le N \le 15$ and all $l \ge 1$, every nonnegative residual box $(e_1^{(1)}, e_2^{(1)})$ and $(e_1^{(2)}, e_2^{(2)})$ is non-degenerate by Part~\textup{(a)}, giving all $M$ roots in $B^+$.
   \item For every $N \ge 7$ and $l \in \{1, 2, 3, 4\}$ (and also $l = 5$ whenever $N \ge 7$ is odd), $A_2$'s residual box $(d_u - l + 1, d_v - 1)$ satisfies $|e_1^{(2)} - e_2^{(2)}| \le 2$ (covered by~\cite[Theorem~3]{SS} and Proposition~\ref{prop:small}); together with $B$, this already yields $m + l_2 = M - l_1 \ge M - 2 > M - 3$ distinct roots without invoking $A_1$.
   \item For every $N \ge 7$ and $l \in \{N - 5, \dots, N - 1\} \cup \Z_{\ge N}$, every nonnegative residual box has $\min(e_1, e_2) \le 2$, covered by Theorem~\ref{thm:main-e2}.
-  \item For $N = 16$ with $l \notin \{5, 6, 7, 8\}$ and $N = 17$ with $l \notin \{6, 7, 8, 9\}$, every required residual box is covered by~\cite[Theorem~3]{SS} and Theorems~\ref{thm:main-e2}--\ref{thm:main-e3} (specifically at $N = 16$, $l \in \{9, 10\}$ invoke $(10, 3)$ via Proposition~\ref{prop:n16-103}; at $N = 17$, $l = 5$ uses the $A_2$-only shortcut on $(6, 8)$ via Proposition~\ref{prop:small}, and $l \in \{10, 11\}$ invoke $(11, 3)$ via Proposition~\ref{prop:n17-113}).
+  \item For $N = 16$ ($l \notin \{5, 6, 7, 8\}$), $N = 17$ ($l \notin \{6, 7\}$), $N = 18$ ($l \notin \{5, 6, 8, 9, 10\}$), $N = 19$ ($l \notin \{6, \dots, 11\}$), and $N = 20$ ($l \notin \{5, \dots, 12\}$), every required residual box is covered by~\cite[Theorem~3]{SS} and Theorems~\ref{thm:main-e2}--\ref{thm:main-e4} (specifically: at $N = 16$, $l \in \{9, 10\}$ invoke $(10, 3)$; at $N = 17$, $l \in \{8, 9\}$ invoke $(10, 4)$ via Proposition~\ref{prop:n17-104} and $l \in \{9, 10, 11\}$ invoke $(11, 3)$ via Proposition~\ref{prop:n17-113}; at $N = 18$, $l = 7$ invokes $(10, 5)$ via Proposition~\ref{prop:n18-105} and $l \in \{11, 12\}$ invoke $(12, 3)$ via Proposition~\ref{prop:n18-123}; at $N = 19$, $l \in \{12, 13\}$ invoke $(13, 3)$ via Proposition~\ref{prop:n19-133}; and at $N = 20$, $l \in \{13, 14\}$ invoke $(14, 3)$ via Proposition~\ref{prop:n20-143}, while $l \le 4$ for all $N$ and $l = 5$ for odd $N$ use the $A_2$-only shortcut above).
 \end{itemize}
 In every stated range, $P(x, u, x, v) \equiv 0$, so $P(x, u, y, v) = (x + y) P_1(x, u, y, v)$ for a nonzero $P_1 \in \mathcal{P}$ with strictly smaller $x$-degree. Because $(x + s_a)$ and $(s_a + y)$ are independent of $(u, v)$, $P_1$ inherits~\eqref{eq:S-def-1}--\eqref{eq:S-def-2} and lies in $S(l, m, N)$; and because every independent pair $(e, f) \in T_D$ satisfies $x_e \ne x_f$, $P_1 \in \ker \mathrm{ev}_D$, contradicting the minimality of $\deg_x P$. Therefore $\ker \mathrm{ev}_D = \{0\}$ and $\iocr(D) \ge \dim S(l, m, N)$.
 \end{proof}
@@ -1277,14 +1526,14 @@ In every stated range, $P(x, u, x, v) \equiv 0$, so $P(x, u, y, v) = (x + y) P_1
 \subsection{Standalone zero-SAT verification suite and honest disclosure}
 \label{subsec:verification}
 
-All computational certificates and algebraic corroborations are packaged in eight self-contained pure-Python standard-library scripts under \texttt{verifiers/}, executed automatically by \texttt{python3 -B -O -W error run\_all\_conjd.py} (zero SAT solvers, zero third-party packages, zero \texttt{assert} statements, zero temporary files). Table~\ref{tab:verifiers} summarizes their roles and verified outputs.
+All computational certificates and algebraic corroborations are packaged in thirteen self-contained pure-Python standard-library scripts under \texttt{verifiers/}, executed automatically by \texttt{python3 -B -O -W error run\_all\_conjd.py} (zero SAT solvers, zero third-party packages, zero \texttt{assert} statements, zero temporary files). Table~\ref{tab:verifiers} summarizes their roles and verified outputs.
 
 \begin{table}[ht]
 \centering
-\caption{Standalone pure-stdlib scripts \texttt{verifiers/verify\_conjd\_*\_pure.py}.}
+\caption{Standalone pure-stdlib scripts \texttt{verifiers/verify\_conjd\_*\_pure.py} ($13$ verifiers, zero SAT).}
 \label{tab:verifiers}
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}lclp{6.7cm}@{}}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lclp{6.6cm}@{}}
 \toprule
 Suffix & Target & Proof Role & Key Certified Checks \\
 \midrule
@@ -1294,20 +1543,26 @@ Suffix & Target & Proof Role & Key Certified Checks \\
 \texttt{n15\_93} & $15,(9,3)$ & \textbf{Proof} (fin.+$\F_{16}$) & Case~2 checks; $\det\mathcal{N} = \mbox{\texttt{0xf}}$, $\mathcal{N}\mathcal{N}^{-1} = I_{28}$ \\
 \texttt{n16\_103} & $16,(10,3)$ & \textbf{Proof} (fin.+$\F_{16}$) & Eng.\ A/B; $16{,}384$ + $13$ parts; $B B^{-1} = I_{30}$ \\
 \texttt{n17\_113} & $17,(11,3)$ & \textbf{Proof} (fin.+$\F_{32}$) & $H_9$, $18$ parts $\to 4$ classes; $\mathcal{N}\mathcal{N}^{-1} = I_{34}$ \\
+\texttt{n18\_123} & $18,(12,3)$ & \textbf{Proof} (fin.+$\F_{32}$) & $H_9^{(14)}$, $145$ orbs; $403/403$ $B B^{-1} = I_{36}$ \\
+\texttt{n19\_133} & $19,(13,3)$ & \textbf{Proof} (fin.+$\F_{32}$) & $H_{10}^{(15)}$, $85$ orbs ($0$ C2); $166/166$ $\mathcal{N}\mathcal{N}^{-1} = I_{40}$ \\
+\texttt{n20\_143} & $20,(14,3)$ & \textbf{Proof} (fin.+$\F_{32}$) & $H_{11}^{(15)}$, $829$ orbs; $20{,}844/20{,}844$ $B B^{-1} = I_{42}$ \\
 \texttt{n14\_74} & $14,(7,4)$ & \textbf{Proof} (zero-SAT) & Burnside $23{,}232/192 = 121$; $0$ survivors \\
 \texttt{n15\_84} & $15,(8,4)$ & \textbf{Proof} ($\F_{16}$) & $15{\to}12$ Laurent; $\det B = \mbox{\texttt{0xf}}$, $B B^{-1} = I_{32}$ \\
+\texttt{n17\_104} & $17,(10,4)$ & \textbf{Proof} (fin.+$\F_{32}$) & $H_8$, $6$ parts; $2{,}529/2{,}529$ $B B^{-1} = I_{40}$ \\
+\texttt{n18\_105} & $18,(10,5)$ & \textbf{Proof} (fin.+$\F_{32}$) & $H_9$, $4$ parts; $3{,}086/3{,}086$ $B B^{-1} = I_{50}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \smallskip\noindent\textbf{Scope, dependencies, and AI-assistance disclosure.}
 \begin{itemize}
-  \item Theorems~\ref{thm:main-e2}, \ref{thm:main-e3}, and~\ref{thm:main-e4} (and Corollary~\ref{cor:main-iocr}(a)) are self-contained algebraic theorems over $\F_2(w_1, \dots, w_N)$ (citing the balanced base case $|e_1 - e_2| \le 1$ from~\cite[Theorem~3]{SS} and the symmetric-space lemmas from~\cite[Lemmas~6.2 and~6.4]{SS}). The crossing-number inequalities in Corollary~\ref{cor:main-iocr}(b) are proved self-containedly from the characteristic-$2$ crossing-parity pairing~\cite[Lemma~3.1 and Corollary~3.1]{SS} and~\cite[Theorem~3]{SS}.
-  \item Every theorem in Section~\ref{sec:e2} and Sections~\ref{subsec:n12}--\ref{subsec:n13} is $100\%$ pure mathematics. The computational steps in Sections~\ref{subsec:n14-83}--\ref{subsec:n17-113} and Section~\ref{sec:e4} use exact integer and finite-field ($\F_{16}, \F_{32}, \F_{2^{16}}$) arithmetic in pure standard-library Python without SAT solvers.
+  \item Theorems~\ref{thm:main-e2}, \ref{thm:main-e3}, and~\ref{thm:main-e4} (and Corollary~\ref{cor:main-iocr}(a)) are algebraic theorems over $\F_2(w_1, \dots, w_N)$ that are self-contained relative to the cited balanced base case $|e_1 - e_2| \le 1$~\cite[Theorem~3]{SS}, the symmetric-space lemmas~\cite[Lemmas~6.2 and~6.4]{SS}, Edmonds' matroid-union theorem, and R\'edei's theorem. The crossing-number inequalities in Corollary~\ref{cor:main-iocr}(b) follow directly from our unbalanced detector theorems together with the characteristic-$2$ crossing-parity pairing~\cite[Lemma~3.1 and Corollary~3.1]{SS} and~\cite[Theorem~3]{SS}.
+  \item Every theorem in Section~\ref{sec:e2} and Sections~\ref{subsec:n12}--\ref{subsec:n13} is $100\%$ pure mathematics. The computational steps in Sections~\ref{subsec:n14-83}--\ref{subsec:n20-143} and Section~\ref{sec:e4} use exact integer and finite-field ($\F_{16}, \F_{32}, \F_{2^{16}}$) arithmetic in pure standard-library Python without SAT solvers.
   \item This manuscript and its verification suite were developed with AI assistance and independently checked by an automated referee; \emph{no human mathematician has refereed this manuscript yet}. Independent human review of both the proofs and the standalone verification scripts is warmly invited.
 \end{itemize}
 
 \begin{thebibliography}{9}
+\setlength{\itemsep}{1pt plus 1pt}
 
 \bibitem{Har71}
 H.~Harborth,

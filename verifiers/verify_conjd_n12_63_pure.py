@@ -10,7 +10,7 @@ in paper/paper_conjd.tex, Section 4.1):
   Section 1 (Proposition 4.1, Link 1): 1-pair + 1-peel two-scale factorization checked at selected
     GF(2^16) specializations using strict precision-tracking GF(2^16)((s)) Laurent
     arithmetic across BOTH v1 not in T_a and v1 in T_a, on T12, C12, Barrier12,
-    Paley11+src, cex_t117_1, and random 12-tournaments.
+    Paley11+src, ExplicitStress12, and random 12-tournaments.
   Section 2 (Proposition 4.1, Link 2): Hermite-Lagrange criterion for H_mixed_5x5:
     - Corroboration over all 220 4-compositions of 9 at a fixed GF(2^16) node
       assignment (56 nonzero, 164 zero, matching matroid-union packing).
@@ -21,7 +21,7 @@ in paper/paper_conjd.tex, Section 4.1):
       {0, k, a2} and {1, k, a2}) and Step 4 (all 4,096 src->C3->sink completions
       uniquely forced to mask 3470 = Seidel(T4[C3^4], {1, b2})).
     - Stress test across all 64 4-block blowups, 40 unordered-multiset 3-block
-      blowups (combinations_with_replacement), Barrier12, cex_t117_1, Paley11+src,
+      blowups (combinations_with_replacement), Barrier12, ExplicitStress12, Paley11+src,
       and 100 random 12-tournaments.
   Section 4 (Proposition 4.1, Link 4): Explicit D=0 3-pair witness
     P1={0,6}, P2={1,8}, P3={2,7} on T4[C3, C3, C3, C3], Seidel-switching invariance
@@ -365,7 +365,7 @@ def make_t4_c3():
     return make_block_tour(trans_tournament(4), [cyclic_tournament(3)] * 4)
 
 
-def make_cex_t117_1():
+def make_explicit_stress_12():
     # Explicit 12-tournament stress test (c100 = 0, c000 = 3)
     rows = [
         "011111111111",
@@ -685,7 +685,7 @@ def section1_verify_lemma_1_1():
         ("C12", cyclic_tournament(12)),
         ("Barrier12", make_barrier_12()),
         ("Paley11+src", p11_src),
-        ("cex_t117_1", make_cex_t117_1()),
+        ("ExplicitStress12", make_explicit_stress_12()),
         ("Rand12_A", random_tournament(12, rng)),
         ("Rand12_B", random_tournament(12, rng)),
     ]
@@ -1068,7 +1068,7 @@ def section3_verify_lemma_3_1():
         trans_tournament(12),
         cyclic_tournament(12),
         make_barrier_12(),
-        make_cex_t117_1(),
+        make_explicit_stress_12(),
         [row[:] + [0] for row in p11] + [[1] * 11 + [0]],
         [row[:] + [1] for row in p11] + [[0] * 11 + [0]],
     ] + [random_tournament(12, rng) for _ in range(100)]
