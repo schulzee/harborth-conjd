@@ -1,5 +1,8 @@
 # Unbalanced Tournament Detectors for Harborth's Conjecture (`harborth-conjd` v3.0.0)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24775759.svg)](https://doi.org/10.5281/zenodo.24775759)
+[![Latest Release](https://img.shields.io/github/v/release/schulzee/harborth-conjd)](https://github.com/schulzee/harborth-conjd/releases/latest)
+
 **Author:** Thomas Schulze
 
 Standalone zero-SAT verification bundle and LaTeX preprint ([`paper/paper_conjd.pdf`](paper/paper_conjd.pdf) / [`paper/paper_conjd.tex`](paper/paper_conjd.tex), 52 pages) resolving **Conjecture D** (non-degeneracy of the tournament-weighted bivariate bilinear form over $\mathbb{F}_2(w_1, \dots, w_N)$ and generically over $\mathbb{Q}(w_1, \dots, w_N)$) for **all** $e_2 \le 2$ ($N \ge 5$), **all** $e_2 = 3$ ($N \le 20$), **all** bidegree boxes at **$N \le 15$ and $N = 17$**, and higher unbalanced boxes through the **first non-trivial $N = 21$ theorem** at $N = 21, (14, 4)$.
