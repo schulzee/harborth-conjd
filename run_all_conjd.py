@@ -1,29 +1,31 @@
 r"""Master standalone runner for the Conjecture D (Unbalanced Tournament Detectors
-for Harborth's Conjecture) verification bundle (paper/paper_conjd.tex, v2.0.0):
+for Harborth's Conjecture) verification bundle (paper/paper_conjd.tex, v3.0.0):
 
   - Theorem 1.1: Complete 100% pure-math resolution of Conjecture D for all
     min(e_1, e_2) <= 2 and all |e_1 - e_2| <= 2 and every N >= 5.
   - Theorem 1.2: Complete zero-SAT resolution of Conjecture D for e_2 = 3 and
     all N <= 20 (N in {12, 13, 14, 15, 16, 17, 18, 19, 20}).
-  - Theorem 1.3: Higher unbalanced boxes (e_2 in {4, 5}): complete zero-SAT
-    resolution of Conjecture D at N = 14, (7, 4), N = 15, (8, 4), N = 17, (10, 4),
-    and the first unbalanced e_2 = 5 case N = 18, (10, 5).
-  - Corollary 1.4: Complete zero-SAT closure of Conjecture D for all N <= 15,
-    upgraded coverage across N in {16, 17, 18, 19, 20}, and resulting
-    iocr(K_{l, m, N}) >= dim S(l, m, N) bounds (using Lemma 3.1, Corollary 3.1,
-    and Theorem 3 of Schaefer and Stefankovic 2026).
+  - Theorem 1.3: Higher unbalanced boxes (e_2 in {4, 5}) through N = 21:
+    complete zero-SAT resolution of nine cases: N=14,(7,4), N=15,(8,4),
+    N=16,(9,4), N=17,(10,4), N=17,(9,5) (completing all of N=17),
+    N=18,(11,4), N=18,(10,5), N=20,(13,4), and the first non-trivial N=21
+    theorem N=21,(14,4).
+  - Corollary 1.4: Complete zero-SAT closure of Conjecture D for all N <= 15
+    and N = 17, upgraded coverage across N in {16, 18, 19, 20, 21}, and
+    resulting iocr(K_{l, m, N}) >= dim S(l, m, N) bounds (using Lemma 3.1,
+    Corollary 3.1, and Theorem 3 of Schaefer and Stefankovic 2026).
 
 Usage:
     python3 -B -O -W error run_all_conjd.py
 
 Strictly verifies the SHA256SUMS manifest (requiring it to exist, be non-empty,
-have zero duplicate entries, match the exact 17-file bundle inventory, and have
+have zero duplicate entries, match the exact 22-file bundle inventory, and have
 zero stray physical files in the bundle tree excluding .git/) and executes all
-13 standalone pure-Python standard-library verifiers in logical proof order
+18 standalone pure-Python standard-library verifiers in logical proof order
 under `sys.executable -B -O -W error` (zero SAT solvers, zero third-party
 packages, zero assert statements, zero temporary files), checking exit code 0,
 strictly byte-empty stderr, and an exact script-specific anchored full-banner
-match on the final non-empty stdout line of every verifier.
+match on the final non-empty stdout line(s) of every verifier.
 """
 
 import hashlib
@@ -35,84 +37,133 @@ import time
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
+# Each entry: (label, short_desc, script_relpath, tail_lines, anchored_fullmatch_regex)
 STEPS = [
     (
         "Prop 4.1",
         "N=12, (6, 3): 1-pair+1-peel, T_4[C_3^4] (corrob.)",
         "verifiers/verify_conjd_n12_63_pure.py",
+        1,
         r"ALL 4 SECTIONS PASSED with 0 errors in \d+\.\d{2}s!",
     ),
     (
         "Prop 4.2",
         "N=13, (7, 3): odd-N bridge N_13, 0 exc. (corrob.)",
         "verifiers/verify_conjd_n13_73_pure.py",
+        1,
         r"ALL 4 SECTIONS PASSED IN \d+\.\d{2}s!",
     ),
     (
         "Prop 4.3",
         "N=14, (8, 3): zero-peel + F_16 cert T_5[C_3^4, T_2]",
         "verifiers/verify_conjd_n14_83_pure.py",
+        1,
         r"ALL 4 SECTIONS PASSED in \d+\.\d{2}s \(0 errors\)\.",
     ),
     (
         "Prop 4.4",
         "N=15, (9, 3): N_15 finite checks + F_16 T_5[C_3^5]",
         "verifiers/verify_conjd_n15_93_pure.py",
+        1,
         r"ALL 4 SECTIONS OF verify_conjd_n15_93_pure\.py PASSED 100%!",
     ),
     (
         "Prop 4.5",
         "N=16, (10, 3): Dual-Engine A/B + F_16 T_6[C_3^5, T_1]",
         "verifiers/verify_conjd_n16_103_pure.py",
+        1,
         r"ALL SECTIONS PASSED \(0 errors, 0 SAT, unique dual-engine exception T_6\[C_3\^5, T_1\] certified over F_16\) in \d+\.\d{2}s\.",
     ),
     (
         "Prop 4.6",
         "N=17, (11, 3): H_9 4+4+3+2, 4 classes + F_32 certs",
         "verifiers/verify_conjd_n17_113_pure.py",
+        1,
         r"ALL SECTIONS PASSED \(0 errors, 0 SAT\) in \d+\.\d{2}s!",
     ),
     (
         "Prop 4.7",
         "N=18, (12, 3): 3-coal H_9^(14) + 403/403 F_32 I_36",
         "verifiers/verify_conjd_n18_123_pure.py",
+        1,
         r"ALL CHECKS PASSED: Conjecture D at N = 18, \(12, 3\) CERTIFIED \(Case 1: 222 leaves \{0: 210, 1: 10, 2: 2\}; Case 2: 145 orbits, 9486 MRV nodes, 181 leaves \{0: 181\}; GRAND TOTAL 403/403 surviving H_9\^\(14\)-free leaves directly certified via B\*B\^-1 = I_36 over GF\(32\); total \d+\.\d{2}s\)\.",
     ),
     (
         "Prop 4.8",
         "N=19, (13, 3): 3-coal H_10^(15) + 166/166 F_32 I_40",
         "verifiers/verify_conjd_n19_133_pure.py",
+        1,
         r"ALL SECTIONS PASSED: Conjecture D at N = 19, \(13, 3\) CERTIFIED \(ZERO SAT, ZERO ASSERTS, ZERO FLOAT MATH, 166/166 LEAVES DIRECTLY 40x40 GF\(32\) CERTIFIED \[Case 1: 166 \{0: 162, 1: 4\}; Case 2: 0 \{\}\]\) in \d+\.\d{2}s!",
     ),
     (
         "Prop 4.9",
         "N=20, (14, 3): 3-coal+1-peel H_11 + 20,844 F_32 I_42",
         "verifiers/verify_conjd_n20_143_pure.py",
+        1,
         r"ALL CHECKS PASSED: Conjecture D at N = 20, \(14, 3\) PROVED & CERTIFIED \(Case 1: 3,621/3,621 \{0: 3510, 1: 105, 2: 6\}; Case 2: 17,223/17,223 \{0: 16669, 1: 541, 2: 13\}; Total: 20,844/20,844 leaves directly 42x42 GF\(32\)-certified, elapsed \d+\.\d{2}s\)!",
     ),
     (
         "Thm 1.3(a)",
         "N=14, (7, 4): 3-scale (1,1) + 121 G-orbits (0 exc.)",
         "verifiers/verify_conjd_n14_74_pure.py",
+        1,
         r"ALL SECTIONS PASSED \(0 errors, 0 SAT\) in \d+\.\d{2}s!",
     ),
     (
         "Prop 5.6",
         "N=15, (8, 4): 1-coal+1-peel 15->12 + F_16 T_5[C_3^5]",
         "verifiers/verify_conjd_n15_84_pure.py",
+        1,
         r"ALL SECTIONS PASSED \(0 errors, 0 SAT\) in \d+\.\d{2}s!",
     ),
     (
         "Prop 5.7",
         "N=17, (10, 4): 2-coal H_8 17->14 + 2,529 F_32 I_40",
         "verifiers/verify_conjd_n17_104_pure.py",
+        1,
         r"ALL CHECKS PASSED: Conjecture D at N = 17, \(10, 4\) CERTIFIED \(Case 1 \+ Case 2: 316969 MRV nodes, 2529/2529 surviving H_8-free leaves directly certified via B\*B\^-1 = I_40 over GF\(32\); total \d+\.\d{2}s\)\.",
     ),
     (
         "Prop 5.8",
         "N=18, (10, 5): 1-coal+1-peel H_9 + 3,086 F_32 I_50",
         "verifiers/verify_conjd_n18_105_pure.py",
+        1,
         r"ALL SECTIONS PASSED \(ZERO SAT, ZERO ASSERTS, ZERO FLOAT MATH, 3086/3086 LEAVES DIRECTLY 50x50 GF\(32\) CERTIFIED\) in \d+\.\d{2}s!",
+    ),
+    (
+        "Prop 5.9",
+        "N=16, (9, 4): 38x38 1-coal+1-peel + 67 F_32 I_36",
+        "verifiers/verify_conjd_n16_94_pure.py",
+        3,
+        r"ALL SECTIONS PASSED: 67 / 67 H_8-free leaves directly 36x36 GF\(32\) certified!\nEval-point breakdown: \{0: 64, 1: 3\} \| Total wall time: \d+\.\d{2}s\n={73}",
+    ),
+    (
+        "Prop 5.10",
+        "N=17, (9, 5): Dual-Eng H_9/H_18 + 5,727 F_32 I_46",
+        "verifiers/verify_conjd_n17_95_pure.py",
+        3,
+        r"ALL SECTIONS PASSED: 5,727 / 5,727 leaves directly 46x46 GF\(32\) certified!\nEval-point breakdown: \{(?:\d+: \d+(?:, \d+: \d+)*)\} \| Total wall time: \d+\.\d{2}s\n={73}",
+    ),
+    (
+        "Prop 5.11",
+        "N=18, (11, 4): 46x46 2-coal H_9 + 3,086 F_32 I_44",
+        "verifiers/verify_conjd_n18_114_pure.py",
+        1,
+        r"ALL SECTIONS PASSED \(ZERO SAT, ZERO ASSERTS, ZERO FLOAT MATH, 3086/3086 LEAVES DIRECTLY 44x44 GF\(32\) CERTIFIED\) in \d+\.\d{2}s!",
+    ),
+    (
+        "Prop 5.12",
+        "N=20, (13, 4): 52x52 2-coal+1-peel + 651 F_32 I_52",
+        "verifiers/verify_conjd_n20_134_pure.py",
+        1,
+        r"ALL CHECKS PASSED: Conjecture D at N = 20, \(13, 4\) PROVED & CERTIFIED \(Case 1: 70/70 \{0: 66, 1: 4\}; Case 2: 581/581 \{0: 560, 1: 20, 2: 1\}; Total: 651/651 leaves directly 52x52 GF\(32\)-certified, elapsed \d+\.\d{2}s\)!",
+    ),
+    (
+        "Prop 5.13",
+        "N=21, (14, 4): 58x58 zero-slack H_12 + 4,857 I_56",
+        "verifiers/verify_conjd_n21_144_pure.py",
+        1,
+        r"ALL CHECKS PASSED: Conjecture D at N = 21, \(14, 4\) PROVED & CERTIFIED \(Case 1: 786/786 \{0: 758, 1: 28\}; Case 2: 4,071/4,071 \{0: 3963, 1: 103, 2: 5\}; Total: 4,857/4,857 leaves directly 56x56 GF\(32\)-certified, elapsed \d+\.\d{2}s\)!",
     ),
 ]
 
@@ -123,7 +174,7 @@ EXPECTED_FILES = frozenset(
         "paper/paper_conjd.tex",
         "paper/paper_conjd.pdf",
     ]
-    + [script for _, _, script, _ in STEPS]
+    + [script for _, _, script, _, _ in STEPS]
 )
 
 EXPECTED_PHYSICAL_FILES = EXPECTED_FILES | frozenset(["SHA256SUMS"])
@@ -144,10 +195,24 @@ def sha256_file(path):
 
 def collect_physical_files(root):
     physical = set()
-    for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = [d for d in dirnames if d != ".git"]
+    for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
+        kept_dirs = []
+        for dname in dirnames:
+            if dname == ".git":
+                continue
+            dpath = os.path.join(dirpath, dname)
+            rel_d = os.path.relpath(dpath, root).replace("\\", "/")
+            if os.path.islink(dpath):
+                raise RuntimeError(f"Disallowed directory symlink in bundle tree: {rel_d}")
+            kept_dirs.append(dname)
+        dirnames[:] = kept_dirs
         for fname in filenames:
-            rel = os.path.relpath(os.path.join(dirpath, fname), root).replace("\\", "/")
+            fpath = os.path.join(dirpath, fname)
+            rel = os.path.relpath(fpath, root).replace("\\", "/")
+            if os.path.islink(fpath):
+                raise RuntimeError(f"Disallowed file symlink in bundle tree: {rel}")
+            if not os.path.isfile(fpath):
+                raise RuntimeError(f"Disallowed non-regular file in bundle tree: {rel}")
             physical.add(rel)
     return physical
 
@@ -221,18 +286,19 @@ def verify_sha256sums(base_dir=None, sums_path=None):
     return len(entries)
 
 
-def verify_completion_banner(script, stdout, banner_pattern):
-    last_line = ""
-    for ln in reversed(stdout.splitlines()):
-        if ln.strip():
-            last_line = ln.strip()
-            break
-    if not last_line or re.fullmatch(banner_pattern, last_line) is None:
+def verify_completion_banner(script, stdout, tail_lines, banner_pattern):
+    nonempty = [ln.strip() for ln in stdout.splitlines() if ln.strip()]
+    if len(nonempty) < tail_lines:
         raise RuntimeError(
-            f"Unexpected completion banner in {script}: got {last_line!r}, "
+            f"Too few output lines in {script}: got {len(nonempty)}, need at least {tail_lines}"
+        )
+    tail_block = "\n".join(nonempty[-tail_lines:])
+    if re.fullmatch(banner_pattern, tail_block) is None:
+        raise RuntimeError(
+            f"Unexpected completion banner in {script}: got {tail_block!r}, "
             f"expected full match for {banner_pattern!r}"
         )
-    return last_line
+    return nonempty[-tail_lines]
 
 
 def main():
@@ -253,7 +319,7 @@ def main():
     )
 
     results = []
-    for idx, (label, desc, script, banner_pattern) in enumerate(STEPS, 1):
+    for idx, (label, desc, script, tail_lines, banner_pattern) in enumerate(STEPS, 1):
         script_path = os.path.join(SCRIPT_DIR, script)
         if not os.path.isfile(script_path):
             raise RuntimeError(f"Missing verifier script: {script}")
@@ -277,11 +343,11 @@ def main():
             raise RuntimeError(f"Non-empty stderr / warning in {script}: {proc.stderr!r}")
 
         try:
-            last_line = verify_completion_banner(script, proc.stdout, banner_pattern)
+            summary_line = verify_completion_banner(script, proc.stdout, tail_lines, banner_pattern)
         except RuntimeError:
             print(proc.stdout, flush=True)
             raise
-        print(f"       -> PASS in {dt:.2f}s | {last_line}", flush=True)
+        print(f"       -> PASS in {dt:.2f}s | {summary_line}", flush=True)
         results.append((idx, label, os.path.basename(script), script_sha, dt))
 
     elapsed = time.monotonic() - t_total
@@ -295,15 +361,23 @@ def main():
         f"ALL {len(results)}/{len(results)} VERIFIERS PASSED | Total runtime: {elapsed:.2f}s",
         flush=True,
     )
-    print("Conclusions (paper/paper_conjd.tex, v2.0.0):", flush=True)
+    print("Conclusions (paper/paper_conjd.tex, v3.0.0):", flush=True)
     print(
         "  - Theorem 1.1: Conjecture D holds for all min(e_1, e_2) <= 2 and all |e_1 - e_2| <= 2 "
         "and every N >= 5 (100% pure math).",
         flush=True,
     )
     print("  - Theorem 1.2: Conjecture D holds for e_2 = 3 and all N <= 20 (zero SAT).", flush=True)
-    print("  - Theorem 1.3: Conjecture D holds for N=14,(7,4), N=15,(8,4), N=17,(10,4), and N=18,(10,5) (zero SAT).", flush=True)
-    print("  - Corollary 1.4: Complete N <= 15 + upgraded N = 16..20 crossing-number bounds.", flush=True)
+    print(
+        "  - Theorem 1.3: Conjecture D holds for nine higher unbalanced boxes (e_2 in {4, 5}): "
+        "N=14,(7,4), N=15,(8,4), N=16,(9,4), N=17,(10,4), N=17,(9,5), N=18,(11,4), N=18,(10,5), "
+        "N=20,(13,4), and N=21,(14,4) (zero SAT).",
+        flush=True,
+    )
+    print(
+        "  - Corollary 1.4: Complete N <= 15 and N = 17 + upgraded N = 16, 18..21 crossing-number bounds.",
+        flush=True,
+    )
     print("=" * 98, flush=True)
 
 
