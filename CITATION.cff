@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Unbalanced Tournament Detectors for Harborth's Conjecture"
+message: "If you use this paper or zero-SAT verification suite, please cite it using these metadata."
+type: software
+authors:
+  - family-names: Schulze
+    given-names: Thomas
+repository-code: "https://github.com/schulzee/harborth-conjd"
+doi: "10.5281/zenodo.24775759"
+version: "4.0.0"
+date-released: "2026-12-04"
+keywords:
+  - crossing number
+  - independent odd crossing number
+  - Harborth conjecture
+  - complete tripartite graphs
+  - tournaments
+  - Seidel switching
+  - matroid union

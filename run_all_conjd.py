@@ -1,27 +1,29 @@
 r"""Master standalone runner for the Conjecture D (Unbalanced Tournament Detectors
-for Harborth's Conjecture) verification bundle (paper/paper_conjd.tex, v3.0.0):
+for Harborth's Conjecture) verification bundle (paper/paper_conjd.tex, v4.0.0):
 
   - Theorem 1.1: Complete 100% pure-math resolution of Conjecture D for all
     min(e_1, e_2) <= 2 and all |e_1 - e_2| <= 2 and every N >= 5.
   - Theorem 1.2: Complete zero-SAT resolution of Conjecture D for e_2 = 3 and
-    all N <= 20 (N in {12, 13, 14, 15, 16, 17, 18, 19, 20}).
-  - Theorem 1.3: Higher unbalanced boxes (e_2 in {4, 5}) through N = 21:
-    complete zero-SAT resolution of nine cases: N=14,(7,4), N=15,(8,4),
-    N=16,(9,4), N=17,(10,4), N=17,(9,5) (completing all of N=17),
-    N=18,(11,4), N=18,(10,5), N=20,(13,4), and the first non-trivial N=21
-    theorem N=21,(14,4).
-  - Corollary 1.4: Complete zero-SAT closure of Conjecture D for all N <= 15
-    and N = 17, upgraded coverage across N in {16, 18, 19, 20, 21}, and
-    resulting iocr(K_{l, m, N}) >= dim S(l, m, N) bounds (using Lemma 3.1,
+    all N <= 21 (N in {12, 13, 14, 15, 16, 17, 18, 19, 20, 21}).
+  - Theorem 1.3 & Proposition 5.15: Complete zero-SAT resolution of ALL e_2 = 4
+    boxes through N = 21 with zero gaps plus e_2 = 5 cases (ten closed higher
+    boxes: N=14,(7,4), N=15,(8,4), N=16,(9,4), N=17,(10,4), N=17,(9,5),
+    N=18,(11,4), N=18,(10,5), N=19,(12,4), N=20,(13,4), and N=21,(14,4)),
+    together with pure-algebraic multi-target reduction engines and 10/10
+    explicit F_32 blowup certificates for the sole remaining open box across
+    all N <= 17, namely N=16,(8,5).
+  - Corollary 1.4: Complete zero-SAT closure of ALL e_2 <= 4 through N = 21,
+    all N <= 15 and N = 17, upgraded coverage across N in {16, 18, 19, 20, 21},
+    and resulting iocr(K_{l, m, N}) >= dim S(l, m, N) bounds (using Lemma 3.1,
     Corollary 3.1, and Theorem 3 of Schaefer and Stefankovic 2026).
 
 Usage:
     python3 -B -O -W error run_all_conjd.py
 
 Strictly verifies the SHA256SUMS manifest (requiring it to exist, be non-empty,
-have zero duplicate entries, match the exact 22-file bundle inventory, and have
+have zero duplicate entries, match the exact 26-file bundle inventory, and have
 zero stray physical files in the bundle tree excluding .git/) and executes all
-18 standalone pure-Python standard-library verifiers in logical proof order
+21 standalone pure-Python standard-library verifiers in logical proof order
 under `sys.executable -B -O -W error` (zero SAT solvers, zero third-party
 packages, zero assert statements, zero temporary files), checking exit code 0,
 strictly byte-empty stderr, and an exact script-specific anchored full-banner
@@ -103,6 +105,13 @@ STEPS = [
         r"ALL CHECKS PASSED: Conjecture D at N = 20, \(14, 3\) PROVED & CERTIFIED \(Case 1: 3,621/3,621 \{0: 3510, 1: 105, 2: 6\}; Case 2: 17,223/17,223 \{0: 16669, 1: 541, 2: 13\}; Total: 20,844/20,844 leaves directly 42x42 GF\(32\)-certified, elapsed \d+\.\d{2}s\)!",
     ),
     (
+        "Prop 4.10",
+        "N=21, (15, 3): Dual 46/48 3-coal + 7,268 F_32 I_46",
+        "verifiers/verify_conjd_n21_153_pure.py",
+        1,
+        r"ALL CHECKS PASSED: Conjecture D at N = 21, \(15, 3\) PROVED & CERTIFIED \(Case 1: 4,857/4,857 \{0: 4714, 1: 139, 2: 4\}; Case 2: 2,411/2,411 \{0: 2323, 1: 85, 2: 3\}; Overinclusive cover total: 7,268/7,268 search records directly 46x46 GF\(32\)-certified, elapsed \d+\.\d{2}s\)!",
+    ),
+    (
         "Thm 1.3(a)",
         "N=14, (7, 4): 3-scale (1,1) + 121 G-orbits (0 exc.)",
         "verifiers/verify_conjd_n14_74_pure.py",
@@ -165,10 +174,25 @@ STEPS = [
         1,
         r"ALL CHECKS PASSED: Conjecture D at N = 21, \(14, 4\) PROVED & CERTIFIED \(Case 1: 786/786 \{0: 758, 1: 28\}; Case 2: 4,071/4,071 \{0: 3963, 1: 103, 2: 5\}; Total: 4,857/4,857 leaves directly 56x56 GF\(32\)-certified, elapsed \d+\.\d{2}s\)!",
     ),
+    (
+        "Prop 5.14",
+        "N=19, (12, 4): Dual 50x50 engines + 1,960 F_32 I_48",
+        "verifiers/verify_conjd_n19_124_pure.py",
+        1,
+        r"ALL SECTIONS PASSED \(ZERO SAT, ZERO ASSERTS, ZERO FLOAT MATH, ZERO DIVISIONS, 1960/1960 LEAVES DIRECTLY 48x48 GF\(32\) CERTIFIED\) in \d+\.\d{2}s!",
+    ),
+    (
+        "Prop 5.15",
+        "N=16, (8, 5): Multi-target engines + 10/10 I_40 (part.)",
+        "verifiers/verify_conjd_n16_85_engines_pure.py",
+        7,
+        r"ALL CHECKS PASSED: Conjecture D N = 16, \(8, 5\) Algebraic Reduction Engines & Certificates \[\d+\.\d{3}s\]\nSpot-checked: Lemma 0\.1 \(40x40 & 42x42 symmetry/invariance \+ 54x54 fixture\),\nEngine 1 \(Lemmas 1\.1-1\.2: 42x42 Zero-Corner 2-Target \(1,1\) N=16->12, \|T1\|=\|T2\|=6\),\nEngine 2 \(Lemmas 2\.1-2\.2: 40x40 Zero-Corner 3-Target \(1,1,1\) N=16->10, \|T1\|=\|T2\|=\|T3\|=5\),\nLemma 3\.1 \(40x40 Exact 1-Source-Peel N=16->15\);\nCertified:    10/10 canonical blowup 40x40 GF\(32\) B\*B\^\{-1\}=I_\{40\} at w_u=u \(0 floats, 0 asserts, 0 div\)\.\n={92}",
+    ),
 ]
 
 EXPECTED_FILES = frozenset(
     [
+        "CITATION.cff",
         "README.md",
         "run_all_conjd.py",
         "paper/paper_conjd.tex",
@@ -361,21 +385,22 @@ def main():
         f"ALL {len(results)}/{len(results)} VERIFIERS PASSED | Total runtime: {elapsed:.2f}s",
         flush=True,
     )
-    print("Conclusions (paper/paper_conjd.tex, v3.0.0):", flush=True)
+    print("Conclusions (paper/paper_conjd.tex, v4.0.0):", flush=True)
     print(
         "  - Theorem 1.1: Conjecture D holds for all min(e_1, e_2) <= 2 and all |e_1 - e_2| <= 2 "
         "and every N >= 5 (100% pure math).",
         flush=True,
     )
-    print("  - Theorem 1.2: Conjecture D holds for e_2 = 3 and all N <= 20 (zero SAT).", flush=True)
+    print("  - Theorem 1.2: Conjecture D holds for e_2 = 3 and all N <= 21 (zero SAT).", flush=True)
     print(
-        "  - Theorem 1.3: Conjecture D holds for nine higher unbalanced boxes (e_2 in {4, 5}): "
-        "N=14,(7,4), N=15,(8,4), N=16,(9,4), N=17,(10,4), N=17,(9,5), N=18,(11,4), N=18,(10,5), "
-        "N=20,(13,4), and N=21,(14,4) (zero SAT).",
+        "  - Theorem 1.3 & Prop. 5.15: Conjecture D holds for ALL e_2 = 4 through N = 21 with zero gaps "
+        "plus N=17,(9,5) and N=18,(10,5) (ten closed higher boxes, zero SAT), together with multi-target "
+        "algebraic reduction engines and 10/10 explicit F_32 blowup certificates for N=16,(8,5).",
         flush=True,
     )
     print(
-        "  - Corollary 1.4: Complete N <= 15 and N = 17 + upgraded N = 16, 18..21 crossing-number bounds.",
+        "  - Corollary 1.4: Complete closure of all e_2 <= 4 through N = 21, all N <= 15 and N = 17, "
+        "plus upgraded N = 16, 18..21 crossing-number bounds.",
         flush=True,
     )
     print("=" * 98, flush=True)

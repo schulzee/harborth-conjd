@@ -1,11 +1,11 @@
-# Unbalanced Tournament Detectors for Harborth's Conjecture (`harborth-conjd` v3.0.0)
+# Unbalanced Tournament Detectors for Harborth's Conjecture (`harborth-conjd` v4.0.0)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24775759.svg)](https://doi.org/10.5281/zenodo.24775759)
 [![Latest Release](https://img.shields.io/github/v/release/schulzee/harborth-conjd)](https://github.com/schulzee/harborth-conjd/releases/latest)
 
 **Author:** Thomas Schulze
 
-Standalone zero-SAT verification bundle and LaTeX preprint ([`paper/paper_conjd.pdf`](paper/paper_conjd.pdf) / [`paper/paper_conjd.tex`](paper/paper_conjd.tex), 52 pages) resolving **Conjecture D** (non-degeneracy of the tournament-weighted bivariate bilinear form over $\mathbb{F}_2(w_1, \dots, w_N)$ and generically over $\mathbb{Q}(w_1, \dots, w_N)$) for **all** $e_2 \le 2$ ($N \ge 5$), **all** $e_2 = 3$ ($N \le 20$), **all** bidegree boxes at **$N \le 15$ and $N = 17$**, and higher unbalanced boxes through the **first non-trivial $N = 21$ theorem** at $N = 21, (14, 4)$.
+Standalone zero-SAT verification bundle and LaTeX preprint ([`paper/paper_conjd.pdf`](paper/paper_conjd.pdf) / [`paper/paper_conjd.tex`](paper/paper_conjd.tex)) resolving **Conjecture D** (non-degeneracy of the tournament-weighted bivariate bilinear form over $\mathbb{F}_2(w_1, \dots, w_N)$ and generically over $\mathbb{Q}(w_1, \dots, w_N)$) for **all** $e_2 \le 2$ ($N \ge 5$), **all** $e_2 \in \{3, 4\}$ through **$N = 21$ with zero gaps**, **all** bidegree boxes at **$N \le 15$ and $N = 17$**, plus $e_2 = 5$ closures at $N = 17, 18$ and pure-algebraic multi-target reduction engines for the sole remaining open box across all $N \le 17$ ($N = 16, (8, 5)$).
 
 ---
 
@@ -14,34 +14,37 @@ Standalone zero-SAT verification bundle and LaTeX preprint ([`paper/paper_conjd.
 1. **Theorem 1.1 (100% Pure Mathematics — All $e_2 \le 2$ and All $N \ge 5$):**
    For every $N \ge 5$, every $e_1, e_2 \ge 0$ with $e_1 + e_2 = N - 3$ and $\min(e_1, e_2) \le 2$ (or $|e_1 - e_2| \le 2$), and every $N$-vertex tournament $L$, the bilinear form $\mathcal{B}_{N, L}$ is non-degenerate on $\mathcal{P}_{e_1, e_2}$ over $\mathbb{F}_2(w_1, \dots, w_N)$ (and generically over $\mathbb{Q}(w_1, \dots, w_N)$). Zero computer assistance is used across all four residue classes $N \equiv 0, 1, 2, 3 \pmod 4$.
 
-2. **Theorem 1.2 (Complete Zero-SAT Resolution of $e_2 = 3$ for All $N \le 20$):**
-   For every $N \in \{12, 13, 14, 15, 16, 17, 18, 19, 20\}$ and every $N$-tournament $L$, $\mathcal{B}_{N, L}$ is non-degenerate on $\mathcal{P}_{N - 6, 3}$ (and $\mathcal{P}_{3, N - 6}$).
+2. **Theorem 1.2 (Complete Zero-SAT Resolution of $e_2 = 3$ for All $N \le 21$):**
+   For every $N \in \{12, 13, 14, 15, 16, 17, 18, 19, 20, 21\}$ and every $N$-tournament $L$, $\mathcal{B}_{N, L}$ is non-degenerate on $\mathcal{P}_{N - 6, 3}$ (and $\mathcal{P}_{3, N - 6}$).
    - **$N = 12, (6, 3)$ and $N = 13, (7, 3)$:** 100% pure-mathematics proofs (corroborated computationally).
    - **$N = 14, (8, 3)$ through $N = 17, (11, 3)$:** Exact algebraic reductions plus zero-SAT boundary classifications and explicit $\mathbb{F}_{16}/\mathbb{F}_{32}$ inverse witnesses ($I_{24}, I_{28}, I_{30}$, and $4$ classes $I_{34}$).
    - **$N = 18, (12, 3)$:** Zero-peel `3-coalesce` $18 \to 14$, Edmonds $M_{\mathrm{aff}}(\mathbb{F}_2^3)^{\vee 3}$ ($321/1{,}012$ $G_{192}$-orbits), $145$ boundary orbits, and direct every-leaf $\mathbb{F}_{32}$ certification $B B^{-1} = I_{36}$ on all **$403 / 403$** leaves.
    - **$N = 19, (13, 3)$:** Bordered $40 \times 40$ zero-peel `3-coalesce` $19 \to 15$, Edmonds $M_{\mathrm{aff}}^{\vee 3} \vee M_{T_{k_0}}$ ($467/1{,}397$ orbits), **zero** Case-2 leaves across all $85$ boundary orbits, and direct every-leaf $\mathbb{F}_{32}$ certification $\mathcal{N}\mathcal{N}^{-1} = I_{40}$ on all **$166 / 166$** leaves.
    - **$N = 20, (14, 3)$:** Unbordered $42 \times 42$ two-scale `3-coalesce + 1-peel` $20 \to 15$, Edmonds $M_{\mathrm{aff}(\mathbb{F}_2^4)}^{\vee 2} \vee M_{\mathrm{aff}(\mathbb{F}_2^3)}$, $829$ ranked boundary orbits, and direct every-leaf $\mathbb{F}_{32}$ certification $B B^{-1} = I_{42}$ on all **$20{,}844 / 20{,}844$** leaves.
+   - **$N = 21, (15, 3)$ (NEW in v4.0.0 — extends $e_2 = 3$ through $N = 21$ with zero gaps):** Dual bordered engines — Engine A ($46 \times 46$ single-bordered $\mathcal{N}^{(1)}_{21, L}$, two-scale `3-coalesce + 1-peel` $21 \to 16$ with zero-slack Edmonds $M_{\mathrm{aff}(\mathbb{F}_2^4)}^{\vee 2} \vee M_{\mathrm{aff}(\mathbb{F}_2^3)} \vee M_{T_1}$ across $30 = 5 \times 6$ $S_5$-roles) and Engine B ($48 \times 48$ triple-bordered $\mathcal{N}^{(g_1, g_2, g_3)}_{21, L}$, zero-peel `3-coalesce` $21 \to 17$ with pure $G_{192}$-invariant $M_{\mathrm{aff}(\mathbb{F}_2^3)}^{\vee 4}$, $566/862$ capped orbits) — zero-vertex-deletion split against $N = 21, (14, 4)$ ($200$ ranked Case-2 orbits, $1{,}180{,}493$ MRV nodes), and direct every-leaf $\mathbb{F}_{32}$ certification $\mathcal{N}^{(1)}(\mathcal{N}^{(1)})^{-1} = I_{46}$ on an overinclusive cover of all **$7{,}268 / 7{,}268$** search records ($4{,}857$ Case 1 + $2{,}411$ Case 2).
 
-3. **Theorem 1.3 (Higher Unbalanced Boxes $e_2 \in \{4, 5\}$ Through $N = 21$ — Nine Zero-SAT Cases):**
+3. **Theorem 1.3 & Proposition 5.15 (Complete Zero-SAT Resolution of $e_2 = 4$ Through $N = 21$ and $e_2 = 5$ Advances):**
    - **(a) $N = 14, (7, 4)$:** Three-scale $(1, 1)$ reduction + 121-orbit Burnside/zero-SAT covering (**zero** exceptional classes).
    - **(b) $N = 15, (8, 4)$:** Exact `1-coalesce + 1-peel` reduction $15 \to 12$ + single explicit $\mathbb{F}_{16}$ witness ($B B^{-1} = I_{32}$).
    - **(c) $N = 17, (10, 4)$:** Zero-peel `2-coalesce` $17 \to 14$, $4$-rainbow-triple criterion ($12/47$ partitions), $6$ boundary partitions, and direct every-leaf $\mathbb{F}_{32}$ certification $B B^{-1} = I_{40}$ on all **$2{,}529 / 2{,}529$** leaves.
    - **(d) $N = 18, (10, 5)$ (first unbalanced $e_2 = 5$ theorem):** Two-scale `1-coalesce + 1-peel` $18 \to 15$, $U_3 + 4$-rainbow-triple criterion ($12/54$ partitions), $4$ ranked boundary partitions, and direct every-leaf $\mathbb{F}_{32}$ certification $B B^{-1} = I_{50}$ on all **$3{,}086 / 3{,}086$** leaves.
-   - **(e) $N = 16, (9, 4)$:** Weight-dependent $38 \times 38$ double-bordered `1-coalesce + 1-peel` $16 \to 13$, $3$-rainbow-triple + $U_4$ criterion ($9/39$ partitions), $4$ boundary partitions ($1{,}487$ MRV nodes), and direct every-leaf $\mathbb{F}_{32}$ certification $B B^{-1} = I_{36}$ on all **$67 / 67$** leaves (leaving only $(8, 5)$ open at $N = 16$).
+   - **(e) $N = 16, (9, 4)$:** Weight-dependent $38 \times 38$ double-bordered `1-coalesce + 1-peel` $16 \to 13$, $3$-rainbow-triple + $U_4$ criterion ($9/39$ partitions), $4$ boundary partitions ($1{,}487$ MRV nodes), and direct every-leaf $\mathbb{F}_{32}$ certification $B B^{-1} = I_{36}$ on all **$67 / 67$** leaves.
    - **(f) $N = 17, (9, 5)$ (completing all of $N = 17$):** Dual pure-algebra engines (zero-coalescing `1-source-peel + equal-scale 2-peel` $17 \to 14$ on $\mathcal{N}^{(X^9 Y^4)}$ and `zero-corner 3-target (1, 1, 1) + 1-peel` $17 \to 10$ on $\mathcal{N}^{(1)}$), $10$ ranked boundary partitions ($834{,}014$ MRV nodes), and direct every-leaf $\mathbb{F}_{32}$ certification $\mathcal{N}^{(1)}(\mathcal{N}^{(1)})^{-1} = I_{46}$ on all **$5{,}727 / 5{,}727$** dual-uncovered leaves.
    - **(g) $N = 18, (11, 4)$ (closing all $e_2 \le 4$ at $N = 18$):** Weight-dependent $46 \times 46$ double-bordered zero-peel `2-coalesce` $18 \to 15$, $S_4$-invariant $H_9$ criterion ($12/54$ partitions), and direct every-leaf $\mathbb{F}_{32}$ certification $B B^{-1} = I_{44}$ on all **$3{,}086 / 3{,}086$** leaves (leaving only $(9, 6)$ open at $N = 18$).
    - **(h) $N = 20, (13, 4)$ (first $e_2 = 4$ theorem at $N = 20$):** Unbordered $52 \times 52$ single-scale `2-coalesce + 1-peel` $20 \to 16$, Edmonds $M_{\mathrm{aff}(\mathbb{F}_2^3)}^{\vee 3} \vee M_{\mathrm{aff}(\mathbb{F}_2^2)}$ ($518/1{,}955$ $P_{\mathrm{aff}}$-orbits), $238$ ranked boundary orbits ($104{,}390$ MRV nodes), and direct every-leaf $\mathbb{F}_{32}$ certification $B B^{-1} = I_{52}$ on all **$651 / 651$** leaves.
-   - **(i) $N = 21, (14, 4)$ (first non-trivial $N = 21$ Conjecture D theorem in this series):** Dual $56 \times 56$ / weight-dependent $58 \times 58$ double-bordered single-scale `2-coalesce + 1-peel` $21 \to 17$, zero-slack Edmonds $M_{\mathrm{aff}(\mathbb{F}_2^3)}^{\vee 3} \vee M_{\mathrm{aff}(\mathbb{F}_2^2)} \vee M_{T_1}$ ($4 + 4 + 4 + 3 + 2 = 17$, $766/862$ capped $G_{192}$-orbits), $278$ ranked $\max = 6$ boundary orbits ($460{,}110$ MRV nodes), and direct every-leaf $\mathbb{F}_{32}$ certification $B B^{-1} = I_{56}$ on all **$4{,}857 / 4{,}857$** leaves (the verifier script is operationally standalone with no external data files, while its completeness argument mathematically builds on the $N = 17, 18, 19, 20$ classifications proved earlier in this same release).
+   - **(i) $N = 21, (14, 4)$ (first non-trivial $N = 21$ Conjecture D theorem):** Dual $56 \times 56$ / weight-dependent $58 \times 58$ double-bordered single-scale `2-coalesce + 1-peel` $21 \to 17$, zero-slack Edmonds $M_{\mathrm{aff}(\mathbb{F}_2^3)}^{\vee 3} \vee M_{\mathrm{aff}(\mathbb{F}_2^2)} \vee M_{T_1}$ ($766/862$ capped $G_{192}$-orbits), $278$ ranked $\max = 6$ boundary orbits ($460{,}110$ MRV nodes), and direct every-leaf $\mathbb{F}_{32}$ certification $B B^{-1} = I_{56}$ on all **$4{,}857 / 4{,}857$** leaves.
+   - **(j) $N = 19, (12, 4)$ (NEW in v4.0.0 — completes ALL $e_2 = 4$ through $N = 21$ with zero gaps):** Dual $50 \times 50$ weight-dependent double-bordered engines — Engine A (`2-coalesce + 1-peel` $19 \to 15$, zero-slack Edmonds $M_{\mathrm{aff}(\mathbb{F}_2^3)}^{\vee 3} \vee M_{\mathrm{aff}(\mathbb{F}_2^2)}$, $234/315$ $P_{\mathrm{aff}}$-orbits) and Engine B (zero-peel `2-coalesce` $19 \to 16$, $S_4$-invariant $H_{10}^{(5, 5)}$, $10/64$ partitions) — zero-vertex-deletion split against $N = 19, (13, 3)$ ($118/189$ dead-at-$Q$ + $71$ live orbits, $42{,}043$ MRV nodes), and direct every-leaf $\mathbb{F}_{32}$ certification $B B^{-1} = I_{48}$ on an overinclusive cover of all **$1{,}960 / 1{,}960$** search records ($166$ Case 1 + $1{,}794$ Case 2).
+   - **Proposition 5.15 ($N = 16, (8, 5)$ — NEW in v4.0.0, partial algebraic framework):** Pure-algebraic multi-target zero-corner reduction engines ($42 \times 42$ 2-target $(1, 1)$ $16 \to 12$ and $40 \times 40$ 3-target $(1, 1, 1)$ $16 \to 10$), exact $s^{80}$ 1-source-peel $16 \to 15$, and **$10 / 10$** explicit $40 \times 40$ $\mathbb{F}_{32}$ blowup certificates $B B^{-1} = I_{40}$ for the sole remaining open box across all $N \le 17$ (universal closure of $N = 16, (8, 5)$ remains open).
 
-4. **Corollary 1.4 (Complete Closure of All $N \le 15$ and $N = 17$, Upgraded $N = 16, 18\text{--}21$ Crossing-Number Bounds):**
+4. **Corollary 1.4 (Zero-Gap $e_2 \le 4$ Through $N = 21$, Complete $N \le 15$ & $N = 17$, and Upgraded Crossing-Number Bounds):**
    Building on Lemma 3.1, Corollary 3.1, and Theorem 3 of Schaefer and Štefankovič (2026, `arXiv:2611.21516v1`), the tripartite polynomial space $S(l, m, N)$ defined in Section 6 of [`paper/paper_conjd.pdf`](paper/paper_conjd.pdf) yields $\mathrm{iocr}(K_{l, m, N}) \ge \dim S(l, m, N)$ for all $m \ge 1$ and:
    - **every** $N \in \{1, \dots, 15\} \cup \{17\}$ and **all** $l \ge 1$;
    - **every** $N \ge 7$ and all $l \in \{1, 2, 3, 4\} \cup \{N - 5, \dots, N - 1\} \cup \mathbb{Z}_{\ge N}$ (plus $l = 5$ for all odd $N \ge 7$);
    - **$N = 16$:** all $l \notin \{5, 6\}$ (`6/7` boxes closed; only `(8, 5)` open across all $N \le 17$);
    - **$N = 18$:** all $l \notin \{5, 6\}$ (`7/8` boxes closed; only `(9, 6)` open);
-   - **$N = 19$:** all $l \notin \{6, 7, 8, 9, 10, 11\}$ (`6/9` boxes closed);
-   - **$N = 20$:** all $l \notin \{5, 6, 7, 8, 9, 10\}$ (`6/9` boxes closed; newly closing $l \in \{11, 12\}$);
-   - **$N = 21$:** all $l \notin \{6, 7, 8, 9, 10, 11, 13, 14, 15\}$ (`6/10` boxes closed; newly closing $l = 12$).
+   - **$N = 19$:** all $l \notin \{6, 7, 8, 9\}$ (`7/9` boxes closed; **newly closing $l \in \{10, 11\}$**);
+   - **$N = 20$:** all $l \notin \{5, 6, 7, 8, 9, 10\}$ (`6/9` boxes closed);
+   - **$N = 21$:** all $l \notin \{6, 7, 8, 9, 10, 11\}$ (`7/10` boxes closed; **newly closing $l \in \{13, 14, 15\}$**).
 
 | $N$ | Closed / Total Boxes (up to duality) | Open Boxes | Open $l$ for $\mathrm{iocr}(K_{l, m, N}) \ge \dim S(l, m, N)$ |
 |---:|:---:|:---|:---|
@@ -51,9 +54,9 @@ Standalone zero-SAT verification bundle and LaTeX preprint ([`paper/paper_conjd.
 | $16$ | **6/7** | $(8, 5)$ | $l \in \{5, 6\}$ only |
 | $17$ | **8/8 (100%)** | None | **None** (all $l \ge 1$, zero-SAT complete) |
 | $18$ | **7/8** | $(9, 6)$ | $l \in \{5, 6\}$ only |
-| $19$ | **6/9** | $(12, 4), (11, 5), (10, 6)$ | $l \in \{6, 7, 8, 9, 10, 11\}$ |
+| $19$ | **7/9** | $(11, 5), (10, 6)$ | $l \in \{6, 7, 8, 9\}$ ($l \in \{10, 11\}$ newly closed) |
 | $20$ | **6/9** | $(12, 5), (11, 6), (10, 7)$ | $l \in \{5, 6, 7, 8, 9, 10\}$ |
-| $21$ | **6/10** | $(15, 3), (13, 5), (12, 6), (11, 7)$ | $l \in \{6, 7, 8, 9, 10, 11, 13, 14, 15\}$ ($l = 12$ closed) |
+| $21$ | **7/10** | $(13, 5), (12, 6), (11, 7)$ | $l \in \{6, 7, 8, 9, 10, 11\}$ ($l \in \{13, 14, 15\}$ newly closed) |
 
 ---
 
@@ -61,6 +64,7 @@ Standalone zero-SAT verification bundle and LaTeX preprint ([`paper/paper_conjd.
 
 ```text
 .
+├── CITATION.cff
 ├── README.md
 ├── SHA256SUMS
 ├── run_all_conjd.py
@@ -77,6 +81,7 @@ Standalone zero-SAT verification bundle and LaTeX preprint ([`paper/paper_conjd.
     ├── verify_conjd_n18_123_pure.py
     ├── verify_conjd_n19_133_pure.py
     ├── verify_conjd_n20_143_pure.py
+    ├── verify_conjd_n21_153_pure.py
     ├── verify_conjd_n14_74_pure.py
     ├── verify_conjd_n15_84_pure.py
     ├── verify_conjd_n17_104_pure.py
@@ -85,17 +90,19 @@ Standalone zero-SAT verification bundle and LaTeX preprint ([`paper/paper_conjd.
     ├── verify_conjd_n17_95_pure.py
     ├── verify_conjd_n18_114_pure.py
     ├── verify_conjd_n20_134_pure.py
-    └── verify_conjd_n21_144_pure.py
+    ├── verify_conjd_n21_144_pure.py
+    ├── verify_conjd_n19_124_pure.py
+    └── verify_conjd_n16_85_engines_pure.py
 ```
 
 ---
 
-## Reproducing All 18 Verifiers
+## Reproducing All 21 Verifiers
 
 Requirements: **Python 3.10+** (standard library only; zero `pip` packages, zero SAT solvers, zero NumPy, zero `assert` statements).
 
 ```bash
-# 1. Verify all 22 bundle file checksums
+# 1. Verify all 26 bundle file checksums
 shasum -a 256 -c SHA256SUMS
 
 # 2. Run the complete fail-closed master verification suite
@@ -117,20 +124,23 @@ python3 -B -O -W error run_all_conjd.py
 | 7 | Prop. 4.7 | `N = 18, (12, 3)` | **Proof** (finite checks + $\mathbb{F}_{32}$) | [`verify_conjd_n18_123_pure.py`](verifiers/verify_conjd_n18_123_pure.py) | $H_9^{(14)}$ (`321/1012`), $145$ orbs; **403/403** $B B^{-1} = I_{36}$ |
 | 8 | Prop. 4.8 | `N = 19, (13, 3)` | **Proof** (finite checks + $\mathbb{F}_{32}$) | [`verify_conjd_n19_133_pure.py`](verifiers/verify_conjd_n19_133_pure.py) | $H_{10}^{(15)}$ (`467/1397`), $85$ orbs (**0** C2); **166/166** $\mathcal{N}\mathcal{N}^{-1} = I_{40}$ |
 | 9 | Prop. 4.9 | `N = 20, (14, 3)` | **Proof** (finite checks + $\mathbb{F}_{32}$) | [`verify_conjd_n20_143_pure.py`](verifiers/verify_conjd_n20_143_pure.py) | $H_{11}^{(15)}$, $829$ orbs; **20,844/20,844** $B B^{-1} = I_{42}$ |
-| 10 | Thm. 1.3(a) | `N = 14, (7, 4)` | **Proof** (121-orbit + $k_4^* \le 4$) | [`verify_conjd_n14_74_pure.py`](verifiers/verify_conjd_n14_74_pure.py) | Three-scale $(1, 1)$; Burnside $23{,}232 / 192 = 121$; $0$ survivors |
-| 11 | Prop. 5.6 | `N = 15, (8, 4)` | **Proof** ($\mathbb{F}_{16}$ cert) + corrob. | [`verify_conjd_n15_84_pure.py`](verifiers/verify_conjd_n15_84_pure.py) | `1-coal+1-peel` $15 \to 12$ Laurent; $T_5[C_3^5]$ $\det B = \mathtt{0xf}$, $B B^{-1} = I_{32}$ |
-| 12 | Prop. 5.7 | `N = 17, (10, 4)` | **Proof** (finite checks + $\mathbb{F}_{32}$) | [`verify_conjd_n17_104_pure.py`](verifiers/verify_conjd_n17_104_pure.py) | $H_8$ (`12/47`), $6$ boundary parts; **2,529/2,529** $B B^{-1} = I_{40}$ |
-| 13 | Prop. 5.8 | `N = 18, (10, 5)` | **Proof** (finite checks + $\mathbb{F}_{32}$) | [`verify_conjd_n18_105_pure.py`](verifiers/verify_conjd_n18_105_pure.py) | $H_9$ (`12/54`), $4$ boundary parts; **3,086/3,086** $B B^{-1} = I_{50}$ |
-| 14 | Prop. 5.9 | `N = 16, (9, 4)` | **Proof** (finite checks + $\mathbb{F}_{32}$) | [`verify_conjd_n16_94_pure.py`](verifiers/verify_conjd_n16_94_pure.py) | $38 \times 38$ `1-coal+1-peel` $16 \to 13$, $4$ parts; **67/67** $B B^{-1} = I_{36}$ |
-| 15 | Prop. 5.10 | `N = 17, (9, 5)` | **Proof** (Dual-Eng + $\mathbb{F}_{32}$) | [`verify_conjd_n17_95_pure.py`](verifiers/verify_conjd_n17_95_pure.py) | $H_9/\widehat{H}_{18}$, $10$ parts; **5,727/5,727** $\mathcal{N}^{(1)}(\mathcal{N}^{(1)})^{-1} = I_{46}$ |
-| 16 | Prop. 5.11 | `N = 18, (11, 4)` | **Proof** (finite checks + $\mathbb{F}_{32}$) | [`verify_conjd_n18_114_pure.py`](verifiers/verify_conjd_n18_114_pure.py) | $46 \times 46$ zero-peel `2-coal` $18 \to 15$, $4$ parts; **3,086/3,086** $B B^{-1} = I_{44}$ |
-| 17 | Prop. 5.12 | `N = 20, (13, 4)` | **Proof** (finite checks + $\mathbb{F}_{32}$) | [`verify_conjd_n20_134_pure.py`](verifiers/verify_conjd_n20_134_pure.py) | $52 \times 52$ `2-coal+1-peel` $20 \to 16$, $238$ orbs; **651/651** $B B^{-1} = I_{52}$ |
-| 18 | Prop. 5.13 | `N = 21, (14, 4)` | **Proof** (finite checks + $\mathbb{F}_{32}$) | [`verify_conjd_n21_144_pure.py`](verifiers/verify_conjd_n21_144_pure.py) | $58 \times 58$ zero-slack $H_{12}$, $278$ orbs; **4,857/4,857** $B B^{-1} = I_{56}$ |
+| 10 | Prop. 4.10 | `N = 21, (15, 3)` | **Proof** (Dual-Eng + $\mathbb{F}_{32}$) | [`verify_conjd_n21_153_pure.py`](verifiers/verify_conjd_n21_153_pure.py) | Dual $46/48$ `3-coal`, $200$ orbs; **7,268/7,268** $\mathcal{N}\mathcal{N}^{-1} = I_{46}$ |
+| 11 | Thm. 1.3(a) | `N = 14, (7, 4)` | **Proof** (121-orbit + $k_4^* \le 4$) | [`verify_conjd_n14_74_pure.py`](verifiers/verify_conjd_n14_74_pure.py) | Three-scale $(1, 1)$; Burnside $23{,}232 / 192 = 121$; $0$ survivors |
+| 12 | Prop. 5.6 | `N = 15, (8, 4)` | **Proof** ($\mathbb{F}_{16}$ cert) + corrob. | [`verify_conjd_n15_84_pure.py`](verifiers/verify_conjd_n15_84_pure.py) | `1-coal+1-peel` $15 \to 12$ Laurent; $T_5[C_3^5]$ $\det B = \mathtt{0xf}$, $B B^{-1} = I_{32}$ |
+| 13 | Prop. 5.7 | `N = 17, (10, 4)` | **Proof** (finite checks + $\mathbb{F}_{32}$) | [`verify_conjd_n17_104_pure.py`](verifiers/verify_conjd_n17_104_pure.py) | $H_8$ (`12/47`), $6$ boundary parts; **2,529/2,529** $B B^{-1} = I_{40}$ |
+| 14 | Prop. 5.8 | `N = 18, (10, 5)` | **Proof** (finite checks + $\mathbb{F}_{32}$) | [`verify_conjd_n18_105_pure.py`](verifiers/verify_conjd_n18_105_pure.py) | $H_9$ (`12/54`), $4$ boundary parts; **3,086/3,086** $B B^{-1} = I_{50}$ |
+| 15 | Prop. 5.9 | `N = 16, (9, 4)` | **Proof** (finite checks + $\mathbb{F}_{32}$) | [`verify_conjd_n16_94_pure.py`](verifiers/verify_conjd_n16_94_pure.py) | $38 \times 38$ `1-coal+1-peel` $16 \to 13$, $4$ parts; **67/67** $B B^{-1} = I_{36}$ |
+| 16 | Prop. 5.10 | `N = 17, (9, 5)` | **Proof** (Dual-Eng + $\mathbb{F}_{32}$) | [`verify_conjd_n17_95_pure.py`](verifiers/verify_conjd_n17_95_pure.py) | $H_9/\widehat{H}_{18}$, $10$ parts; **5,727/5,727** $\mathcal{N}^{(1)}(\mathcal{N}^{(1)})^{-1} = I_{46}$ |
+| 17 | Prop. 5.11 | `N = 18, (11, 4)` | **Proof** (finite checks + $\mathbb{F}_{32}$) | [`verify_conjd_n18_114_pure.py`](verifiers/verify_conjd_n18_114_pure.py) | $46 \times 46$ zero-peel `2-coal` $18 \to 15$, $4$ parts; **3,086/3,086** $B B^{-1} = I_{44}$ |
+| 18 | Prop. 5.12 | `N = 20, (13, 4)` | **Proof** (finite checks + $\mathbb{F}_{32}$) | [`verify_conjd_n20_134_pure.py`](verifiers/verify_conjd_n20_134_pure.py) | $52 \times 52$ `2-coal+1-peel` $20 \to 16$, $238$ orbs; **651/651** $B B^{-1} = I_{52}$ |
+| 19 | Prop. 5.13 | `N = 21, (14, 4)` | **Proof** (finite checks + $\mathbb{F}_{32}$) | [`verify_conjd_n21_144_pure.py`](verifiers/verify_conjd_n21_144_pure.py) | $58 \times 58$ zero-slack $H_{12}$, $278$ orbs; **4,857/4,857** $B B^{-1} = I_{56}$ |
+| 20 | Prop. 5.14 | `N = 19, (12, 4)` | **Proof** (Dual-Eng + $\mathbb{F}_{32}$) | [`verify_conjd_n19_124_pure.py`](verifiers/verify_conjd_n19_124_pure.py) | Dual $50 \times 50$ `2-coal`, $71$ live orbs; **1,960/1,960** $B B^{-1} = I_{48}$ |
+| 21 | Prop. 5.15 | `N = 16, (8, 5)` | Engines + $\mathbb{F}_{32}$ (partial) | [`verify_conjd_n16_85_engines_pure.py`](verifiers/verify_conjd_n16_85_engines_pure.py) | Multi-target $42/40$ + peel; **10/10** blowups $B B^{-1} = I_{40}$ |
 
 ---
 
 ## Scope, Dependencies, & AI-Assistance Disclosure
 
-- **Algebraic theorems and stated dependencies:** Theorems 1.1, 1.2, and 1.3 (and Corollary 1.4(a)) are algebraic theorems over $\mathbb{F}_2(w_1, \dots, w_N)$ that are self-contained relative to the cited balanced base case $|e_1 - e_2| \le 1$ (Schaefer and Štefankovič 2026, `arXiv:2611.21516v1`, Theorem 3), the symmetric-space lemmas (Lemmas 6.2 and 6.4), Edmonds' matroid-union theorem, and Rédei's theorem. The independent odd crossing number bounds in Corollary 1.4(b) follow directly in Section 6 from our unbalanced detector theorems together with the characteristic-$2$ crossing-parity pairing (Lemma 3.1 and Corollary 3.1) and Theorem 3 of Schaefer and Štefankovič (2026).
+- **Algebraic theorems and stated dependencies:** Theorems 1.1, 1.2, and 1.3 (and Corollary 1.4(a)) are algebraic theorems over $\mathbb{F}_2(w_1, \dots, w_N)$ that are self-contained relative to the cited balanced base case $|e_1 - e_2| \le 1$ (Schaefer and Štefankovič 2026, `arXiv:2611.21516v1`, Theorem 3), the symmetric-space lemmas (Lemmas 6.2 and 6.4), Edmonds' matroid-union theorem, and Rédei's theorem. Proposition 5.15 provides pure-algebraic sufficient criteria and explicit certificates for $N = 16, (8, 5)$; universal closure of $(8, 5)$ remains open. The independent odd crossing number bounds in Corollary 1.4(b) follow directly in Section 6 from our unbalanced detector theorems together with the characteristic-$2$ crossing-parity pairing (Lemma 3.1 and Corollary 3.1) and Theorem 3 of Schaefer and Štefankovič (2026).
 - **Exact arithmetic only:** Every computational step uses exact integer and finite-field ($\mathbb{F}_{16}, \mathbb{F}_{32}, \mathbb{F}_{2^{16}}$) arithmetic in pure standard-library Python with strict precision-tracking Laurent series and zero SAT solvers.
 - **Origin & referee status:** This manuscript and its accompanying verification suite were developed with AI assistance and independently checked by an automated referee; **no human mathematician has refereed this manuscript yet**. Independent human inspection of both the paper and the standalone verification scripts is warmly encouraged.
