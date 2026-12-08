@@ -1,5 +1,5 @@
 r"""Master standalone runner for the Conjecture D (Unbalanced Tournament Detectors
-for Harborth's Conjecture) verification bundle (paper/paper_conjd.tex, v4.0.0):
+for Harborth's Conjecture) verification bundle (paper/paper_conjd.tex, v4.1.0):
 
   - Theorem 1.1: Complete 100% pure-math resolution of Conjecture D for all
     min(e_1, e_2) <= 2 and all |e_1 - e_2| <= 2 and every N >= 5.
@@ -16,14 +16,18 @@ for Harborth's Conjecture) verification bundle (paper/paper_conjd.tex, v4.0.0):
     all N <= 15 and N = 17, upgraded coverage across N in {16, 18, 19, 20, 21},
     and resulting iocr(K_{l, m, N}) >= dim S(l, m, N) bounds (using Lemma 3.1,
     Corollary 3.1, and Theorem 3 of Schaefer and Stefankovic 2026).
+  - Corollary 1.5 (NEW in v4.1.0): Exact l = 2 specialization proving full
+    Harborth equality iocr(K_{2, m, N}) = cr(K_{2, m, N}) = rcr(K_{2, m, N})
+    = H(2, m, N) for ALL m, N >= 1 using ordinary rows and [SS] alone
+    (standalone note: schulzee/harborth-k2mn, DOI: 10.5281/zenodo.24972789).
 
 Usage:
     python3 -B -O -W error run_all_conjd.py
 
 Strictly verifies the SHA256SUMS manifest (requiring it to exist, be non-empty,
-have zero duplicate entries, match the exact 26-file bundle inventory, and have
+have zero duplicate entries, match the exact 27-file bundle inventory, and have
 zero stray physical files in the bundle tree excluding .git/) and executes all
-21 standalone pure-Python standard-library verifiers in logical proof order
+22 standalone pure-Python standard-library verifiers in logical proof order
 under `sys.executable -B -O -W error` (zero SAT solvers, zero third-party
 packages, zero assert statements, zero temporary files), checking exit code 0,
 strictly byte-empty stderr, and an exact script-specific anchored full-banner
@@ -187,6 +191,13 @@ STEPS = [
         "verifiers/verify_conjd_n16_85_engines_pure.py",
         7,
         r"ALL CHECKS PASSED: Conjecture D N = 16, \(8, 5\) Algebraic Reduction Engines & Certificates \[\d+\.\d{3}s\]\nSpot-checked: Lemma 0\.1 \(40x40 & 42x42 symmetry/invariance \+ 54x54 fixture\),\nEngine 1 \(Lemmas 1\.1-1\.2: 42x42 Zero-Corner 2-Target \(1,1\) N=16->12, \|T1\|=\|T2\|=6\),\nEngine 2 \(Lemmas 2\.1-2\.2: 40x40 Zero-Corner 3-Target \(1,1,1\) N=16->10, \|T1\|=\|T2\|=\|T3\|=5\),\nLemma 3\.1 \(40x40 Exact 1-Source-Peel N=16->15\);\nCertified:    10/10 canonical blowup 40x40 GF\(32\) B\*B\^\{-1\}=I_\{40\} at w_u=u \(0 floats, 0 asserts, 0 div\)\.\n={92}",
+    ),
+    (
+        "Cor 1.5",
+        "K_{2,m,N} Harborth corollary (dim S=H, 21 F_{2^16} drawings)",
+        "verifiers/verify_k2mn_and_alleven_3axis.py",
+        2,
+        r"ALL SECTIONS PASSED: K_\{2,m,N\} HARBORTH COROLLARY & ALL-EVEN 3-AXIS VERIFIED \(\d+ ms\)!\n={92}",
     ),
 ]
 
@@ -385,7 +396,7 @@ def main():
         f"ALL {len(results)}/{len(results)} VERIFIERS PASSED | Total runtime: {elapsed:.2f}s",
         flush=True,
     )
-    print("Conclusions (paper/paper_conjd.tex, v4.0.0):", flush=True)
+    print("Conclusions (paper/paper_conjd.tex, v4.1.0):", flush=True)
     print(
         "  - Theorem 1.1: Conjecture D holds for all min(e_1, e_2) <= 2 and all |e_1 - e_2| <= 2 "
         "and every N >= 5 (100% pure math).",
@@ -401,6 +412,11 @@ def main():
     print(
         "  - Corollary 1.4: Complete closure of all e_2 <= 4 through N = 21, all N <= 15 and N = 17, "
         "plus upgraded N = 16, 18..21 crossing-number bounds.",
+        flush=True,
+    )
+    print(
+        "  - Corollary 1.5: Exact l = 2 specialization proving iocr = cr = rcr = H(2, m, N) for ALL "
+        "K_{2, m, N} (m, N >= 1) modulo [SS] alone (DOI: 10.5281/zenodo.24972789).",
         flush=True,
     )
     print("=" * 98, flush=True)

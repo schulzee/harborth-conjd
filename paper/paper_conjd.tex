@@ -33,6 +33,7 @@
 \DeclareMathOperator{\colspan}{colspan}
 \DeclareMathOperator{\iocr}{iocr}
 \DeclareMathOperator{\crnum}{cr}
+\DeclareMathOperator{\rcrnum}{\overline{cr}}
 \DeclareMathOperator{\val}{val}
 \DeclareMathOperator{\diag}{diag}
 \DeclareMathOperator{\AGL}{AGL}
@@ -71,9 +72,9 @@ We establish four main results over $\F_2(w_1, \dots, w_N)$ (each lifting immedi
   \item \emph{Complete pure-mathematics resolution for $\min(e_1, e_2) \le 2$ and all $N \ge 5$} (Theorem~\ref{thm:main-e2}): for every $N \ge 5$, every $e_1, e_2 \ge 0$ with $e_1 + e_2 = N - 3$ and $\min(e_1, e_2) \le 2$ (or $|e_1 - e_2| \le 2$), and every $N$-vertex tournament $L$, $\Bform_{N, L}$ is non-degenerate on $\Pbox_{e_1, e_2}$. The proof uses zero computer assistance across all four residue classes $N \equiv 0, 1, 2, 3 \pmod 4$, combining diagonal reduction, exact Seidel-switching invariance, an exact matroid-union characterization of coalesced moment matrices, a $g$-$4$-cycle parity theorem over $\F_2$, and a shifted Schur--Vandermonde determinant identity.
   \item \emph{Complete zero-SAT resolution for $\min(e_1, e_2) = 3$ and all $N \le 21$} (Theorem~\ref{thm:main-e3}): non-degeneracy of $\Bform_{N, L}$ on $\Pbox_{N - 6, 3}$ for every $N \in \{12, 13, 14, 15, 16, 17, 18, 19, 20, 21\}$ and every $N$-tournament $L$. The proofs for $N = 12$ and $N = 13$ are $100\%$ pure mathematics; for $N \in \{14, \dots, 21\}$ they combine exact peel/coalesce, telescoping odd-$N$ borders, dual-engine $(2, 2)$ and $46 \times 46 / 48 \times 48$ bordered factorizations, and Edmonds matroid-union packings with exhaustive zero-SAT classifications and direct every-leaf $\F_{16}$/$\F_{32}$ matrix-inverse certifications (including $403/403$ $I_{36}$ at $N = 18$, $166/166$ $I_{40}$ with zero Case-2 leaves at $N = 19$, $20{,}844/20{,}844$ $I_{42}$ at $N = 20$, and an overinclusive cover of $7{,}268/7{,}268$ $I_{46}$ search records at $N = 21$).
   \item \emph{Complete zero-SAT resolution for $\min(e_1, e_2) = 4$ through $N = 21$ and $e_2 = 5$ advances} (Theorem~\ref{thm:main-e4} and Proposition~\ref{prop:n16-85-engines}): complete zero-SAT resolution of all eight boxes with $e_2 = 4$ ($N \in \{14, \dots, 21\}$) plus the two boxes with $e_2 = 5$ at $N = 17, (9, 5)$ and $N = 18, (10, 5)$ (ten higher boxes in total)---including the newly closed $N = 19, (12, 4)$ via dual $50 \times 50$ weight-dependent double-bordered engines and an overinclusive cover of $1{,}960/1{,}960$ $I_{48}$ search records (closing every $e_2 \in \{0, 1, 2, 3, 4\}$ box for all $N \le 21$ with zero gaps)---together with pure-algebraic multi-target reduction engines and $10/10$ explicit $\F_{32}$ blowup certificates for the sole remaining open box across $N \le 17$, namely $N = 16, (8, 5)$ (whose universal closure remains open).
-  \item \emph{Complete closure of all $N \le 15$ and $N = 17$, upgraded $N = 16, 18, 19, 20, 21$ coverage, and crossing-number consequences} (Corollary~\ref{cor:main-iocr}): building on the characteristic-$2$ crossing-parity pairing and balanced local detector of Schaefer and \v{S}tefankovi\v{c} (2026, Lemma~3.1, Corollary~3.1, and Theorem~3), we obtain the full algebraic lower bound $\iocr(K_{l, m, N}) \ge \dim S(l, m, N)$ for \emph{every} $N \in \{1, \dots, 15\} \cup \{17\}$ and \emph{all} $l, m \ge 1$; for all $N \ge 7$ with $l \in \{1, \dots, 4, N - 5, \dots, N - 1\} \cup \Z_{\ge N}$ (plus $l = 5$ for odd $N \ge 7$); and upgraded ranges at $N = 16$ ($l \notin \{5, 6\}$, $6/7$ boxes closed), $N = 18$ ($l \notin \{5, 6\}$, $7/8$ boxes closed), $N = 19$ ($l \notin \{6, 7, 8, 9\}$, $7/9$ boxes closed, newly closing $l \in \{10, 11\}$), $N = 20$ ($l \notin \{5, \dots, 10\}$, $6/9$ boxes closed), and $N = 21$ ($l \notin \{6, 7, 8, 9, 10, 11\}$, $7/10$ boxes closed, newly closing $l \in \{13, 14, 15\}$).
+  \item \emph{Complete closure of all $N \le 15$ and $N = 17$, upgraded $N = 16, 18, 19, 20, 21$ coverage, and crossing-number consequences} (Corollaries~\ref{cor:main-iocr} and~\ref{cor:k2mn-harborth}): building on the characteristic-$2$ crossing-parity pairing and balanced local detector of Schaefer and \v{S}tefankovi\v{c} (2026, Lemma~3.1, Corollary~3.1, and Theorem~3), we obtain the full algebraic lower bound $\iocr(K_{l, m, N}) \ge \dim S(l, m, N)$ for \emph{every} $N \in \{1, \dots, 15\} \cup \{17\}$ and \emph{all} $l, m \ge 1$; for all $N \ge 7$ with $l \in \{1, \dots, 4, N - 5, \dots, N - 1\} \cup \Z_{\ge N}$ (plus $l = 5$ for odd $N \ge 7$); and upgraded ranges at $N = 16$ ($l \notin \{5, 6\}$, $6/7$ boxes closed), $N = 18$ ($l \notin \{5, 6\}$, $7/8$ boxes closed), $N = 19$ ($l \notin \{6, 7, 8, 9\}$, $7/9$ boxes closed, newly closing $l \in \{10, 11\}$), $N = 20$ ($l \notin \{5, \dots, 10\}$, $6/9$ boxes closed), and $N = 21$ ($l \notin \{6, 7, 8, 9, 10, 11\}$, $7/10$ boxes closed, newly closing $l \in \{13, 14, 15\}$). Moreover, specializing the framework to $l = 2$ yields $\dim_{\mathbb{K}} S(2, m, N) = H(2, m, N)$ identically and proves Harborth's conjecture $\iocr(K_{2, m, N}) = \crnum(K_{2, m, N}) = \rcrnum(K_{2, m, N}) = H(2, m, N)$ for \emph{all} $m, N \ge 1$ using ordinary rows and the balanced detector of~\cite[Theorem~3]{SS} alone (Corollary~\ref{cor:k2mn-harborth}).
 \end{enumerate}
-Every computational step is verified from scratch by twenty-one standalone pure-Python standard-library scripts (zero SAT solvers, zero third-party packages, zero \texttt{assert} statements).
+Every computational step is verified from scratch by twenty-two standalone pure-Python standard-library scripts---twenty-one Conjecture~D verifiers plus one optional finite-field corroboration script for Corollary~\ref{cor:k2mn-harborth} (zero SAT solvers, zero third-party packages, zero \texttt{assert} statements).
 \end{abstract}
 
 \maketitle
@@ -186,6 +187,22 @@ For every integer $N \in \{12, 13, 14, 15, 16, 17, 18, 19, 20, 21\}$ (and, via T
     \item $N = 21$, all $l \in \Z_{\ge 1} \setminus \{6, 7, 8, 9, 10, 11\}$, and all $m \ge 1$ (newly closing $l \in \{13, 14, 15\}$).
   \end{itemize}
 \end{enumerate}
+\end{corollary}
+
+\begin{corollary}[Exact $l = 2$ Specialization: Full $K_{2, m, N}$ Harborth Theorem Modulo~\cite{SS}]
+\label{cor:k2mn-harborth}
+Write $z(k) := \lfloor k/2 \rfloor \lfloor (k - 1)/2 \rfloor$. For every pair of integers $m, N \ge 1$, the $l = 2$ specialization of~\eqref{eq:dimS} satisfies
+\[
+  \dim_{\mathbb{K}} S(2, m, N)
+  = Z(m + 2, N + 2) - mN
+  = z(m)z(N) + N\,z(m) + m\,z(N)
+  = H(2, m, N).
+\]
+Consequently, assuming Lemma~3.1, Corollary~3.1, and Theorem~3 of Schaefer and \v{S}tefankovi\v{c}~\textup{\cite{SS}}, testing the $m$ ordinary rows alone yields $m > d_x + d_y = m - 1$ distinct roots of $P(x, u, x, v)$ (requiring no special-row or unbalanced detectors whatsoever) and establishes the full Harborth equality
+\[
+  \iocr(K_{2, m, N}) = \crnum(K_{2, m, N}) = \rcrnum(K_{2, m, N}) = H(2, m, N)
+\]
+for all integers $m, N \ge 1$ (completely computer-free; see also the self-contained standalone note~\textup{\cite{HarborthK2mn}}).
 \end{corollary}
 
 \begin{remark}[Characteristic-$3$ obstruction]
@@ -1704,7 +1721,7 @@ Any dual-engine-free $19$-tournament either is $H_{10}^{(15)}$-free (\emph{Case~
 \subsection{Pure-algebraic multi-target engines and explicit certificates for \texorpdfstring{$N = 16, (8, 5)$}{N = 16, (8, 5)}}
 \label{subsec:n16-85-engines}
 
-Across all $N \le 17$, only the single local-detector box $(8, 5)$ at $N = 16$ remains open. While its universal closure awaits a finite classification of dual-engine-free $16$-tournaments, we record the pure-algebraic reduction criteria and ten explicit $\F_{32}$ blowup certificates; the algebraic identities are spot-checked and all ten blowup inverses are directly verified in \texttt{verify\_conjd\_n16\_85\_engines\_pure.py}. For pairwise disjoint vertex pairs $S_k = \{r_k, a_k\} \subset V$ ($k \in \{1, \dots, t\}$) with residual set $R := V \setminus \bigcup_{k=1}^t S_k$, we define the multi-root discrepancy sets and cross-pair parity invariants
+Across all $N \le 17$, only the single local-detector box $(8, 5)$ at $N = 16$ remains open. While its universal closure awaits a finite classification of dual-engine-free $16$-tournaments, we record the pure-algebraic reduction criteria and ten explicit $\F_{32}$ blowup certificates; the algebraic identities are spot-checked and all ten blowup inverses are directly verified in \texttt{verify\_conjd\_\allowbreak n16\_85\_engines\_pure.py}. For pairwise disjoint vertex pairs $S_k = \{r_k, a_k\} \subset V$ ($k \in \{1, \dots, t\}$) with residual set $R := V \setminus \bigcup_{k=1}^t S_k$, we define the multi-root discrepancy sets and cross-pair parity invariants
 \[
   T_k := \{u \in R : L_{u, a_k} \ne L_{u, r_k}\},
   \qquad
@@ -1712,7 +1729,7 @@ Across all $N \le 17$, only the single local-detector box $(8, 5)$ at $N = 16$ r
 \]
 For each $m \ge 1$, let $C_m$ denote the explicit tournament on $\{0, \dots, m - 1\}$ with $i \to j$ ($i < j$) iff $2(j - i) \le m - 1$ (regular when $m$ is odd, near-regular when $m$ is even, and $C_2 \cong T_2$), and let $\mathrm{QR}_7$ denote the quadratic-residue tournament on $\Z / 7\Z$ with $i \to j$ iff $j - i \in \{1, 2, 4\} \pmod 7$.
 
-\begin{proposition}[Algebraic Sufficient Criteria and Canonical Blowup Certificates for $N = 16, (8, 5)$]
+\begin{proposition}[Algebraic Criteria and Blowup Certificates for $N = 16, (8, 5)$]
 \label{prop:n16-85-engines}
 Let $L$ be a tournament on $V = \{0, \dots, 15\}$ ($|V| = 16$). Then $\Bform_{16, L}$ is non-degenerate on $\Pbox_{8, 5}$ ($\dim = 54$) over $\F_2(w_0, \dots, w_{15})$ (and generically over $\Q(w_0, \dots, w_{15})$) whenever any one of the following holds:
 \begin{enumerate}
@@ -1732,12 +1749,22 @@ Set $V_{\mathrm{rem}} := R \cup \{r_1, r_2\}$ ($|V_{\mathrm{rem}}| = 14$), $T_k^
   \lim_{\varepsilon \to 0} \varepsilon^{24} \det \mathcal{N}^{(g_1, g_2)}_{16, L}
   = \frac{(\lambda_{r_1}^{(V_{\mathrm{rem}})} \lambda_{r_2}^{(V_{\mathrm{rem}})})^{12}}{\alpha_1^{12} \alpha_2^{12} (w_{r_1} + w_{r_2})^{10}}\, \det \mathcal{M}^{(1, 1)}_{42, L},
 \]
-where $\mathcal{M}^{(1, 1)}_{42, L}$ on $\Pbox_{5, 4} \oplus L_1 \oplus L_2 \oplus K e_1 \oplus K e_2$ has bulk $B^{(3)}_{V_{\mathrm{rem}}, L|_{V_{\mathrm{rem}}}}|_{\Pbox_{5, 4}}$, zero $12 \times 12$ corner, Bulk $\times (L_k, m)$ entries $w_{r_k}^j \sum_{u \in T_k^{\mathrm{rem}}} \lambda_u^{(V_{\mathrm{rem}})} (w_u + w_{r_k})^3 w_u^{i + m}$, and Bulk $\times e_k$ entries $w_{r_k}^j \sum_{u \in T_k^{\mathrm{rem}}} \lambda_u^{(V_{\mathrm{rem}})} (w_u + w_{r_k})^2 w_u^{i + 5}$. Next, specializing $w_{r_k} := a_k s^{-2}$ ($t := s^2$, fresh distinct nonzero $a_1, a_2$ over $\F_2(w_R)$) and conjugating by $\diag(s^{-4} I_{18}, s^{-3} I_6, s^{-1} I_6, s^{11} I_{10}, s^9 I_2)$ (grouping $j \in \{0, 1, 2\}$, $j = 3$, $j = 4$, $L_1 \oplus L_2$, $e_1 \oplus e_2$; total weight $+32$, so $s^{64} = t^{32}$) decouples the $18 \times 18$ block $(a_1 a_2)^{-2} B^{(3)}_{12, L|_R}|_{\Pbox_{5, 2}}$ from the $12 \times 12$ off-diagonal block on $(j \in \{3, 4\}) \times (L_1, e_1, L_2, e_2)$, giving
+where $\mathcal{M}^{(1, 1)}_{42, L}$ on $\Pbox_{5, 4} \oplus L_1 \oplus L_2 \oplus K e_1 \oplus K e_2$ has bulk $B^{(3)}_{V_{\mathrm{rem}}, L|_{V_{\mathrm{rem}}}}|_{\Pbox_{5, 4}}$, zero $12 \times 12$ corner, and off-diagonal Bulk $\times (L_k, m)$ and Bulk $\times e_k$ entries
+\[
+  w_{r_k}^j \sum_{u \in T_k^{\mathrm{rem}}} \lambda_u^{(V_{\mathrm{rem}})} (w_u + w_{r_k})^3 w_u^{i + m}
+  \qquad\text{and}\qquad
+  w_{r_k}^j \sum_{u \in T_k^{\mathrm{rem}}} \lambda_u^{(V_{\mathrm{rem}})} (w_u + w_{r_k})^2 w_u^{i + 5}.
+\]
+Next, specializing $w_{r_k} := a_k s^{-2}$ ($t := s^2$, fresh distinct nonzero $a_1, a_2$ over $\F_2(w_R)$) and conjugating by $\diag(s^{-4} I_{18}, s^{-3} I_6, s^{-1} I_6, s^{11} I_{10}, s^9 I_2)$ (grouping $j \in \{0, 1, 2\}$, $j = 3$, $j = 4$, $L_1 \oplus L_2$, $e_1 \oplus e_2$; total weight $+32$, so $s^{64} = t^{32}$) decouples the $18 \times 18$ block $(a_1 a_2)^{-2} B^{(3)}_{12, L|_R}|_{\Pbox_{5, 2}}$ from the $12 \times 12$ off-diagonal block on $(j \in \{3, 4\}) \times (L_1, e_1, L_2, e_2)$, giving
 \[
   \lim_{t \to 0} t^{32} \det \mathcal{M}^{(1, 1)}_{42, L}
   = (a_1 a_2)^{10} (a_1 + a_2)^{12} \det\!\Bigl(B^{(3)}_{12, L|_R}\Big|_{\Pbox_{5, 2}}\Bigr)\, \bigl(\det H_6(T_1) \det H_6(T_2)\bigr)^2.
 \]
-Here $\det(B^{(3)}_{12, L|_R}|_{\Pbox_{5, 2}}) \ne 0$ by Proposition~\ref{prop:n12}; when $|T_k| = 6$, the $6 \times 6$ weighted Vandermonde factorization $H_6(T_k) = V(w_{T_k}) \diag(\lambda_u^{(R)})_{u \in T_k} V(w_{T_k})^T$ yields $\det H_6(T_k) = (\prod_{u \in T_k} \lambda_u^{(R)}) \prod_{u < v \in T_k} (w_u + w_v)^2 \ne 0$, forcing $\det \mathcal{N}^{(g_1, g_2)}_{16, L} \ne 0$.
+Here $\det(B^{(3)}_{12, L|_R}|_{\Pbox_{5, 2}}) \ne 0$ by Proposition~\ref{prop:n12}; when $|T_k| = 6$, the $6 \times 6$ weighted Vandermonde factorization $H_6(T_k) = V(w_{T_k}) \diag(\lambda_u^{(R)})_{u \in T_k} V(w_{T_k})^T$ yields
+\[
+  \det H_6(T_k) = \Bigl(\prod_{u \in T_k} \lambda_u^{(R)}\Bigr) \prod_{u < v \in T_k} (w_u + w_v)^2 \ne 0,
+\]
+forcing $\det \mathcal{N}^{(g_1, g_2)}_{16, L} \ne 0$.
 
 \smallskip\noindent\emph{Proof of \textup{(2)}.}
 Set $V_{\mathrm{rem}} := R \cup \{r_1, r_2, r_3\}$ ($|V_{\mathrm{rem}}| = 13$) and $T_k^{\mathrm{rem}} := \{u \in V_{\mathrm{rem}} \setminus \{r_k\} : L_{u, a_k} \ne L_{u, r_k}\}$. On $\Pbox_{7, 4}$, change basis to $\{(\prod_{k=1}^3 (X + w_{a_k})) X^i Y^j\}$ ($0 \le i, j \le 4$) and $\{\varepsilon (\prod_{\ell \ne k}(X + w_{a_\ell})) Y^m\}$ ($k \in \{1, 2, 3\}$, $0 \le m \le 4$; $\Delta_{\mathrm{init}} = \varepsilon^{15} V_3(w_{a_1}, w_{a_2}, w_{a_3})^5$). Specializing $w_{a_k} := w_{r_k} + \varepsilon \alpha_k$ (fresh nonzero $\alpha_1, \alpha_2, \alpha_3$ over $\F_2(w_{V_{\mathrm{rem}}})$) under $\delta_{12} = \delta_{13} = \delta_{23} = 0$ kills the $15 \times 15$ lower-right corner to $O(\varepsilon)$ and yields
@@ -1908,20 +1935,36 @@ Now $P(x, u, x, v)$ has $x$-degree at most $d_x + d_y = M - 3$, so it vanishes i
 In every stated range, $P(x, u, x, v) \equiv 0$, so $P(x, u, y, v) = (x + y) P_1(x, u, y, v)$ for a nonzero $P_1 \in \mathcal{P}$ with strictly smaller $x$-degree. Because $(x + s_a)$ and $(s_a + y)$ are independent of $(u, v)$, $P_1$ inherits~\eqref{eq:S-def-1}--\eqref{eq:S-def-2} and lies in $S(l, m, N)$; and because every independent pair $(e, f) \in T_D$ satisfies $x_e \ne x_f$, $P_1 \in \ker \mathrm{ev}_D$, contradicting the minimality of $\deg_x P$. Therefore $\ker \mathrm{ev}_D = \{0\}$ and $\iocr(D) \ge \dim S(l, m, N)$.
 \end{proof}
 
+\begin{proof}[Proof of Corollary~\ref{cor:k2mn-harborth}]
+Set $l = 2$ ($l_1 = l_2 = 1$, $A_1 = \{a_1\}$, $A_2 = \{a_2\}$, $M = m + 2 \ge 3$, $N^+ = N + 2 \ge 3$). Both slice divisors~\eqref{eq:S-def-1}--\eqref{eq:S-def-2} coincide with the single shared bidegree-$(1, 1)$ divisor $(u + t_{a_1})(v + t_{a_2})$. Hence in~\eqref{eq:dimS} we have $d_1 = d_2 = d_\cap = d_u d_v$ (valid even when $N \in \{1, 2\}$, where $d_v = 0$ and $d_1 = d_2 = d_\cap = 0$), so $c_1 = c_2 = \mathrm{over} = (d_u + 1)(d_v + 1) - d_u d_v = d_u + d_v + 1 = N$. Substituting into~\eqref{eq:dimS} gives
+\begin{align*}
+  \dim_{\mathbb{K}} S(2, m, N)
+  &= Z(m + 2, N + 2) - (d_x + d_y + 1) N
+   = Z(m + 2, N + 2) - mN \\
+  &= z(m)z(N) + N\,z(m) + m\,z(N)
+   = H(2, m, N),
+\end{align*}
+using $d_x + d_y + 1 = m$ and $z(k + 2) = z(k) + k$ ($k \ge 0$). In Step~3 of the proof of Corollary~\ref{cor:main-iocr}(b) above, ordinary-row testing alone (using only the balanced detector~\cite[Theorem~3]{SS} on $C^+$ of size $N^+ = N + 2 \ge 3$) yields $P(U_j, u, U_j, v) = 0$ for all $j \in B$, providing $m > m - 1 = d_x + d_y$ distinct roots of $P(x, u, x, v)$ without invoking any special-row or unbalanced detector. Thus $P(x, u, x, v) \equiv 0$; for $m = 1$ ($d_x = d_y = 0$) or $m = 2$ ($d_y = 0$) this directly forces $P \equiv 0$, while for $m \ge 3$ dividing by $(x + y)$ yields $P_1 \in S(2, m, N) \cap \ker \mathrm{ev}_D$ of strictly smaller $x$-degree (since $(x + s_{a_1})$ and $(s_{a_2} + y)$ are coprime to $(u + t_{a_1})(v + t_{a_2})$ in $\mathbb{K}[x, u, y, v]$), a contradiction. Therefore $\iocr(K_{2, m, N}) \ge \dim_{\mathbb{K}} S(2, m, N) = H(2, m, N)$. Combined with the straight-line upper bound $\rcrnum(K_{2, m, N}) \le H(2, m, N)$ of~\cite{Har71,GHLPRY17} and $\iocr \le \crnum \le \rcrnum$, this completes the proof.
+\end{proof}
+
+\begin{remark}[Sharpness boundary of $S(l, m, N)$ at $l = 2$]
+In the single-grid construction~\eqref{eq:dimS}, $l = 2$ is the exact threshold of tightness: for $l = 1$, $\dim_{\mathbb{K}} S(1, m, N) = H(1, m, N)$ when $N$ is even (or $\min(m, N) = 1$) and falls short by $\lfloor m/2 \rfloor$ when $N \ge 3$ is odd and $m \ge 2$; for $l = 2$, $z(2) = 0$ and $\dim_{\mathbb{K}} S(2, m, N) = H(2, m, N)$ identically; and for $l \ge 3$ ($z(l) \ge 1$), $\dim_{\mathbb{K}} S(l, m, N) = H(l, m, N) - z(l)\lfloor mN/2 \rfloor - O(l^3(m + N) + l^4)$. A self-contained, computer-free exposition dedicated to Corollary~\ref{cor:k2mn-harborth} appears in~\cite{HarborthK2mn}.
+\end{remark}
+
 \subsection{Standalone zero-SAT verification suite and honest disclosure}
 \label{subsec:verification}
 
-All computational certificates and algebraic corroborations are packaged in twenty-one standalone pure-Python standard-library scripts inside \texttt{verifiers/}. Running \texttt{python3 -B -O -W error run\_all\_conjd.py} executes the full suite (zero SAT solvers, zero third-party packages, zero \texttt{assert} statements, zero temporary files). Table~\ref{tab:verifiers} summarizes their roles and verified outputs.
+All computational certificates and algebraic corroborations are packaged in twenty-two standalone pure-Python standard-library scripts inside \texttt{verifiers/}: twenty-one Conjecture~D verifiers plus one optional finite-field corroboration script (\texttt{verify\_k2mn\_and\_alleven\_3axis.py}) for Corollary~\ref{cor:k2mn-harborth} (checking~\eqref{eq:dimS} for $1 \le m, N \le 60$ and verifying $\Omega_D$-isotropy and full rank $\operatorname{rank}(\mathrm{ev}_D|_{S(2, m, N)}) = H(2, m, N)$ over $\F_{2^{16}}$ on $21$ explicit optimal and suboptimal straight-line drawings across $K_{2, 1, 3}$ through $K_{2, 5, 5}$). Running \texttt{python3 -B -O -W error run\_all\_conjd.py} executes the full suite (zero SAT solvers, zero third-party packages, zero \texttt{assert} statements, zero temporary files). Table~\ref{tab:verifiers} summarizes their roles and verified outputs.
 
 \begin{table}[ht]
 \centering
 \footnotesize
-\caption{Standalone pure-stdlib scripts \texttt{verifiers/verify\_conjd\_*\_pure.py} ($21$ verifiers, zero SAT).}
+\caption{Standalone pure-stdlib scripts in \texttt{verifiers/} ($22$ scripts: $21$ Conjecture~D verifiers + $1$ optional $K_{2, m, N}$ corroboration, zero SAT).}
 \label{tab:verifiers}
 \setlength{\tabcolsep}{2.8pt}
-\begin{tabular}{@{}lclp{6.8cm}@{}}
+\begin{tabular}{@{}lcl>{\raggedright\arraybackslash}p{6.8cm}@{}}
 \toprule
-Suffix & Target & Proof Role & Key Certified Checks \\
+Script / Suffix & Target & Proof Role & Key Certified Checks \\
 \midrule
 \texttt{n12\_63} & $12,(6,3)$ & Corrob.\ (pure) & Laurent $\tau, z, \varepsilon^{-7}$; Case~2; $T_4[C_3^4]$ \\
 \texttt{n13\_73} & $13,(7,3)$ & Corrob.\ (pure) & $\mathcal{N}_{13}$, $\varepsilon^{-8}, \tau^4, z^{32}$; $7$ HL poles \\
@@ -1944,19 +1987,27 @@ Suffix & Target & Proof Role & Key Certified Checks \\
 \texttt{n21\_144} & $21,(14,4)$ & \textbf{Proof} (fin.+$\F_{32}$) & $21{\to}17$ $H_{12}$, $278$ orbs; $4{,}857/4{,}857$ $B B^{-1} = I_{56}$ \\
 \texttt{n19\_124} & $19,(12,4)$ & \textbf{Proof} (fin.+$\F_{32}$) & Dual $50\times 50$, $71$ live orbs; $1{,}960/1{,}960$ $B B^{-1} = I_{48}$ \\
 \texttt{n16\_85\_engines} & $16,(8,5)$ & Engines + $\F_{32}$ (part.) & Multi-target $42/40$ + peel; $10/10$ blowups $B B^{-1} = I_{40}$ \\
+\texttt{k2mn\_3axis}$^\dagger$ & $K_{2,m,N}$ & Corrob.\ (pure) & $\dim S{=}H$ ($1{\le}m,N{\le}60$); $21$ $\F_{2^{16}}$ drawings ($K_{2,1,3}$--$K_{2,5,5}$) \\
 \bottomrule
 \end{tabular}
+\smallskip\\
+{\footnotesize $^\dagger$\,\texttt{verifiers/verify\_k2mn\_and\_alleven\_3axis.py}; all other rows correspond to \texttt{verifiers/verify\_conjd\_<suffix>\_pure.py}.}
 \end{table}
 
 \smallskip\noindent\textbf{Scope, dependencies, and AI-assistance disclosure.}
 \begin{itemize}
-  \item Theorems~\ref{thm:main-e2}, \ref{thm:main-e3}, and~\ref{thm:main-e4} (together with Corollary~\ref{cor:main-iocr}(a)) are algebraic theorems over $\F_2(w_1, \dots, w_N)$ that are self-contained relative to the balanced base case $|e_1 - e_2| \le 1$ of~\cite[Theorem~3]{SS}, the symmetric-space results~\cite[Lemmas~6.2 and~6.4]{SS}, Edmonds' matroid-union theorem, and R\'edei's theorem. The crossing-number bounds in Corollary~\ref{cor:main-iocr}(b) follow from our unbalanced detector theorems together with the characteristic-$2$ crossing-parity pairing~\cite[Lemma~3.1 and Corollary~3.1]{SS} and~\cite[Theorem~3]{SS}.
-  \item Every theorem in Section~\ref{sec:e2} and Sections~\ref{subsec:n12}--\ref{subsec:n13} is $100\%$ pure mathematics. The computational steps in Sections~\ref{subsec:n14-83}--\ref{subsec:n21-153} and Section~\ref{sec:e4} use exact integer and finite-field ($\F_{16}, \F_{32}, \F_{2^{16}}$) arithmetic in pure standard-library Python without SAT solvers.
+  \item Theorems~\ref{thm:main-e2}, \ref{thm:main-e3}, and~\ref{thm:main-e4} (together with Corollary~\ref{cor:main-iocr}(a)) are algebraic theorems over $\F_2(w_1, \dots, w_N)$ that are self-contained relative to the balanced base case $|e_1 - e_2| \le 1$ of~\cite[Theorem~3]{SS}, the symmetric-space results~\cite[Lemmas~6.2 and~6.4]{SS}, Edmonds' matroid-union theorem, and R\'edei's theorem. The crossing-number bounds in Corollary~\ref{cor:main-iocr}(b) follow from our unbalanced detector theorems together with the characteristic-$2$ crossing-parity pairing~\cite[Lemma~3.1 and Corollary~3.1]{SS} and~\cite[Theorem~3]{SS}; Corollary~\ref{cor:k2mn-harborth} uses only~\cite[Lemma~3.1, Corollary~3.1, and Theorem~3]{SS} and~\cite{Har71,GHLPRY17}.
+  \item Every theorem in Section~\ref{sec:e2}, Sections~\ref{subsec:n12}--\ref{subsec:n13}, and Corollary~\ref{cor:k2mn-harborth} is $100\%$ pure mathematics. The computational steps in Sections~\ref{subsec:n14-83}--\ref{subsec:n21-153} and Section~\ref{sec:e4} use exact integer and finite-field ($\F_{16}, \F_{32}, \F_{2^{16}}$) arithmetic in pure standard-library Python without SAT solvers.
   \item This manuscript and its verification suite were developed with AI assistance and independently checked by an automated referee; \emph{no human mathematician has refereed this manuscript yet}. Independent human review of both the proofs and the standalone verification scripts is warmly invited.
 \end{itemize}
 
 \begin{thebibliography}{9}
 \setlength{\itemsep}{1pt plus 1pt}
+
+\bibitem{GHLPRY17}
+E.~Gethner, L.~Hogben, B.~Lidick\'y, F.~Pfender, A.~Ruiz, and M.~Young,
+\emph{On crossing numbers of complete tripartite and balanced complete multipartite graphs},
+J.\ Graph Theory \textbf{84} (2017), no.~4, 552--565.
 
 \bibitem{Har71}
 H.~Harborth,
@@ -1976,8 +2027,14 @@ J.\ Combin.\ Theory Ser.\ B \textbf{80} (2000), 225--246.
 
 \bibitem{SS}
 M.~Schaefer and D.~\v{S}tefankovi\v{c},
-\emph{Crossing numbers of complete graphs: the independent odd crossing number},
+\emph{Crossing Numbers of Complete Graphs: the independent odd crossing number},
 preprint, \texttt{arXiv:2611.21516v1} (16 November 2026).
+
+\bibitem{HarborthK2mn}
+T.~Schulze,
+\emph{Harborth's Conjecture for $K_{2, m, n}$ via Characteristic-$2$ Polynomial Isotropy},
+AI-assisted preprint, \url{https://github.com/schulzee/harborth-k2mn},
+\url{https://doi.org/10.5281/zenodo.24972789} (2026).
 
 \bibitem{HarborthK33n}
 T.~Schulze,
