@@ -7,13 +7,16 @@ authors:
     given-names: Thomas
 repository-code: "https://github.com/schulzee/harborth-conjd"
 doi: "10.5281/zenodo.24775759"
-version: "4.1.0"
+version: "5.0.0"
 date-released: "2026-12-08"
 keywords:
   - crossing number
   - independent odd crossing number
   - Harborth conjecture
+  - Zarankiewicz conjecture
   - complete tripartite graphs
   - tournaments
   - Seidel switching
   - matroid union
+  - transitive tournament detector
+  - zero-bulk coalescing

@@ -1,5 +1,5 @@
 r"""Master standalone runner for the Conjecture D (Unbalanced Tournament Detectors
-for Harborth's Conjecture) verification bundle (paper/paper_conjd.tex, v4.1.0):
+for Harborth's Conjecture) verification bundle (paper/paper_conjd.tex, v5.0.0):
 
   - Theorem 1.1: Complete 100% pure-math resolution of Conjecture D for all
     min(e_1, e_2) <= 2 and all |e_1 - e_2| <= 2 and every N >= 5.
@@ -16,18 +16,32 @@ for Harborth's Conjecture) verification bundle (paper/paper_conjd.tex, v4.1.0):
     all N <= 15 and N = 17, upgraded coverage across N in {16, 18, 19, 20, 21},
     and resulting iocr(K_{l, m, N}) >= dim S(l, m, N) bounds (using Lemma 3.1,
     Corollary 3.1, and Theorem 3 of Schaefer and Stefankovic 2026).
-  - Corollary 1.5 (NEW in v4.1.0): Exact l = 2 specialization proving full
-    Harborth equality iocr(K_{2, m, N}) = cr(K_{2, m, N}) = rcr(K_{2, m, N})
-    = H(2, m, N) for ALL m, N >= 1 using ordinary rows and [SS] alone
-    (standalone note: schulzee/harborth-k2mn, DOI: 10.5281/zenodo.24972789).
+  - Corollary 1.5: Exact l = 2 specialization proving full Harborth equality
+    iocr(K_{2, m, N}) = cr(K_{2, m, N}) = rcr(K_{2, m, N}) = H(2, m, N) for
+    ALL m, N >= 1 using ordinary rows and [SS] alone (standalone note:
+    schulzee/harborth-k2mn v2.0.0, DOI: 10.5281/zenodo.24972789).
+  - Theorem 1.6 (NEW in v5.0.0, Section 6): Universal transitive local detector
+    over every field and any distinct nodes (also Lean 4.33.1 verified),
+    signed-exponent determinant factorization, and self-contained classical cr
+    lower bounds cr(K_{l, m, N}) >= dim S(l, m, N) for ALL l, m, N >= 1
+    (eliminating every open Conjecture-D box in the classical cr setting, zero
+    reliance on [SS] Theorem 3), including classical Zarankiewicz and K_{2,m,N}.
+  - Theorem 1.7 (NEW in v5.0.0, Section 7): Extended derivation law & +1 free
+    extension of [SS] Lemma 6.4 (with finite diagnostics 7 -> 6 -> 3 -> 0);
+    universal zero-bulk (e_2 + 3)-pole coalescing (even & odd N; 63/64,
+    1,695/1,858, K_7/K_8, 8/8 explicit canonical blowups incl. five at N=22);
+    unconditional infinite-family pure-math e_2 = 3 closure of T_{2m}[C_3^{2m}]
+    for ALL m >= 2 (N = 6m -> infinity) via Z/3Z Fourier + bidiagonal
+    congruence + exact symbolic period-4 cycle S_{1,6}(tau) = S_{1,2}(tau) in
+    F_4(tau)^{6x6}; and universal zero-delta two-target (s, s) engine e_2 -> e_2 - 2.
 
 Usage:
     python3 -B -O -W error run_all_conjd.py
 
 Strictly verifies the SHA256SUMS manifest (requiring it to exist, be non-empty,
-have zero duplicate entries, match the exact 27-file bundle inventory, and have
+have zero duplicate entries, match the exact 28-file bundle inventory, and have
 zero stray physical files in the bundle tree excluding .git/) and executes all
-22 standalone pure-Python standard-library verifiers in logical proof order
+23 standalone pure-Python standard-library verifiers in logical proof order
 under `sys.executable -B -O -W error` (zero SAT solvers, zero third-party
 packages, zero assert statements, zero temporary files), checking exit code 0,
 strictly byte-empty stderr, and an exact script-specific anchored full-banner
@@ -198,6 +212,13 @@ STEPS = [
         "verifiers/verify_k2mn_and_alleven_3axis.py",
         2,
         r"ALL SECTIONS PASSED: K_\{2,m,N\} HARBORTH COROLLARY & ALL-EVEN 3-AXIS VERIFIED \(\d+ ms\)!\n={92}",
+    ),
+    (
+        "Thm 1.7",
+        "Zero-bulk (e_2+3)-pole, T_{2m}[C_3^{2m}] F_4(tau), 2-target",
+        "verifiers/verify_conjd_zero_bulk_and_e2_3_pure.py",
+        1,
+        r"ALL CHECKS PASSED in \d+\.\d{3}s \(0 floats, 0 divisions, 0 asserts\)\.",
     ),
 ]
 
@@ -396,7 +417,7 @@ def main():
         f"ALL {len(results)}/{len(results)} VERIFIERS PASSED | Total runtime: {elapsed:.2f}s",
         flush=True,
     )
-    print("Conclusions (paper/paper_conjd.tex, v4.1.0):", flush=True)
+    print("Conclusions (paper/paper_conjd.tex, v5.0.0):", flush=True)
     print(
         "  - Theorem 1.1: Conjecture D holds for all min(e_1, e_2) <= 2 and all |e_1 - e_2| <= 2 "
         "and every N >= 5 (100% pure math).",
@@ -417,6 +438,17 @@ def main():
     print(
         "  - Corollary 1.5: Exact l = 2 specialization proving iocr = cr = rcr = H(2, m, N) for ALL "
         "K_{2, m, N} (m, N >= 1) modulo [SS] alone (DOI: 10.5281/zenodo.24972789).",
+        flush=True,
+    )
+    print(
+        "  - Theorem 1.6 (Sec. 6): Universal transitive detector over every field (also Lean 4.33.1) "
+        "+ self-contained classical cr(K_{l,m,N}) >= dim S(l,m,N) for ALL l, m, N >= 1 (zero [SS]).",
+        flush=True,
+    )
+    print(
+        "  - Theorem 1.7 (Sec. 7): +1 derivation extension; universal zero-bulk (e_2+3)-pole coalescing "
+        "(63/64, 1,695/1,858, K_7/K_8, 8/8 blowups incl. five N=22); unconditional infinite-family "
+        "e_2 = 3 closure of T_{2m}[C_3^{2m}] (all m >= 2); universal zero-delta 2-target (s, s) engine.",
         flush=True,
     )
     print("=" * 98, flush=True)

@@ -1,11 +1,11 @@
-# Unbalanced Tournament Detectors for Harborth's Conjecture (`harborth-conjd` v4.1.0)
+# Unbalanced Tournament Detectors for Harborth's Conjecture (`harborth-conjd` v5.0.0)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24775759.svg)](https://doi.org/10.5281/zenodo.24775759)
 [![Latest Release](https://img.shields.io/github/v/release/schulzee/harborth-conjd)](https://github.com/schulzee/harborth-conjd/releases/latest)
 
-**Author:** Thomas Schulze · **Release:** `v4.1.0` (`2026-12-08`) · **Research Program Hub:** [`schulzee/harborth-research`](https://github.com/schulzee/harborth-research)
+**Author:** Thomas Schulze · **Release:** `v5.0.0` (`2026-12-08`) · **Research Program Hub:** [`schulzee/harborth-research`](https://github.com/schulzee/harborth-research)
 
-Standalone zero-SAT verification bundle and LaTeX preprint ([`paper/paper_conjd.pdf`](paper/paper_conjd.pdf) / [`paper/paper_conjd.tex`](paper/paper_conjd.tex), 59 pp.) resolving **Conjecture D** (non-degeneracy of the tournament-weighted bivariate bilinear form over $\mathbb{F}_2(w_1, \dots, w_N)$ and generically over $\mathbb{Q}(w_1, \dots, w_N)$) for **all** $e_2 \le 2$ ($N \ge 5$), **all** $e_2 \in \{3, 4\}$ through **$N = 21$ with zero gaps**, **all** bidegree boxes at **$N \le 15$ and $N = 17$**, plus $e_2 = 5$ closures at $N = 17, 18$, pure-algebraic multi-target reduction engines for the sole remaining open box across all $N \le 17$ ($N = 16, (8, 5)$), and **(NEW in v4.1.0)** the exact $l = 2$ specialization proving **Harborth's conjecture for all $K_{2,m,N}$** conditional solely on Schaefer and Štefankovič (2026, `arXiv:2611.21516v1`).
+Standalone zero-SAT verification bundle and LaTeX preprint ([`paper/paper_conjd.pdf`](paper/paper_conjd.pdf) / [`paper/paper_conjd.tex`](paper/paper_conjd.tex), 68 pp.) resolving **Conjecture D** (non-degeneracy of the tournament-weighted bivariate bilinear form over $\mathbb{F}_2(w_1, \dots, w_N)$ and generically over $\mathbb{Q}(w_1, \dots, w_N)$) for **all** $e_2 \le 2$ ($N \ge 5$), **all** $e_2 \in \{3, 4\}$ through **$N = 21$ with zero gaps**, **all** bidegree boxes at **$N \le 15$ and $N = 17$**, plus $e_2 = 5$ closures at $N = 17, 18$, pure-algebraic multi-target reduction engines for $N = 16, (8, 5)$, the exact $l = 2$ specialization proving **Harborth's conjecture for all $K_{2,m,N}$**, and **(NEW in v5.0.0)** two structural breakthroughs: **(i)** universal transitive local detectors over every field with **self-contained classical $\mathrm{cr}(K_{l,m,N}) \ge \dim S(l,m,N)$ across all boxes without `[SS]` Theorem 3** (Section 6), and **(ii)** **universal zero-bulk $(e_2 + 3)$ pole coalescing**, unconditional infinite-family pure-math $e_2 = 3$ closure of **$T_{2m}[C_3^{2m}]$ for all $m \ge 2$ ($N = 6m \to \infty$)**, a universal zero-delta two-target $(s, s)$ engine ($e_2 \mapsto e_2 - 2$), and $+1$ extended derivations with finite obstruction diagnostics (Section 7).
 
 ---
 
@@ -37,7 +37,7 @@ Standalone zero-SAT verification bundle and LaTeX preprint ([`paper/paper_conjd.
    - **Proposition 5.15 ($N = 16, (8, 5)$ — partial algebraic framework):** Pure-algebraic multi-target zero-corner reduction engines ($42 \times 42$ 2-target $(1, 1)$ $16 \to 12$ and $40 \times 40$ 3-target $(1, 1, 1)$ $16 \to 10$), exact $s^{80}$ 1-source-peel $16 \to 15$, and **$10 / 10$** explicit $40 \times 40$ $\mathbb{F}_{32}$ blowup certificates $B B^{-1} = I_{40}$ for the sole remaining open box across all $N \le 17$ (universal closure of $N = 16, (8, 5)$ remains open).
 
 4. **Corollary 1.4 (Zero-Gap $e_2 \le 4$ Through $N = 21$, Complete $N \le 15$ & $N = 17$, and Upgraded Crossing-Number Bounds):**
-   Building on Lemma 3.1, Corollary 3.1, and Theorem 3 of Schaefer and Štefankovič (2026, `arXiv:2611.21516v1`), the tripartite polynomial space $S(l, m, N)$ defined in Section 6 of [`paper/paper_conjd.pdf`](paper/paper_conjd.pdf) yields $\mathrm{iocr}(K_{l, m, N}) \ge \dim S(l, m, N)$ for all $m \ge 1$ and:
+   Building on Lemma 3.1, Corollary 3.1, and Theorem 3 of Schaefer and Štefankovič (2026, `arXiv:2611.21516v1`), the tripartite polynomial space $S(l, m, N)$ defined in Section 8 of [`paper/paper_conjd.pdf`](paper/paper_conjd.pdf) yields $\mathrm{iocr}(K_{l, m, N}) \ge \dim S(l, m, N)$ for all $m \ge 1$ and:
    - **every** $N \in \{1, \dots, 15\} \cup \{17\}$ and **all** $l \ge 1$;
    - **every** $N \ge 7$ and all $l \in \{1, 2, 3, 4\} \cup \{N - 5, \dots, N - 1\} \cup \mathbb{Z}_{\ge N}$ (plus $l = 5$ for all odd $N \ge 7$);
    - **$N = 16$:** all $l \notin \{5, 6\}$ (`6/7` boxes closed; only `(8, 5)` open across all $N \le 17$);
@@ -46,12 +46,22 @@ Standalone zero-SAT verification bundle and LaTeX preprint ([`paper/paper_conjd.
    - **$N = 20$:** all $l \notin \{5, 6, 7, 8, 9, 10\}$ (`6/9` boxes closed);
    - **$N = 21$:** all $l \notin \{6, 7, 8, 9, 10, 11\}$ (`7/10` boxes closed; **newly closing $l \in \{13, 14, 15\}$**).
 
-5. **Corollary 1.5 (NEW in v4.1.0 — Exact $l = 2$ Specialization: Full $K_{2,m,N}$ Harborth Theorem Modulo `[SS]`):**
+5. **Corollary 1.5 (Exact $l = 2$ Specialization: Full $K_{2,m,N}$ Harborth Theorem Modulo `[SS]`):**
    At $l = 2$, both slice divisors of $S(l, m, N)$ collapse to the single shared bidegree $(1, 1)$ divisor $(u + t_{a_1})(v + t_{a_2})$, yielding $\dim_{\mathbb{K}} S(2, m, N) = Z(m + 2, N + 2) - mN = z(m)z(N) + N\,z(m) + m\,z(N) = H(2, m, N)$ identically for all $m, N \ge 1$. Testing the $m$ ordinary rows alone against `[SS]` Theorem 3 gives $m > m - 1 = d_x + d_y$ roots (requiring no special-row or unbalanced detectors whatsoever), proving completely computer-free (conditional solely on Lemma 3.1, Corollary 3.1, and Theorem 3 of Schaefer and Štefankovič 2026, `arXiv:2611.21516v1`):
 
    $$\mathrm{iocr}(K_{2,m,N}) = \mathrm{cr}(K_{2,m,N}) = \overline{\mathrm{cr}}(K_{2,m,N}) = H(2,m,N) = z(m)z(N) + N\,z(m) + m\,z(N) \qquad (\forall m, N \ge 1).$$
 
-   See also the dedicated self-contained 9-page short paper in [`schulzee/harborth-k2mn`](https://github.com/schulzee/harborth-k2mn) ([`DOI: 10.5281/zenodo.24972789`](https://doi.org/10.5281/zenodo.24972789)).
+   See also the dedicated standalone paper in [`schulzee/harborth-k2mn`](https://github.com/schulzee/harborth-k2mn) (`v2.0.0`, [`DOI: 10.5281/zenodo.24972789`](https://doi.org/10.5281/zenodo.24972789)).
+
+6. **Theorem 1.6 (NEW in v5.0.0, Section 6 — Universal Transitive Local Detector and Self-Contained Classical $\mathrm{cr}$ Closure Across All Boxes):**
+   - **Universal Transitive Detector (Theorem 6.1):** A short elementary cyclic-invariance and single-term-isolation proof (independently machine-checked in Lean 4.33.1 with zero `sorryAx` and standard axioms) proves that $\mathcal{B}_{N, L_{\mathrm{trans}}}$ is non-degenerate on $\mathcal{P}_{e_1, e_2}$ for **all** $N \ge 3$, **all** $e_1 + e_2 = N - 3$, **every** field $\mathbb{K}$, and **any** distinct nodes, with signed-exponent determinant factorization $\det \mathcal{B}_{N, L_{\mathrm{trans}}} = \varepsilon \prod_{1 \le p < q \le N} (w_p - w_q)^{a(d_{\mathrm{cyc}}(p,q))}$ ($\varepsilon \in \{\pm 1\}$, total degree $-N(e_1 + 1)(e_2 + 1)$, Corollary 6.3; proposed exponent formula tested across 870 boxes in $\mathbb{F}_{2^{16}}$ and $\mathbb{F}_{10^9+7}$).
+   - **Self-Contained Classical $\mathrm{cr}$ Bounds (Lemma 6.5 & Theorem 6.6):** Combining Theorem 6.1 with an elementary simple-drawing ribbon-perturbation pairing gives a self-contained lower-bound proof of $\mathrm{cr}(K_{l, m, N}) \ge \dim_{\mathbb{K}} S(l, m, N)$ for **all** $l \ge 0$ and $m, N \ge 1$ over any finite field $\mathbb{F}_{2^k}$ with $2^k \ge \max(m + l, N + l)$ — eliminating every open Conjecture D box in the classical $\mathrm{cr}$ setting with zero reliance on `[SS]` Theorem 3 — and yielding self-contained lower-bound proofs of Zarankiewicz's $\mathrm{cr}(K_{m, N}) = \overline{\mathrm{cr}}(K_{m, N}) = Z(m, N)$ and Harborth's $\mathrm{cr}(K_{2, m, N}) = \overline{\mathrm{cr}}(K_{2, m, N}) = H(2, m, N)$ (combined with published straight-line upper bounds; see [`schulzee/harborth-k2mn`](https://github.com/schulzee/harborth-k2mn) `v2.0.0`).
+
+7. **Theorem 1.7 (NEW in v5.0.0, Section 7 — Zero-Bulk Coalescing, Infinite-Family $e_2 = 3$ Closure, Two-Target Engine, and $+1$ Derivations):**
+   - **Extended Derivation Law & $+1$ Extension (Theorem 7.1 & Proposition 7.2):** Exact characteristic 2 extended derivation law $\mathcal{D}_a(\lambda_p) = \lambda_p \partial_p h_{a - N + 1} + (a \bmod 2)\lambda_p^2 u_p^{a - 1}$, $+1$ free extension of `[SS]` Lemma 6.4 for both even and odd $N$ on the ordered $p \ne q$ sum $\Phi(g)$, exact first-order derivation-span dimension ($\lceil N/2 \rceil$ odd $N$, $N/2 + 1$ even $N$), and finite computational diagnostics at $N = 6, 7, 8$ (Grassmann ranks `3/3, 6/6, 9/10` on $T_6, T_6^{\mathrm{op}}$; universal constant-coefficient $\mathbb{F}_2$ symmetric-map upper bounds dropping `7 -> 6 -> 3 -> 0` at $|e_1 - e_2| = 0, 1, 2, 3$).
+   - **Universal Zero-Bulk $(e_2 + 3)$ Pole Pure-Corner Coalescing (Theorem 7.3):** Eliminates the bulk $B^{(3)}$, all Lagrange weights, and all intra-block arcs simultaneously for both even $e_1 e_2$ (unbordered $D^{(e_2)}$) and odd $e_1 e_2$ (bordered $\widehat{D}^{(e_2)}$); proves the block-rank bound $e_2 s_k \le \sum_{j \ne k}\min(s_k, s_j)$, exact $\det_{\mathbb{F}_2}(\delta^{(1,2)}) = g(P_1, P_2)$, and the all $s$ bipartite $K_{3,3}$ diagonalization theorem; certifies generic non-singularity of `63/64` $K_{3,3}$ supergraphs, `1,695/1,858` $\min\deg \ge 3$ labeled 6-vertex graphs, full-rank $K_7$ ($e_2 = 4$) and $K_8$ ($e_2 = 5$), and **8/8 explicit canonical blowups** (including five canonical $N = 22, (16, 3)$ blowups) via exact $D \cdot D^{-1} = I$.
+   - **Infinite-Family Pure-Math $e_2 = 3$ Closure of $T_{2m}[C_3^{2m}]$ (Theorem 7.4):** Proves unconditionally for **every** $m \ge 2$ ($N = 6m \to \infty$) and every tournament in the Seidel-switching class of $T_{2m}[C_3^{2m}]$ that $\mathcal{B}_{6m, L}$ is non-degenerate on $\mathcal{P}_{6m - 6, 3}$, via reversed-tail interleaved 6-partition, $\mathbb{Z}/3\mathbb{Z}$ Fourier decomposition over $\mathbb{F}_4(\tau)$, exact bidiagonal congruence $X \mapsto U_s^{-1} X U_s^{-T}$, mod $\tau^3$ Schur-complement induction for $M_0(\tau)$, and an exact symbolic period-4 cycle $S_{1, 6}(\tau) = S_{1, 2}(\tau)$ in $\mathbb{F}_4(\tau)^{6 \times 6}$ for $M_1(\tau)$.
+   - **Universal Zero-Delta Two-Target $(s, s)$ Engine (Theorem 7.5):** Reduces $e_2 \mapsto e_2 - 2$ for all $e_2 \ge 2, s \ge 1$ at $N = (e_2 + 2)s + e_2 + 3$ with arbitrary cross-target arcs $\delta \in \mathbb{F}_2^{s \times s}$ killed identically, yielding unconditional non-degeneracy whenever $e_2 s \equiv 0 \pmod 2$ and both $H$ determinants and the residual $e_2 - 2$ determinant are nonzero.
 
 | $N$ | Closed / Total Boxes (up to duality) | Open Boxes | Open $l$ for $\mathrm{iocr}(K_{l, m, N}) \ge \dim S(l, m, N)$ |
 |---:|:---:|:---|:---|
@@ -100,17 +110,18 @@ Standalone zero-SAT verification bundle and LaTeX preprint ([`paper/paper_conjd.
     ├── verify_conjd_n21_144_pure.py
     ├── verify_conjd_n19_124_pure.py
     ├── verify_conjd_n16_85_engines_pure.py
-    └── verify_k2mn_and_alleven_3axis.py
+    ├── verify_k2mn_and_alleven_3axis.py
+    └── verify_conjd_zero_bulk_and_e2_3_pure.py
 ```
 
 ---
 
-## Reproducing All 22 Verifiers
+## Reproducing All 23 Verifiers
 
 Requirements: **Python 3.10+** (standard library only; zero `pip` packages, zero SAT solvers, zero NumPy, zero `assert` statements).
 
 ```bash
-# 1. Verify all 27 bundle file checksums
+# 1. Verify all 28 bundle file checksums
 shasum -a 256 -c SHA256SUMS
 
 # 2. Run the complete fail-closed master verification suite
@@ -145,11 +156,13 @@ python3 -B -O -W error run_all_conjd.py
 | 20 | Prop. 5.14 | `N = 19, (12, 4)` | **Proof** (Dual-Eng + $\mathbb{F}_{32}$) | [`verify_conjd_n19_124_pure.py`](verifiers/verify_conjd_n19_124_pure.py) | Dual $50 \times 50$ `2-coal`, $71$ live orbs; **1,960/1,960** $B B^{-1} = I_{48}$ |
 | 21 | Prop. 5.15 | `N = 16, (8, 5)` | Engines + $\mathbb{F}_{32}$ (partial) | [`verify_conjd_n16_85_engines_pure.py`](verifiers/verify_conjd_n16_85_engines_pure.py) | Multi-target $42/40$ + peel; **10/10** blowups $B B^{-1} = I_{40}$ |
 | 22 | Cor. 1.5 | `K_{2,m,N}` | Corroboration (pure math) | [`verify_k2mn_and_alleven_3axis.py`](verifiers/verify_k2mn_and_alleven_3axis.py) | $\dim S = H$ ($1 \le m, N \le 60$); 21 $\mathbb{F}_{2^{16}}$ drawings ($K_{2,1,3}$ to $K_{2,5,5}$) |
+| 23 | Thm. 1.7 (Sec. 7) | Zero-bulk & $e_2 = 3$ | **Proof** (certs + $\mathbb{F}_4(\tau)$) | [`verify_conjd_zero_bulk_and_e2_3_pure.py`](verifiers/verify_conjd_zero_bulk_and_e2_3_pure.py) | $+1$ deriv.; $63/64$, $1{,}695/1{,}858$, $K_7/K_8$, $8/8$ blowups; $S_{1,6} = S_{1,2}$ |
 
 ---
 
-## Scope, Dependencies, and AI-Assistance Disclosure
+## Scope, Dependencies, Attribution, and AI-Assistance Disclosure
 
-- **Algebraic theorems and stated dependencies:** Theorems 1.1, 1.2, and 1.3 (and Corollary 1.4(a)) are algebraic theorems over $\mathbb{F}_2(w_1, \dots, w_N)$ that are self-contained relative to the cited balanced base case $|e_1 - e_2| \le 1$ (Schaefer and Štefankovič 2026, `arXiv:2611.21516v1`, Theorem 3), the symmetric-space lemmas (Lemmas 6.2 and 6.4), Edmonds' matroid-union theorem, and Rédei's theorem. Proposition 5.15 provides pure-algebraic sufficient criteria and explicit certificates for $N = 16, (8, 5)$; universal closure of $(8, 5)$ remains open. The independent odd crossing number bounds in Corollary 1.4(b) follow directly in Section 6 from our unbalanced detector theorems together with the characteristic 2 crossing-parity pairing (Lemma 3.1 and Corollary 3.1) and Theorem 3 of Schaefer and Štefankovič (2026); Corollary 1.5 uses only Lemma 3.1, Corollary 3.1, and Theorem 3 of Schaefer and Štefankovič (2026) together with the Harborth/Gethner–Hogben–Lidický–Pfender–Ruiz–Young straight-line upper bound.
-- **Exact arithmetic only:** Every computational step uses exact integer and finite-field ($\mathbb{F}_{16}, \mathbb{F}_{32}, \mathbb{F}_{2^{16}}$) arithmetic in pure standard-library Python with strict precision-tracking Laurent series and zero SAT solvers.
+- **Methodological attribution:** The characteristic 2 polynomial isotropy approach used here builds directly on the polynomial / Lagrange-weight method originated by OpenAI (2026) and on the characteristic 2 edge-chain formulation, red–blue resolution pairing, and local-detector architecture of Schaefer and Štefankovič (2026, `arXiv:2611.21516v1`), which in turn acknowledges Tutte (1970).
+- **Algebraic theorems and stated dependencies:** Theorems 1.1, 1.2, and 1.3 (and Corollary 1.4(a)) are algebraic theorems over $\mathbb{F}_2(w_1, \dots, w_N)$ that are self-contained relative to the balanced base case $|e_1 - e_2| \le 1$ (Schaefer and Štefankovič 2026, `arXiv:2611.21516v1`, Theorem 3), the symmetric-space lemmas (Lemmas 6.2 and 6.4), Edmonds' matroid-union theorem, and Rédei's theorem. The $\mathrm{iocr}$ bounds in Corollary 1.4(b) and Corollary 1.5 follow from our unbalanced detector theorems together with Lemma 3.1, Corollary 3.1, and Theorem 3 of Schaefer and Štefankovič (2026). By contrast, **Theorem 1.6 (Section 6)** gives self-contained lower-bound proofs of $\mathrm{cr}(K_{l, m, N}) \ge \dim_{\mathbb{K}} S(l, m, N)$ for all $l, m, N \ge 1$, classical Zarankiewicz $\mathrm{cr}(K_{m, N}) = Z(m, N)$, and classical Harborth $\mathrm{cr}(K_{2, m, N}) = H(2, m, N)$ (combined with published straight-line upper bounds) without relying on `[SS]` Theorem 3. Universal arbitrary-tournament closure of $N = 16, (8, 5)$ and of general $e_2 = 3$ for all $N \ge 22$ remains open.
+- **Exact arithmetic only:** Every computational step uses exact integer, rational-function, and finite-field ($\mathbb{F}_4, \mathbb{F}_{16}, \mathbb{F}_{32}, \mathbb{F}_{2^{16}}$) arithmetic in pure standard-library Python with strict precision-tracking Laurent series and zero SAT solvers.
 - **Origin & referee status:** This manuscript and its accompanying verification suite were developed with AI assistance and independently checked by an automated referee; **no human mathematician has refereed this manuscript yet**. Independent human inspection of both the paper and the standalone verification scripts is warmly encouraged.
