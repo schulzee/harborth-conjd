@@ -7,8 +7,9 @@ authors:
     given-names: Thomas
 repository-code: "https://github.com/schulzee/harborth-conjd"
 doi: "10.5281/zenodo.24775759"
-version: "5.0.0"
-date-released: "2026-12-08"
+version: "6.0.0"
+date-released: "2026-12-09"
+license: MIT
 keywords:
   - crossing number
   - independent odd crossing number
@@ -20,3 +21,5 @@ keywords:
   - matroid union
   - transitive tournament detector
   - zero-bulk coalescing
+  - arbitrary-quotient blowups
+  - unipotent Kronecker pencils

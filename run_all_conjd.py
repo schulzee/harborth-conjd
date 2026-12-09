@@ -1,5 +1,5 @@
 r"""Master standalone runner for the Conjecture D (Unbalanced Tournament Detectors
-for Harborth's Conjecture) verification bundle (paper/paper_conjd.tex, v5.0.0):
+for Harborth's Conjecture) verification bundle (paper/paper_conjd.tex, v6.0.0):
 
   - Theorem 1.1: Complete 100% pure-math resolution of Conjecture D for all
     min(e_1, e_2) <= 2 and all |e_1 - e_2| <= 2 and every N >= 5.
@@ -26,7 +26,7 @@ for Harborth's Conjecture) verification bundle (paper/paper_conjd.tex, v5.0.0):
     lower bounds cr(K_{l, m, N}) >= dim S(l, m, N) for ALL l, m, N >= 1
     (eliminating every open Conjecture-D box in the classical cr setting, zero
     reliance on [SS] Theorem 3), including classical Zarankiewicz and K_{2,m,N}.
-  - Theorem 1.7 (NEW in v5.0.0, Section 7): Extended derivation law & +1 free
+  - Theorem 1.7 (Section 7): Extended derivation law & +1 free
     extension of [SS] Lemma 6.4 (with finite diagnostics 7 -> 6 -> 3 -> 0);
     universal zero-bulk (e_2 + 3)-pole coalescing (even & odd N; 63/64,
     1,695/1,858, K_7/K_8, 8/8 explicit canonical blowups incl. five at N=22);
@@ -34,14 +34,26 @@ for Harborth's Conjecture) verification bundle (paper/paper_conjd.tex, v5.0.0):
     for ALL m >= 2 (N = 6m -> infinity) via Z/3Z Fourier + bidiagonal
     congruence + exact symbolic period-4 cycle S_{1,6}(tau) = S_{1,2}(tau) in
     F_4(tau)^{6x6}; and universal zero-delta two-target (s, s) engine e_2 -> e_2 - 2.
+  - Theorem 1.8 (NEW in v6.0.0, Section 8): Universal arbitrary-quotient 3-module
+    blowup theorem at e_2 = 3 — unconditional pure-math resolution of Conjecture D
+    for EVERY Q[M_1, ..., M_{2m}] (all m >= 2, N = 6m -> infinity, every 2m-tournament
+    Q, every independent M_r in {C_3, T_3}, and every Seidel-switching equivalent
+    tournament), via Balanced g-Bipartition Parity + Dual-Vandermonde twin T -> infinity
+    scalings + Kronecker Pfaffian top coefficient + F_2 orientation-sum nonvanishing.
+  - Theorem 1.9 (NEW in v6.0.0, Section 9): Unconditional all-e_2 >= 1 infinite-family
+    resolution of Conjecture D (e_2 = 1, 2, 3, 4, 5, ... to infinity) for EVERY
+    arbitrary (e_2 + 3)-vertex module M_0 and every unipotent-pencil quotient Q
+    (including T_{2^k} for all k >= 1, N = 2^k(e_2 + 3) -> infinity), via odd-order
+    roots-of-unity Fourier 4-band Toeplitz diagonalization, rank-2 alternating kernel
+    pairing, and unipotent Kronecker pencils.
 
 Usage:
     python3 -B -O -W error run_all_conjd.py
 
 Strictly verifies the SHA256SUMS manifest (requiring it to exist, be non-empty,
-have zero duplicate entries, match the exact 28-file bundle inventory, and have
+have zero duplicate entries, match the exact 30-file bundle inventory, and have
 zero stray physical files in the bundle tree excluding .git/) and executes all
-23 standalone pure-Python standard-library verifiers in logical proof order
+25 standalone pure-Python standard-library verifiers in logical proof order
 under `sys.executable -B -O -W error` (zero SAT solvers, zero third-party
 packages, zero assert statements, zero temporary files), checking exit code 0,
 strictly byte-empty stderr, and an exact script-specific anchored full-banner
@@ -219,6 +231,20 @@ STEPS = [
         "verifiers/verify_conjd_zero_bulk_and_e2_3_pure.py",
         1,
         r"ALL CHECKS PASSED in \d+\.\d{3}s \(0 floats, 0 divisions, 0 asserts\)\.",
+    ),
+    (
+        "Thm 1.8",
+        "All-Q 3-module blowups Q[M_1..M_{2m}] at e_2=3 (corrob.)",
+        "verifiers/verify_conjd_all_q_m3_blowups_pure.py",
+        1,
+        r"ALL SECTIONS PASSED in \d+\.\d{3}s!",
+    ),
+    (
+        "Thm 1.9",
+        "All-e_2>=1 infinite families (Fourier + unipotent pencil)",
+        "verifiers/verify_conjd_all_e2_infinite_pure.py",
+        1,
+        r"ALL SECTIONS PASSED in \d+\.\d{3}s!",
     ),
 ]
 
@@ -417,7 +443,7 @@ def main():
         f"ALL {len(results)}/{len(results)} VERIFIERS PASSED | Total runtime: {elapsed:.2f}s",
         flush=True,
     )
-    print("Conclusions (paper/paper_conjd.tex, v5.0.0):", flush=True)
+    print("Conclusions (paper/paper_conjd.tex, v6.0.0):", flush=True)
     print(
         "  - Theorem 1.1: Conjecture D holds for all min(e_1, e_2) <= 2 and all |e_1 - e_2| <= 2 "
         "and every N >= 5 (100% pure math).",
@@ -449,6 +475,16 @@ def main():
         "  - Theorem 1.7 (Sec. 7): +1 derivation extension; universal zero-bulk (e_2+3)-pole coalescing "
         "(63/64, 1,695/1,858, K_7/K_8, 8/8 blowups incl. five N=22); unconditional infinite-family "
         "e_2 = 3 closure of T_{2m}[C_3^{2m}] (all m >= 2); universal zero-delta 2-target (s, s) engine.",
+        flush=True,
+    )
+    print(
+        "  - Theorem 1.8 (Sec. 8): Unconditional pure-math e_2 = 3 closure of ALL arbitrary-quotient "
+        "3-module blowups Q[M_1,...,M_{2m}] (all m >= 2, all 2m-tournaments Q, all M_r in {C_3, T_3}).",
+        flush=True,
+    )
+    print(
+        "  - Theorem 1.9 (Sec. 9): Unconditional pure-math all-e_2 >= 1 infinite-family closure for "
+        "ALL arbitrary (e_2+3)-modules M_0 and all unipotent-pencil quotients Q (incl. T_{2^k}, all k >= 1).",
         flush=True,
     )
     print("=" * 98, flush=True)

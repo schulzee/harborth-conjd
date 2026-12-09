@@ -50,11 +50,11 @@
 \title[Unbalanced Tournament Detectors for Harborth's Conjecture]{%
   Unbalanced Tournament Detectors for Harborth's Conjecture:\\
   All $e_2 \le 2$, Zero-SAT $e_2 \in \{3, 4\}$ Through $N = 21$, Universal Transitive Detectors,\\
-  Zero-Bulk $(e_2 + 3)$-Pole Coalescing, and Infinite-Family $e_2 = 3$ Closure%
+  Zero-Bulk Coalescing, Arbitrary-Quotient $e_2 = 3$ Blowups, and All-$e_2$ Infinite Families%
 }
 
 \author{Thomas Schulze}
-\date{December 2026}
+\date{December 9, 2026 (v6.0.0)}
 
 \begin{document}
 
@@ -64,15 +64,17 @@ Motivated by the characteristic-$2$ polynomial method for $\crnum(K_{l, m, N})$ 
   \Bform_{N, L}(f, g)
   := \sum_{\substack{p, q \in V \\ p \ne q}} L_{p, q}\,\lambda_p^{(V)}\lambda_q^{(V)}(w_p - w_q)\, f(w_p, w_q)\, g(w_q, w_p)
 \]
-on rectangular boxes $\Pbox_{e_1, e_2} \subset \F_2(w_1, \dots, w_N)[X, Y]$ ($e_1 + e_2 = N - 3$), extending the balanced detector $|e_1 - e_2| \le 1$ of Schaefer and \v{S}tefankovi\v{c} (2026, \texttt{arXiv:2611.21516v1}) to arbitrary imbalance (\textbf{Conjecture~D}). We establish five main results without SAT solvers:
+on rectangular boxes $\Pbox_{e_1, e_2} \subset \F_2(w_1, \dots, w_N)[X, Y]$ ($e_1 + e_2 = N - 3$), extending the balanced detector $|e_1 - e_2| \le 1$ of Schaefer and \v{S}tefankovi\v{c} (2026, \texttt{arXiv:2611.21516v1}) to arbitrary imbalance (\textbf{Conjecture~D}). We establish seven main results without SAT solvers:
 \begin{enumerate}
   \item \emph{All $\min(e_1, e_2) \le 2$ ($N \ge 5$, Theorem~\ref{thm:main-e2}):} complete computer-free resolution of Conjecture~D across all four residue classes $N \bmod 4$ and all $|e_1 - e_2| \le 2$.
   \item \emph{All $e_2 \in \{3, 4\}$ through $N = 21$ and $e_2 = 5$ advances (Theorems~\ref{thm:main-e3}--\ref{thm:main-e4}, Proposition~\ref{prop:n16-85-engines}):} complete zero-SAT resolution of every $e_2 \le 4$ box for $N \le 21$ (pure math for $N = 12, 13$; exact reductions and every-leaf $\F_{16}/\F_{32}$ matrix-inverse certifications for $N \in \{14, \dots, 21\}$), plus $e_2 = 5$ closures at $N = 17, 18$ (completing all of $N \le 15$ and $N = 17$) and multi-target engines plus $10/10$ $\F_{32}$ blowup certificates for $N = 16, (8, 5)$.
   \item \emph{Tripartite $\iocr$ and $K_{2, m, N}$ Harborth equality (Corollaries~\ref{cor:main-iocr}--\ref{cor:k2mn-harborth}):} conditional on~\cite[Lemma~3.1, Corollary~3.1, Theorem~3]{SS}, $\iocr(K_{l, m, N}) \ge \dim S(l, m, N)$ holds for $N \le 15$, $N = 17$, and upgraded ranges at $N \in \{16, 18\text{--}21\}$, with full $\iocr(K_{2, m, N}) = \crnum(K_{2, m, N}) = \rcrnum(K_{2, m, N}) = H(2, m, N)$ for all $m, N \ge 1$.
   \item \emph{Universal transitive detector and self-contained classical $\crnum$ closure (Theorem~\ref{thm:main-trans-cr}, Section~\ref{sec:transitive}):} short elementary proof (also Lean~4.33.1 verified) that $\Bform_{N, L_{\mathrm{trans}}}$ is non-degenerate on every $\Pbox_{e_1, e_2}$ over every field and any distinct nodes, with signed-exponent determinant factorization $\varepsilon\prod_{p < q}(w_p - w_q)^{a(d_{\mathrm{cyc}})}$, yielding self-contained lower-bound proofs of $\crnum(K_{l, m, N}) \ge \dim_{\mathbb{K}} S(l, m, N)$ for \emph{all} $l, m, N \ge 1$ (eliminating every open Conjecture~D box for classical $\crnum$), $\crnum(K_{m, N}) = Z(m, N)$, and $\crnum(K_{2, m, N}) = H(2, m, N)$ without~\cite{SS} (see~\cite{HarborthK2mn}).
-  \item \emph{Zero-bulk $(e_2 + 3)$-pole coalescing, infinite-family $e_2 = 3$ closure, two-target engine, and $+1$ derivations (Theorem~\ref{thm:main-zero-bulk-e3}, Section~\ref{sec:zero-bulk}):} extended derivation law and $+1$ extension of~\cite[Lemma~6.4]{SS} (with finite diagnostics $7 \to 6 \to 3 \to 0$); universal even/odd zero-bulk coalescing certifying $63/64$ $K_{3, 3}$-supergraphs, $1{,}695/1{,}858$ $6$-vertex graphs, full-rank $K_7, K_8$, and $8/8$ canonical blowups (incl.\ five at $N = 22, (16, 3)$); unconditional pure-math $e_2 = 3$ closure of $T_{2m}[C_3^{2m}]$ for \emph{every} $m \ge 2$ ($N = 6m \to \infty$) via $\Z/3\Z$ Fourier decomposition and an exact symbolic period-$4$ Schur-complement cycle $S_{1, 6}(\tau) = S_{1, 2}(\tau)$ in $\F_4(\tau)^{6 \times 6}$; and a universal zero-$\delta$ two-target $(s, s)$-coalescing engine reducing $e_2 \mapsto e_2 - 2$.
+  \item \emph{Zero-bulk $(e_2 + 3)$-pole coalescing, $T_{2m}[C_3^{2m}]$ closure, two-target engine, and $+1$ derivations (Theorem~\ref{thm:main-zero-bulk-e3}, Section~\ref{sec:zero-bulk}):} extended derivation law and $+1$ extension of~\cite[Lemma~6.4]{SS} (with finite diagnostics $7 \to 6 \to 3 \to 0$); universal even/odd zero-bulk coalescing certifying $63/64$ $K_{3, 3}$-supergraphs, $1{,}695/1{,}858$ $6$-vertex graphs, full-rank $K_7, K_8$, and $8/8$ canonical blowups (incl.\ five at $N = 22, (16, 3)$); pure-math $e_2 = 3$ closure of $T_{2m}[C_3^{2m}]$ for all $m \ge 2$; and a universal zero-$\delta$ two-target $(s, s)$-coalescing engine reducing $e_2 \mapsto e_2 - 2$.
+  \item \emph{Universal arbitrary-quotient $3$-module blowup theorem at $e_2 = 3$ (Theorem~\ref{thm:main-all-q-m3}, Section~\ref{sec:all-q-m3}):} unconditional $100\%$ pure-math resolution of Conjecture~D at $e_2 = 3$ for \emph{every} $3$-module blowup $Q[M_1, \dots, M_{2m}]$ ($m \ge 2$, $N = 6m \to \infty$, arbitrary $2m$-tournament $Q$, arbitrary $M_r \in \{C_3, T_3\}$, and arbitrary Seidel switching), via Balanced $g$-Bipartition Parity, twin Dual-Vandermonde $T \to \infty$ scalings, Kronecker Pfaffian top-coefficient evaluation, and $\F_2$ orientation-sum non-vanishing.
+  \item \emph{Unconditional all-$e_2 \ge 1$ infinite-family resolution of Conjecture~D (Theorem~\ref{thm:main-all-e2}, Section~\ref{sec:all-e2}):} first unconditional pure-math infinite families of non-transitive arbitrary-tournament boxes for \emph{every} $e_2 \ge 1$ ($e_2 = 1, 2, 3, 4, 5, \dots \to \infty$), resolving every arbitrary $(e_2 + 3)$-vertex module $M_0$ over every unipotent-pencil quotient $Q$ (including $Q = T_{2^k}$ for all $k \ge 1$, $N = 2^k(e_2 + 3) \to \infty$), via odd-order roots-of-unity Fourier $4$-band Toeplitz diagonalization, rank-$2$ alternating kernel pairing, and unipotent Kronecker pencils.
 \end{enumerate}
-All computational steps are verified from scratch by twenty-three standalone pure-Python standard-library scripts (zero SAT solvers, zero third-party packages, zero \texttt{assert} statements).
+All computational steps and algebraic corroborations are verified from scratch by twenty-five standalone pure-Python standard-library scripts (zero SAT solvers, zero third-party packages, zero \texttt{assert} statements).
 \end{abstract}
 
 \maketitle
@@ -221,6 +223,26 @@ Over $K = \F_2(w_1, \dots, w_N)$ for arbitrary tournaments $L$ and $e_1 + e_2 = 
   \item[\textup{(c)}] \emph{Infinite-family pure-math $e_2 = 3$ closure (Theorem~\ref{thm:t2m-c3}):} For \emph{every} integer $m \ge 2$ ($N = 6m \to \infty$) and \emph{every} tournament $L$ Seidel-switching equivalent to $T_{2m}[C_3^{2m}]$, $\det(B^{(3)}_{6m, L}|_{\Pbox_{6m - 7, 2}}) \not\equiv 0$, so $\Bform_{6m, L}$ is non-degenerate on $\Pbox_{6m - 6, 3}$ over $\F_2(w_1, \dots, w_{6m})$ and generically over $\Q(w_1, \dots, w_{6m})$.
   \item[\textup{(d)}] \emph{Universal zero-$\delta$ two-target $(s, s)$-coalescing engine (Theorem~\ref{thm:two-target-ss}):} For every $e_2 \ge 2$ and $s \ge 1$ at $N = (e_2 + 2)s + e_2 + 3$, $e_1 = (e_2 + 2)s$, simultaneous $(s, s)$-coalescing followed by $w_{r_j} = a_j t^{-1}$ ($t \to 0$) eliminates arbitrary cross-target arcs $\delta \in \F_2^{s \times s}$ identically and factors $\det \mathcal{M}_N^{(s, s)}$ onto $(\det H^{(s, e_2)}(S_1; R))^2 (\det H^{(s, e_2)}(S_2; R))^2 \det(B^{(3)}_{|R|, L|_R}|_{\Pbox_{e_2 s - 1, e_2 - 3}})$, yielding unconditional non-degeneracy of $\Bform_{N, L}|_{\Pbox_{e_1, e_2}}$ whenever $e_2 s \equiv 0 \pmod 2$ and the two $H$-determinants and residual $(e_2 - 2)$-determinant are nonzero.
 \end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Universal Arbitrary-Quotient $3$-Module Blowup Theorem at $e_2 = 3$]
+\label{thm:main-all-q-m3}
+For every integer $m \ge 2$ ($N = 6m$), every tournament $Q$ on $2m$ vertices, every independent choice of $3$-vertex tournaments $M_1, \dots, M_{2m} \in \{C_3, T_3\}$, and every tournament $L$ in the Seidel-switching class of the blowup $Q[M_1, \dots, M_{2m}]$ (Section~\ref{sec:all-q-m3}, Theorem~\ref{thm:all-q-m3}),
+\[
+  \det\!\Bigl(B^{(3)}_{6m, L}\Big|_{\Pbox_{6m - 7, 2}}\Bigr) \not\equiv 0
+  \qquad\text{in } \F_2(w_1, \dots, w_{6m}),
+\]
+and hence $\Bform_{6m, L}$ is non-degenerate on $\Pbox_{6m - 6, 3}$ over $\F_2(w_1, \dots, w_{6m})$, and therefore generically over $\Q(w_1, \dots, w_{6m})$; the proof is $100\%$ pure mathematics without computer assistance.
+\end{theorem}
+
+\begin{theorem}[Unconditional All-$e_2 \ge 1$ Infinite-Family Resolution of Conjecture~D]
+\label{thm:main-all-e2}
+Let $e_2 \ge 1$ be \emph{any} positive integer, set $K_{\mathrm{p}} := e_2 + 3$, and let $M_0$ be \emph{any} tournament on $K_{\mathrm{p}}$ vertices (all $2^{\binom{e_2 + 3}{2}}$ tournaments, with no symmetry restriction). Let $Q$ be any tournament on $m \ge 2$ vertices ($s := m - 1 \ge 1$) whose switched adjacency matrix $A := I_s + \Gamma_0(Q) \in \F_2^{s \times s}$ satisfies $\det_{\F_2[\lambda]}(\lambda A + A^T) = (\lambda + 1)^s$ (in particular, $Q = T_{2^k}$ for every $k \ge 1$, giving $m = 2^k$ and $N = 2^k(e_2 + 3) \to \infty$, as well as $48/64$ of all $4$-tournaments). Let $L_{Q, M_0}$ be the $N$-vertex tournament on $V = \{0, \dots, s\} \times \{0, \dots, K_{\mathrm{p}} - 1\}$ given by $Q[M_0^m]$ when $e_2 \equiv 0, 1 \pmod 4$, and by orienting all arcs between $P_1 = \{0, \dots, s\} \times \{1\}$ and $P_2 = \{0, \dots, s\} \times \{2\}$ uniformly $P_1 \to P_2$ inside $Q[M_0^m]$ (after relabeling $M_0$ so $1 \to 2$) when $e_2 \equiv 2, 3 \pmod 4$. Then (Section~\ref{sec:all-e2}, Theorems~\ref{thm:all-e2-corner} and~\ref{thm:all-e2-inf}) for every tournament $L$ in the Seidel-switching class of $L_{Q, M_0}$,
+\[
+  \det\!\Bigl(B^{(3)}_{N, L}\Big|_{\Pbox_{e_1 - 1, e_2 - 1}}\Bigr) \not\equiv 0
+  \qquad \bigl(e_1 := (m - 1)(e_2 + 3)\bigr)
+\]
+over $\F_2(w_1, \dots, w_N)$, so $\Bform_{N, L}$ is non-degenerate on $\Pbox_{e_1, e_2}$ over $\F_2(w_1, \dots, w_N)$ and generically over $\Q(w_1, \dots, w_N)$. The proof is $100\%$ pure mathematics with zero computer assistance.
 \end{theorem}
 
 \begin{remark}[Characteristic-$3$ obstruction]
@@ -2070,7 +2092,7 @@ Let $m \ge 2$, $s := m - 1 \ge 1$, $N := 6m$, and let $L^* := T_{2m}[C_3^{2m}]$ 
 
 \begin{theorem}[Infinite-family pure-mathematics closure of {$T_{2m}[C_3^{2m}]$} at $e_2 = 3$]
 \label{thm:t2m-c3}
-For every integer $m \ge 2$ and every tournament $L$ Seidel-switching equivalent to $T_{2m}[C_3^{2m}]$, $\det(B^{(3)}_{6m, L}|_{\Pbox_{6m - 7, 2}}) \not\equiv 0$ in $\F_2(w_1, \dots, w_{6m})$, and hence $\Bform_{6m, L}$ is non-degenerate on $\Pbox_{6m - 6, 3}$ over $\F_2(w_1, \dots, w_{6m})$ and generically over $\Q(w_1, \dots, w_{6m})$.
+For every integer $m \ge 2$ and every tournament $L$ Seidel-switching equivalent to $T_{2m}[C_3^{2m}]$, $\det(B^{(3)}_{6m, L}|_{\Pbox_{6m - 7, 2}}) \not\equiv 0$ in $\F_2(w_1, \dots, w_{6m})$, and hence $\Bform_{6m, L}$ is non-degenerate on $\Pbox_{6m - 6, 3}$ over $\F_2(w_1, \dots, w_{6m})$, and therefore generically over $\Q(w_1, \dots, w_{6m})$.
 \end{theorem}
 
 \begin{proof}
@@ -2127,9 +2149,340 @@ where for $e_2 = 2$ the empty residual factor is~$1$. When $e_2 s$ is odd, both 
 Split $\Pbox_{e_2 s - 1, e_2 - 1} = U_0 \oplus U_1 \oplus U_2$ where $U_0 := (Y + w_{r_1})(Y + w_{r_2})\Pbox_{e_2 s - 1, e_2 - 3}$, $U_1 := Y^{e_2 - 2}(Y + w_{r_2}) K[X]_{< e_2 s}$, and $U_2 := Y^{e_2 - 2}(Y + w_{r_1}) K[X]_{< e_2 s}$, with basis-change determinant $\Delta_{\mathrm{bas}} = (a_1^{e_2 - 2} a_2^{e_2 - 2}(a_1 + a_2))^{e_2 s} t^{-(2 e_2 - 3) e_2 s}$. Then $U_0 \times L_1 = U_0 \times L_2 = U_1 \times L_2 = U_2 \times L_1 = 0$ identically, $U_0 \times U_0 = B^{(3)}_{|R|, L|_R}|_{\Pbox_{e_2 s - 1, e_2 - 3}}$ identically, $U_0 \times U_j = O(t)$, $U_i \times U_j = O(t^2)$, $U_j \times L_j = t^{-e_2} c_j H^{(s, e_2)}(S_j; R) + O(t^{-(e_2 - 1)})$ with $c_1 = a_1^{e_2} a_2^{-1}(a_1 + a_2)$ and $c_2 = a_2^{e_2} a_1^{-1}(a_1 + a_2)$ (the $p = r_{3 - j}$ term is $O(t^{-(e_2 - 2)}) \ll O(t^{-e_2})$), and $D_{12} = O(t^{-(2 e_2 + 1)})$. Conjugating by $D_t := \diag(I_{(e_2 - 2) e_2 s},\, t^{-1} I_{e_2 s},\, t^{-1} I_{e_2 s},\, t^{e_2 + 1} I_{e_2 s},\, t^{e_2 + 1} I_{e_2 s})$ ($\det D_t = t^{2 e_2^2 s}$) sends $D_{12} \mapsto t^{2 e_2 + 2} D_{12} = O(t) \to 0$ identically for arbitrary $\delta$, sends $U_j \times L_j \to c_j H^{(s, e_2)}(S_j; R)$, preserves $U_0 \times U_0$, and leaves $U_0 \times U_j, U_i \times U_j = O(1)$ which drop out of the Laplace block determinant because $L_1 \oplus L_2$ couples exclusively to $U_1 \oplus U_2$ with zero $L \times L$ corner. Collecting $(\det D_t)^2 \Delta_{\mathrm{bas}}^2 = t^{6 e_2 s}(a_1^{e_2 - 2} a_2^{e_2 - 2}(a_1 + a_2))^{2 e_2 s}$ against $(c_1 c_2)^{2 e_2 s}$ yields the stated identity (Laurent-verified bit-for-bit at $(e_2, s) = (3, 2)$ and $(4, 1)$ in \texttt{verify\_conjd\_zero\_bulk\_and\_e2\_3\_pure.py}, \S4).
 \end{proof}
 
-\begin{remark}[Open combinatorial frontier for arbitrary-tournament $e_2 = 3$ at $N \ge 22$]
-Closing arbitrary-tournament Conjecture~D at $e_2 = 3$ for all $N \ge 22$ remains open: an exhaustive mod-$2$ parity scan over all $156$ isomorphism classes of $6$-vertex graphs at $N = 12$ rules out a naive mod-$2$ R\'edei parity proof analogous to Theorem~\ref{thm:g4cycle} (no $\F_2$-linear combination of the $15$ winning classes has constant odd parity across all $12$-tournaments). Theorems~\ref{thm:zero-bulk}--\ref{thm:two-target-ss} thus reduce universal arbitrary-tournament $e_2 = 3$ closure cleanly to a purely combinatorial problem: proving that every tournament on $N \ge 12$ (or every Engine-A+B-free tournament) admits a $6$-partition with $\det D^{(3)} \ne 0$ (or bordered $\det \widehat{D}^{(3)} \ne 0$), or extending Theorem~\ref{thm:t2m-c3} to a structural characterization of Engine-A+B-free tournaments.
+\begin{remark}[Open combinatorial frontier for arbitrary-tournament $e_2 \ge 3$]
+Sections~\ref{sec:all-q-m3} and~\ref{sec:all-e2} below generalize Theorem~\ref{thm:t2m-c3} in two orthogonal directions---to \emph{all} arbitrary-quotient $3$-module blowups $Q[M_1, \dots, M_{2m}]$ at $e_2 = 3$, and to unconditional infinite families at \emph{every} $e_2 \ge 1$. Closing arbitrary-tournament Conjecture~D for general non-blowup tournaments at $e_2 = 3$ ($N \ge 22$) and at $e_2 \ge 4$ remains open: an exhaustive mod-$2$ parity scan over all $156$ isomorphism classes of $6$-vertex graphs at $N = 12$ rules out a naive mod-$2$ R\'edei parity proof analogous to Theorem~\ref{thm:g4cycle} (no $\F_2$-linear combination of the $15$ winning classes has constant odd parity across all $12$-tournaments). Theorems~\ref{thm:zero-bulk}--\ref{thm:two-target-ss} thus reduce universal arbitrary-tournament $e_2 = 3$ closure cleanly to proving that every tournament on $N \ge 22$ (or every Engine-A+B-free tournament) admits a $6$-partition with $\det D^{(3)} \ne 0$ (or bordered $\det \widehat{D}^{(3)} \ne 0$).
 \end{remark}
+
+%=============================================================================
+\section{Universal Arbitrary-Quotient \texorpdfstring{$3$}{3}-Module Blowup Theorem at \texorpdfstring{$e_2 = 3$}{e2 = 3}}
+\label{sec:all-q-m3}
+%=============================================================================
+
+In Section~\ref{sec:zero-bulk}, Theorem~\ref{thm:t2m-c3} resolved Conjecture~D at $e_2 = 3$ for the single canonical transitive blowup $T_{2m}[C_3^{2m}]$ ($m \ge 2$) via $\Z/3\Z$ Fourier analysis and a period-$4$ Schur-complement cycle. We now replace that rigid quotient structure with a completely general $4$-step pure-algebra mechanism---Balanced $g$-Bipartition Parity, self-converse orientation parameterization, twin Dual-Vandermonde $T \to \infty$ scalings, and $\F_2$ multilinear orientation-sum non-vanishing---that resolves \emph{every} arbitrary-quotient $3$-module blowup $Q[M_1, \dots, M_{2m}]$ simultaneously (Theorem~\ref{thm:main-all-q-m3}).
+
+\begin{lemma}[Balanced $g$-Bipartition Parity Lemma---all $m \ge 1$, all $2m$-tournaments $Q$]
+\label{lem:bipart-parity}
+For every integer $m \ge 1$ and every tournament $Q$ on $2m$ vertices, the number of unordered balanced bipartitions $\{V_A, V_B\}$ of $V(Q)$ ($|V_A| = |V_B| = m$) satisfying $g_Q(V_A, V_B) = 1$ is \emph{odd} (in particular, at least $1$).
+\end{lemma}
+
+\begin{proof}
+Let $F(Q) := \sum_{\{A, B\}} g_Q(A, B) \in \F_2$, summing over all $\frac{1}{2}\binom{2m}{m}$ unordered balanced bipartitions of $V(Q)$. First suppose $Q'$ is obtained from $Q$ by reversing a single arc $(u, v)$. For any unordered balanced bipartition $\{A, B\}$:
+\begin{itemize}
+  \item If $\{u, v\} \subseteq A$ or $\{u, v\} \subseteq B$, neither $Q[A, B]$ nor $Q[B, A]$ changes, so $g_{Q'}(A, B) = g_Q(A, B)$.
+  \item If $u \in A$ and $v \in B$, write $A' := A \setminus \{u\}$ and $B' := B \setminus \{v\}$. Reversing $(u, v)$ flips the single $(u, v)$ entry of $Q[A, B]$ and the single $(v, u)$ entry of $Q[B, A]$, so $\det_{\F_2} Q'[A, B] + \det_{\F_2} Q[A, B] = \det_{\F_2} Q[A', B']$ and $\det_{\F_2} Q'[B, A] + \det_{\F_2} Q[B, A] = \det_{\F_2} Q[B', A']$, yielding $g_{Q'}(A, B) + g_Q(A, B) = g_Q(A', B')$.
+\end{itemize}
+If $m = 1$, reversing $(u, v)$ swaps $Q[A, B]$ and $Q[B, A]$, leaving $F(Q) = 1$ unchanged. If $m \ge 2$, the unordered bipartitions $\{A, B\}$ separating $u$ and $v$ are in bijection with all \emph{ordered} balanced bipartitions $(A', B')$ of $V(Q) \setminus \{u, v\}$ via $A = A' \cup \{u\}$, $B = B' \cup \{v\}$. Because $g_Q(A', B') = g_Q(B', A')$ and $(A', B') \ne (B', A')$, the sum $\sum_{(A', B')} g_Q(A', B') = 2 \sum_{\{A', B'\}} g_Q(A', B') \equiv 0 \pmod 2$. Hence $F(Q)$ is invariant under single-arc reversals and equals $F(T_{2m})$.
+
+On the transitive tournament $T_{2m}$ ($0 \to 1 \to \dots \to 2m - 1$), take $0 \in A$ without loss of generality. Then column~$0$ of $T_{2m}[B, A]$ is identically zero, so $\det_{\F_2} T_{2m}[B, A] = 0$, while $T_{2m}[A, B]$ is a $0$--$1$ Ferrers matrix ($1$ iff $a_i < b_j$), which is invertible over $\F_2$ if and only if $a_0 < b_0 < a_1 < b_1 < \dots < a_{m - 1} < b_{m - 1}$, i.e., $A = \{0, 2, \dots, 2m - 2\}$ and $B = \{1, 3, \dots, 2m - 1\}$. Thus $F(T_{2m}) = 1$. (Corroborated across all $64$ $4$-tournaments and seeded tournaments for $2m \in \{2, 6, 8, 10\}$ in \texttt{verify\_\allowbreak conjd\_\allowbreak all\_\allowbreak q\_\allowbreak m3\_\allowbreak blowups\_\allowbreak pure.py}, \S1.)
+\end{proof}
+
+\begin{theorem}[Unconditional all-$Q$, all-$m$ closure of {$Q[M_1, \dots, M_{2m}]$} at $e_2 = 3$]
+\label{thm:all-q-m3}
+Let $m \ge 2$, $s := m - 1 \ge 1$, $N := 6m$, let $Q$ be \emph{any} tournament on $2m$ vertices, let $M_1, \dots, M_{2m}$ be \emph{any} $3$-vertex tournaments (each $M_r \in \{C_3, T_3\}$ independently), and let $L$ be \emph{any} tournament in the Seidel-switching class of the blowup $Q[M_1, \dots, M_{2m}]$. Then
+\[
+  \det\!\Bigl(B^{(3)}_{6m, L}\Big|_{\Pbox_{6m - 7, 2}}\Bigr) \not\equiv 0
+  \qquad\text{in } \F_2(w_1, \dots, w_{6m}),
+\]
+and hence $\Bform_{6m, L}$ is non-degenerate on $\Pbox_{6m - 6, 3}$ over $\F_2(w_1, \dots, w_{6m})$, and therefore generically over $\Q(w_1, \dots, w_{6m})$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:seidel-inv}, assume $L = Q[M_1, \dots, M_{2m}]$. By Lemma~\ref{lem:bipart-parity}, fix a balanced bipartition $V(Q) = V_A \sqcup V_B$ ($|V_A| = |V_B| = m$) with $g_Q(V_A, V_B) = 1$. Order $V_A = (v_0, \dots, v_s)$ and $V_B = (u_0, \dots, u_s)$, and let $\Delta \in \F_2^{s \times s}$ be the cross-parity matrix $\Delta_{t_1, t_2} := Q_{u_{t_2}, v_{t_1}} + Q_{u_{t_2}, v_0} + Q_{u_0, v_{t_1}} + Q_{u_0, v_0}$ ($1 \le t_1, t_2 \le s$). By Theorem~\ref{thm:zero-bulk}(3), $\det_{\F_2} \Delta = g_Q(V_A, V_B) = 1$, so $\Delta \in \GL_s(\F_2)$.
+
+\smallskip\noindent\emph{Step 1 (Self-converse orientation parameterization).}
+Every $3$-vertex tournament $M \in \{C_3, T_3\}$ admits an arc-reversing anti-automorphism: $(0, 1, 2) \mapsto (0, 2, 1)$ on $C_3$ ($0 \to 1 \to 2 \to 0$) and $(0, 1, 2) \mapsto (2, 1, 0)$ on $T_3$ ($0 \to 1 \to 2, 0 \to 2$). Fix standard labelings $(0, 1, 2)$ of $M_{v_0}, M_{u_0}$. For each $t \in \{1, \dots, s\}$, let $\sigma_t \in \{0, 1\}$ (resp.\ $\tau_t \in \{0, 1\}$) select the straight ($0$) versus reversed ($1$) labeling of $M_{v_t}$ (resp.\ $M_{u_t}$), and define the six blocks $A_0, A_1, A_2, B_0, B_1, B_2$ of size $m = s + 1$ by placing vertex~$i$ of each labeled $M_{v_t}$ into $A_i$ (reference $r_{A_i} \in M_{v_0}$) and vertex~$j$ of each labeled $M_{u_t}$ into $B_j$ (reference $r_{B_j} \in M_{u_0}$). By Theorem~\ref{thm:zero-bulk}(1), it suffices to find $(\sigma, \tau) \in \{0, 1\}^{2s}$ such that $\det D^{(3)}(L; A_0, A_1, A_2, B_0, B_1, B_2) \not\equiv 0$ in $\F_2[w_{A_0}, w_{A_1}, w_{A_2}, w_{B_0}, w_{B_1}, w_{B_2}]$.
+
+Because inter-module arcs depend only on $Q$, the $s \times s$ cross-parity blocks of $D^{(3)}$ are:
+\begin{enumerate}
+  \item $\delta^{(A_i, B_j)} = \Delta$ for all $i, j \in \{0, 1, 2\}$ (independent of $i, j, \sigma, \tau$);
+  \item $\delta^{(A_i, A_{i'})}(\sigma) = M_{AA}^{(i, i')} + \diag(\sigma_1, \dots, \sigma_s)$ for all $i \ne i' \in \{0, 1, 2\}$, where for $t_1 \ne t_2$,
+  \[
+    \bigl(M_{AA}^{(i, i')}\bigr)_{t_1, t_2} + \bigl(M_{AA}^{(i, i')}\bigr)_{t_2, t_1}
+    = (Q_{v_{t_2}, v_{t_1}} + Q_{v_{t_1}, v_{t_2}}) + (Q_{v_{t_2}, v_0} + Q_{v_0, v_{t_2}}) + (Q_{v_0, v_{t_1}} + Q_{v_{t_1}, v_0}) = 1
+  \]
+  (the $(M_{v_0})_{i', i}$ term cancels twice), so $\delta^{(A_i, A_{i'})}(\sigma) + \delta^{(A_i, A_{i'})}(\sigma)^T = J_s + I_s$ is \emph{independent of $(i, i')$};
+  \item symmetrically, $\delta^{(B_j, B_{j'})}(\tau) = M_{BB}^{(j, j')} + \diag(\tau_1, \dots, \tau_s)$ with $\delta^{(B_j, B_{j'})}(\tau) + \delta^{(B_j, B_{j'})}(\tau)^T = J_s + I_s$ for all $j \ne j' \in \{0, 1, 2\}$.
+\end{enumerate}
+Promote $\sigma_1, \dots, \sigma_s, \tau_1, \dots, \tau_s$ to formal indeterminates over $K_0 := \F_2(w_{A_0}, w_{A_1}, w_{A_2}, \beta_0, \beta_1, \beta_2)$ and specialize $w_{B_j} := T \beta_j$ ($T$ indeterminate).
+
+\smallskip\noindent\emph{Step 2 (Direct Dual-Vandermonde congruence and twin $T \to \infty$ scalings).}
+Index the $9s$ $A$-rows by $(i, m_1, t)$ ($i \in \{0, 1, 2\}$ pole, $m_1 \in \{0, 1, 2\}$ monomial $Y^{m_1}$, $t \in \{1, \dots, s\}$) and the $9s$ $B$-rows by $(b, j, t)$ ($b \in \{0, 1, 2\}$ reversed monomial $Y^{2 - b}$, $j \in \{0, 1, 2\}$ pole, $t \in \{1, \dots, s\}$). Define the invertible $3 \times 3$ Vandermonde matrices
+\[
+  R_i := \begin{pmatrix} w_{A_0}^2 & w_{A_1}^2 & w_{A_2}^2 \\ w_{A_0} & w_{A_1} & w_{A_2} \\ 1 & 1 & 1 \end{pmatrix},
+  \qquad
+  R_j := \begin{pmatrix} 1 & 1 & 1 \\ \beta_0 & \beta_1 & \beta_2 \\ \beta_0^2 & \beta_1^2 & \beta_2^2 \end{pmatrix},
+  \qquad
+  B_j := R_j^{-T} \diag(\beta_0^{-3}, \beta_1^{-3}, \beta_2^{-3}).
+\]
+Row~$0$ of $R_i^{-T}$ is $(\lambda_{A_0}, \lambda_{A_1}, \lambda_{A_2})$ (where $\lambda_{A_k} := \prod_{\ell \ne k}(w_{A_k} + w_{A_\ell})^{-1}$), row~$0$ of $B_j$ is $(\Pi_\beta \beta_k^{-4}\lambda_{\beta_k})_{k = 0}^2$ ($\Pi_\beta := \beta_0 \beta_1 \beta_2$), and $\det(P)^{-1} = (V(w_A)^3 V(\beta)^3 \Pi_\beta^9)^s$ for $P := \diag(R_i^{-T} \otimes I_3 \otimes I_s,\; I_3 \otimes B_j \otimes I_s)$. Put $D_{\mathrm{tr}}(T) := P\, D^{(3)}(w_A, T\beta_B)\, P^T$, with $s \times s$ blocks indexed by $A_{(a, m_1)}$ and $B_{(b, j^*)}$ ($a, m_1, b, j^* \in \{0, 1, 2\}$).
+\begin{itemize}
+  \item \emph{Exact vanishing of $(0, 0) \times (0, 0)$ in $D_{\mathrm{tr}, AA}$ and $D_{\mathrm{tr}, BB}$:} At $(a, m_1) = (a', m_2) = (0, 0)$, the $A \times A$ block is
+  \[
+    \sum_{i_1 < i_2} \lambda_{A_{i_1}} \lambda_{A_{i_2}} (w_{A_{i_1}} + w_{A_{i_2}})^3 \bigl(\delta^{(A_{i_1}, A_{i_2})} + (\delta^{(A_{i_1}, A_{i_2})})^T\bigr)
+    = (J_s + I_s) \frac{\sum_{i_1 < i_2}(w_{A_{i_1}} + w_{A_{i_2}})^2}{V(w_A)} = 0_{s \times s}
+  \]
+  in characteristic~$2$. Symmetrically, at $(b, j^*) = (b', j'^*) = (0, 0)$, the $B \times B$ block carries $T^7 (J_s + I_s)\Pi_\beta^2 V(\beta)^{-1} \sum_{j_1 < j_2} (\beta_{j_1}^{-1} + \beta_{j_2}^{-1})^2 = 0_{s \times s}$.
+  \item \emph{Exact leading cross-block:} In $D_{\mathrm{tr}, AB}(T)$, the binomial expansion
+  \[
+    (w_{A_i} + T\beta_j)^3 (T\beta_j)^{m_1} w_{A_i}^{2 - b}
+    = T^{3 + m_1} \beta_j^{3 + m_1} w_{A_i}^{2 - b}
+    + T^{2 + m_1} \beta_j^{2 + m_1} w_{A_i}^{3 - b} + \dots
+  \]
+  transforms at leading order $T^{3 + m_1}$ via $R_i^{-T} R_i^T = I_3$ and $R_j \diag(\beta_j^3) B_j^T = I_3$ to exactly $T^{3 + m_1}\delta_{a, b}\delta_{m_1, j^*}\Delta$.
+\end{itemize}
+Now apply the diagonal congruence scaling $S_\alpha(T)$ multiplying $A_{(a, m_1)}$ by $T^{\alpha(a, m_1) - m_1}$ and $B_{(b, j^*)}$ by $T^{-3 - \alpha(b, j^*)}$. For any $\alpha : \{0, 1, 2\}^2 \to \frac{1}{2}\Z$, we have $\det S_\alpha(T) = \prod_{a, m_1} T^{(-3 - m_1)s} = T^{-36 s}$, so $\det(S_\alpha D_{\mathrm{tr}} S_\alpha) = T^{-72 s}(\det P)^2 \det D^{(3)}(w_A, T\beta_B)$ is \emph{independent of $\alpha$}:
+\begin{enumerate}
+  \item \emph{Scaling~1 ($\alpha_1(0, m_1) = +\frac{1}{2}$; $\alpha_1(a > 0, 0) = -\frac{1}{2}$; $\alpha_1(a > 0, m_1 > 0) = 0$):}
+  In $A \times B$, the diagonal $(a, m_1) = (b, j^*)$ is $T^0 \Delta$ and every lower term $T^{3 - q + m_1}$ ($q \ge 1$) scales as $T^{\alpha_1(a, m_1) - \alpha_1(b, j^*) - q} \le T^0$ (as $\max\alpha_1 - \min\alpha_1 = 1$, attaining $T^0$ only for $q = 1, a = 0, (b, j^*) \in \{(1, 0), (2, 0)\}$). In $A \times A$, entry $(a_1, m_1) \times (a_2, m_2)$ scales as $T^{\alpha_1(a_1, m_1) + \alpha_1(a_2, m_2) - m_1 - m_2}$: $(0, 0) \times (0, 0)$ is identically~$0$, and all remaining entries have exponent $\le 0$, attaining $0$ \emph{exclusively} on $(0, 0) \times \{(0, 1), (1, 0), (2, 0)\}$ and their transposes. In $B \times B$, entry $(b_1, j_1^*) \times (b_2, j_2^*)$ has raw degree $T^{7 - b_1 - b_2}$ and scales as $T^{1 - b_1 - b_2 - \alpha_1(b_1, j_1^*) - \alpha_1(b_2, j_2^*)} \le T^0$ everywhere (and $0$ at $(0, 0) \times (0, 0)$). Hence $M_\infty(\sigma, \tau) := \lim_{T \to \infty} S_{\alpha_1}(T) D_{\mathrm{tr}}(T) S_{\alpha_1}(T)$ exists finitely (proving $\deg_T \det D^{(3)} \le 72 s$), and in $M_\infty(\sigma, \tau)$ every nonzero $A \times A$ entry has one endpoint in $A_{(0, 0)}$ and the other outside $A_{(0, 0)}$. Consequently each $\sigma_t$ ($1 \le t \le s$) enters $M_\infty(\sigma, \tau)$ exclusively in row and column $(A_{(0, 0)}, t)$ (rank~$\le 2$), so $\deg_{\sigma_t}\Pf(M_\infty(\sigma, \tau)) \le 1$.
+  \item \emph{Scaling~2 ($\alpha_2(a, 0) = 0$; $\alpha_2(0, m_1 > 0) = +1$; $\alpha_2(a > 0, m_1 > 0) = +\frac{1}{2}$):}
+  In $A \times B$, off-diagonal terms scale as $T^{\alpha_2(a, m_1) - \alpha_2(b, j^*) - q} \le T^0$. In $A \times A$, all exponents $\alpha_2(a_1, m_1) + \alpha_2(a_2, m_2) - m_1 - m_2 \le 0$ (with $(0, 0) \times (0, 0)$ identically~$0$). In $B \times B$, all exponents $1 - b_1 - b_2 - \alpha_2(b_1, j_1^*) - \alpha_2(b_2, j_2^*) \le 0$ (with $(0, 0) \times (0, 0)$ identically~$0$), attaining $0$ \emph{exclusively} on $(0, 0) \times \{(0, 1), (0, 2), (1, 0)\}$ and their transposes. Hence $M'_\infty(\sigma, \tau) := \lim_{T \to \infty} S_{\alpha_2}(T) D_{\mathrm{tr}}(T) S_{\alpha_2}(T)$ exists finitely with $\det M'_\infty = \det M_\infty$, so $\Pf(M'_\infty(\sigma, \tau)) = \Pf(M_\infty(\sigma, \tau))$ identically (squaring is injective in characteristic~$2$). Because each $\tau_t$ enters $M'_\infty(\sigma, \tau)$ exclusively in row and column $(B_{(0, 0)}, t)$ (rank~$\le 2$), $\deg_{\tau_t}\Pf(M_\infty(\sigma, \tau)) \le 1$.
+\end{enumerate}
+Thus $\Pf_{\mathrm{lead}}(\sigma, \tau) := \Pf(M_\infty(\sigma, \tau)) \in K_0[\sigma_1, \dots, \sigma_s, \tau_1, \dots, \tau_s]$ is \emph{strictly multilinear} (degree $\le 1$ in every $\sigma_t, \tau_t$). (Both scalings are Laurent-verified at $m = 2, 3, 4$ in \texttt{verify\_\allowbreak conjd\_\allowbreak all\_\allowbreak q\_\allowbreak m3\_\allowbreak blowups\_\allowbreak pure.py}, \S2.)
+
+\smallskip\noindent\emph{Step 3 (Exact $s = 1$ reduction to a $6 \times 6$ Pfaffian and Kronecker top coefficient).}
+Setting $M_{AA}^{(i, i')} = 0$ and $M_{BB}^{(j, j')} = 0$ leaves the top coefficient $[\sigma_1 \cdots \sigma_s \tau_1 \cdots \tau_s]\Pf_{\mathrm{lead}}(\sigma, \tau)$ unchanged: in any perfect matching of $M_\infty(\sigma, \tau)$ contributing to $\sigma_1 \cdots \sigma_s \tau_1 \cdots \tau_s$, the $s$ $\sigma_t$-edges must consume all $s$ vertices of $A_{(0, 0)}$ via $AA$ edges, so no further $AA$ edge can appear (every nonzero $AA$ entry of $M_\infty$ touches $A_{(0, 0)}$); since $|A| = |B| = 9s$, every perfect matching contains equally many $AA$ and $BB$ edges, so the $s$ $\tau_t$-edges must consume all $s$ $BB$ edges as well. Hence no constant entry of $M_{AA}^{(i, i')}$ or $M_{BB}^{(j, j')}$ participates in any matching contributing to the top coefficient.
+
+Define the $9 \times 9$ pole blocks ($s = 1$, $M_{AA} = M_{BB} = 0$, $\Delta = [1]$): $D_A$ with $((i_1, m_1), (i_2, m_2))$ entry $(w_{A_{i_1}} + w_{A_{i_2}})^3 w_{A_{i_2}}^{m_1} w_{A_{i_1}}^{m_2}$ ($i_1 \ne i_2$); $D_B(T)$ with $((b_1, j_1), (b_2, j_2))$ entry $T^{7 - b_1 - b_2}(\beta_{j_1} + \beta_{j_2})^3 \beta_{j_2}^{2 - b_1}\beta_{j_1}^{2 - b_2}$ ($j_1 \ne j_2$); and $C_{\mathrm{pole}}(T)$ with $((i, m_1), (b, j))$ entry $(w_{A_i} + T\beta_j)^3 (T\beta_j)^{m_1} w_{A_i}^{2 - b}$. Put $\widetilde{P}_1 := \diag(R_i^{-T} \otimes I_3,\; I_3 \otimes B_j)$ and let $S_{\alpha_1}^{(1)}(T)$ denote the $s = 1$ instance of $S_{\alpha_1}(T)$. Direct Euler--Lagrange evaluation of $R_i^{-T}$ (rows $\lambda_k$, $\lambda_k(e_1(w_A) + w_k)$, and $\lambda_k(e_2(w_A) + e_1(w_A)w_k + w_k^2)$) and $B_j$ yields, under the index map $(a, m_1) \mapsto 3a + m_1 \in \{0, \dots, 8\}$, the exact sparse limit $M_\infty^{(s = 1)}(\sigma, \tau)$:
+\begin{itemize}
+  \item $M_{\infty, AA}^{(s = 1)}$ has upper-triangular nonzeros solely at $(0, 1) = \sigma$, $(0, 3) = \sigma$, and $(0, 6) = e_1(w_A)\sigma$;
+  \item $M_{\infty, AB}^{(s = 1)} = I_9 + E_{1, 3} + e_1(\beta^{-1}) E_{0, 3}$ (unit upper-triangular, so the normalized cross-block determinant satisfies $\lim_{T \to \infty} T^{-72}(\det \widetilde{P}_1)^2 (\det C_{\mathrm{pole}}(T))^2 = (\det M_{\infty, AB}^{(s = 1)})^2 = 1$);
+  \item $M_{\infty, BB}^{(s = 1)}$ has upper-triangular nonzeros solely at $(0, 1) = \tau$, $(0, 3) = \tau$, $(0, 2) = e_1(\beta^{-1})\tau$, $(1, 2) = e_2(\beta^{-1})\tau$, and $(1, 3) = e_1(\beta^{-1})\tau$.
+\end{itemize}
+In every Pfaffian matching of $M_\infty^{(s = 1)}$, vertices $B_4, B_5, B_7, B_8, B_6$ and $A_2$ each have degree~$1$ (paired solely to their matched $AB$ partner with weight~$1$), so indices $\{2, 4, 5, 6, 7, 8\}$ factor out with Pfaffian~$1$, leaving the exact $6 \times 6$ Pfaffian on $\{A_0, A_1, A_3, B_0, B_1, B_3\}$:
+\begin{align*}
+  \Pf\!\begin{pmatrix}
+    0 & \sigma & \sigma & 1 & 0 & e_1(\beta^{-1}) \\
+    \sigma & 0 & 0 & 0 & 1 & 1 \\
+    \sigma & 0 & 0 & 0 & 0 & 1 \\
+    1 & 0 & 0 & 0 & \tau & \tau \\
+    0 & 1 & 0 & \tau & 0 & e_1(\beta^{-1})\tau \\
+    e_1(\beta^{-1}) & 1 & 1 & \tau & e_1(\beta^{-1})\tau & 0
+  \end{pmatrix}
+  &= 1 + \underbrace{\sigma\tau}_{(A_0 A_1)(A_3 B_3)(B_0 B_1)}
+       + \underbrace{\sigma\tau}_{(A_0 A_3)(A_1 B_1)(B_0 B_3)} \\
+  &\qquad + \underbrace{\sigma\tau}_{(A_0 A_3)(A_1 B_3)(B_0 B_1)}
+   = 1 + \sigma\tau.
+\end{align*}
+Hence, for $K_9(T) := C_{\mathrm{pole}}(T)^{-1} D_A C_{\mathrm{pole}}(T)^{-T} D_B(T)$,
+\[
+  \lim_{T \to \infty} \det\bigl(I_9 + \lambda K_9(T)\bigr)
+  = \lim_{T \to \infty} \frac{\det M_\infty^{(s = 1)}(\lambda, 1)}{T^{-72}(\det \widetilde{P}_1)^2(\det C_{\mathrm{pole}}(T))^2}
+  = (1 + \lambda)^2.
+\]
+For arbitrary $s \ge 1$ at $M_{AA} = M_{BB} = 0$, conjugating $B$ by $\Delta^{-1}$ ($\det\Delta = 1$) turns $D^{(3)}(w_A, T\beta_B)$ into $\bigl(\begin{smallmatrix} D_A \otimes S_A & C_{\mathrm{pole}}(T) \otimes I_s \\ C_{\mathrm{pole}}(T)^T \otimes I_s & D_B(T) \otimes S_B \end{smallmatrix}\bigr)$ with $S_A := \diag(\sigma_1, \dots, \sigma_s)$ and $S_B := \Delta^{-T}\diag(\tau_1, \dots, \tau_s)\Delta^{-1}$. Letting $\lambda_1, \dots, \lambda_s \in \overline{K_0(\sigma, \tau)}$ be the eigenvalues of $S_A S_B$, Schur triangularization gives
+\begin{align*}
+  \det M_\infty(\sigma, \tau)\Big|_{M_{AA} = M_{BB} = 0}
+  &= \lim_{T \to \infty} \Bigl(T^{-72}(\det \widetilde{P}_1)^2(\det C_{\mathrm{pole}}(T))^2\Bigr)^s \det\!\Bigl(I_9 \otimes I_s + K_9(T) \otimes (S_A S_B)\Bigr) \\
+  &= \prod_{r = 1}^s (1 + \lambda_r)^2
+   = \bigl(\det(I_s + S_A S_B)\bigr)^2.
+\end{align*}
+Taking square roots in characteristic~$2$ yields the closed-form identity
+\[
+  \Pf_{\mathrm{lead}}(\sigma, \tau)\Big|_{M_{AA} = M_{BB} = 0}
+  = \det\!\bigl(I_s + \diag(\sigma)\Delta^{-T}\diag(\tau)\Delta^{-1}\bigr)
+\]
+(corroborated at $s = 1, 2, 3$ in \texttt{verify\_\allowbreak conjd\_\allowbreak all\_\allowbreak q\_\allowbreak m3\_\allowbreak blowups\_\allowbreak pure.py}, \S3), whose top coefficient is
+\[
+  [\sigma_1 \cdots \sigma_s \tau_1 \cdots \tau_s]\,\Pf_{\mathrm{lead}}(\sigma, \tau)
+  = \det(\Delta^{-T}\Delta^{-1}) = (\det \Delta)^{-2} = 1.
+\]
+
+\smallskip\noindent\emph{Step 4 (Characteristic-$2$ orientation-sum non-vanishing).}
+Because $\Pf_{\mathrm{lead}}(\sigma, \tau)$ has degree $\le 1$ in every $\sigma_t, \tau_t$ over a field of characteristic~$2$, summing over all $2^{2s}$ binary orientations annihilates every proper monomial and isolates the top coefficient:
+\[
+  \sum_{(\sigma, \tau) \in \{0, 1\}^{2s}} \Pf_{\mathrm{lead}}(\sigma, \tau)
+  = [\sigma_1 \cdots \sigma_s \tau_1 \cdots \tau_s]\,\Pf_{\mathrm{lead}}(\sigma, \tau)
+  = 1 \ne 0.
+\]
+Therefore \emph{at least one} orientation $(\sigma^*, \tau^*) \in \{0, 1\}^{2s}$ satisfies $\Pf_{\mathrm{lead}}(\sigma^*, \tau^*) \ne 0$ (as a field-valued sum rather than an integer count, all $2^{2s}$ orientations may be simultaneously nonzero, e.g., $16/16$ at $m = 3$ and $3/4$ at $m = 2$). For that orientation, $\det D^{(3)}(L; A_0, A_1, A_2, B_0, B_1, B_2) \not\equiv 0$, whence $\det(B^{(3)}_{6m, L}|_{\Pbox_{6m - 7, 2}}) \not\equiv 0$ by Theorem~\ref{thm:zero-bulk}(1), and $\Bform_{6m, L}$ is non-degenerate on $\Pbox_{6m - 6, 3}$ over $\F_2(w_1, \dots, w_{6m})$ and generically over $\Q(w_1, \dots, w_{6m})$ by Lemma~\ref{lem:bridge}(c). (Corroborated across $12$ Seidel-switched blowups $T_{2m}[C_3^{2m}], C_{2m}[C_3^{2m}], R_{2m}[\text{mix } C_3/T_3], C_{2m}[T_3^{2m}]$ at $m \in \{2, 3, 4\}$ in \texttt{verify\_\allowbreak conjd\_\allowbreak all\_\allowbreak q\_\allowbreak m3\_\allowbreak blowups\_\allowbreak pure.py}, \S4.)
+\end{proof}
+
+%=============================================================================
+\section{Unconditional All-\texorpdfstring{$e_2 \ge 1$}{e2 >= 1} Infinite-Family Resolution of Conjecture~D}
+\label{sec:all-e2}
+%=============================================================================
+
+Every prior infinite-family arbitrary-tournament resolution of Conjecture~D was restricted to $e_2 \le 2$ (Section~\ref{sec:e2}) or $e_2 = 3$ (Sections~\ref{sec:zero-bulk} and~\ref{sec:all-q-m3}). We now prove Theorem~\ref{thm:main-all-e2}, establishing unconditional $100\%$ pure-mathematics infinite families of non-transitive arbitrary-tournament boxes for \emph{every} integer $e_2 \ge 1$ ($e_2 = 1, 2, 3, 4, 5, \dots \to \infty$), with completely arbitrary $(e_2 + 3)$-vertex modules $M_0$ and arbitrary unipotent-pencil quotients $Q$ (including $Q = T_{2^k}$ for all $k \ge 1$).
+
+Fix any integer $e_2 \ge 1$ and set $K_{\mathrm{p}} := e_2 + 3$. For any simple graph $G$ on $\{0, \dots, K_{\mathrm{p}} - 1\}$, denote by $D^{(e_2)}(G) \in \F_2[w_0, \dots, w_{K_{\mathrm{p}} - 1}]^{(K_{\mathrm{p}} e_2) \times (K_{\mathrm{p}} e_2)}$ the unit-block ($s_k = 1$) zero-bulk $(e_2 + 3)$-pole pure-corner matrix of Theorem~\ref{thm:zero-bulk}(1), defined for $0 \le i, j \le K_{\mathrm{p}} - 1$ and $0 \le m_1, m_2 \le e_2 - 1$ by
+\[
+  D^{(e_2)}(G)_{(i, m_1), (j, m_2)}
+  := \one\bigl[\{i, j\} \in E(G)\bigr]\,(w_i + w_j)^3 w_j^{m_1} w_i^{m_2}.
+\]
+
+\subsection{Universal complete and almost-complete corner theorem (all \texorpdfstring{$e_2 \ge 1$}{e2 >= 1})}
+
+\begin{lemma}[Exact $4$-band Toeplitz determinant and kernel over $\F_2$]
+\label{lem:toeplitz-4band}
+For every integer $n \ge 1$, define the $n \times n$ binary $4$-band Toeplitz matrix $T_n \in \F_2^{n \times n}$ by $(T_n)_{i, j} := \one[j - i \in \{-2, -1, 0, 1\}]$ ($0 \le i, j \le n - 1$). Then:
+\begin{enumerate}
+  \item[\textup{(1)}] For every $n \ge 5$, $\det_{\F_2} T_n = \det_{\F_2} T_{n - 4}$ and $\rk_{\F_2} T_n = 4 + \rk_{\F_2} T_{n - 4}$.
+  \item[\textup{(2)}] For $n \equiv 0, 1 \pmod 4$, $\det_{\F_2} T_n = 1$ (full rank~$n$).
+  \item[\textup{(3)}] For $n \equiv 2, 3 \pmod 4$, $\rk_{\F_2} T_n = n - 1$ (exact corank~$1$), with unique nonzero right-kernel vector $v \in \F_2^n$ given by $v_m := \one[m \bmod 4 \in \{0, 1\}]$ and unique nonzero left-kernel vector $u \in \F_2^n$ given by $u_m := v_{n - 1 - m}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Direct inspection gives $\rk(T_1) = 1$, $\rk(T_2) = 1$ ($T_2 = J_2$, with unique nonzero right/left kernel vector $v = u = (1, 1)^T$), $\rk(T_3) = 2$ (rows~$1$ and~$2$ coincide), and $\rk(T_4) = 4$ (adding row~$0$ to rows~$1$ and~$2$ gives rows $(1, 1, 0, 0), (0, 0, 1, 0), (0, 0, 1, 1), (0, 1, 1, 1)$ of determinant~$1$). For $n \ge 5$, rows $R_6, \dots, R_{n - 1}$ (empty when $n \le 6$) are already zero in columns $\{0, 1, 2, 3\}$ and match rows $2, \dots, n - 5$ of $T_{n - 4}$ in columns $\{4, \dots, n - 1\}$. Applying the determinant-preserving row operations over $\F_2$ (truncating each displayed row to length~$n$ and omitting $R'_5$ when $n = 5$)
+\begin{align*}
+  R'_1 &:= R_1 + R_0 = e_2^T, \qquad
+  R'_2 := R_2 + R_0 + R'_1 = e_3^T, \qquad
+  R'_3 := R_3 + R'_1 + R'_2 = e_1^T + e_4^T, \\
+  R'_4 &:= R_4 + R'_1 + R'_2 = (0, 0, 0, 0, 1, 1, 0, \dots, 0), \\
+  R'_5 &:= R_5 + R'_2 = (0, 0, 0, 0, 1, 1, 1, 0, \dots, 0) \qquad (n \ge 6)
+\end{align*}
+transforms $T_n$ into $\bigl(\begin{smallmatrix} A_4 & B \\ 0_{(n - 4) \times 4} & T_{n - 4} \end{smallmatrix}\bigr)$, where $A_4$ has rows $(1, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1), (0, 1, 0, 0)$ and $\det_{\F_2} A_4 = 1$. This proves~(1), and hence~(2) and the rank statement of~(3). For the kernel vectors in~(3), $n = 2$ is verified directly above ($T_2 = J_2, v = u = (1, 1)^T$); for $n \ge 3$, $(T_n v)_i = \sum_{j \in \{i - 2, i - 1, i, i + 1\} \cap [0, n - 1]} v_j$ vanishes at $i = 0$ ($1 + 1 = 0$), at $i = 1$ ($1 + 1 + 0 = 0$), at every $2 \le i \le n - 2$ (every $4$-window sums $1 + 1 + 0 + 0 = 0$), and at $i = n - 1$ ($v_{n - 3} + v_{n - 2} + v_{n - 1}$ equals $0 + 1 + 1 = 0$ for $n \equiv 2 \pmod 4$ and $1 + 1 + 0 = 0$ for $n \equiv 3 \pmod 4$). Finally, $(T_n)_{n - 1 - j, n - 1 - i} = (T_n)_{i, j}$ gives $u^T T_n = 0$. (Corroborated for $n = 1, \dots, 20$ in \texttt{verify\_conjd\_all\_e2\_infinite\_pure.py}, \S1.)
+\end{proof}
+
+\begin{lemma}[Cyclic band blocks on $\Z/(n + 3)\Z$]
+\label{lem:cyclic-band}
+For every integer $n \ge 1$ and every $t \in (\Z/(n + 3)\Z) \setminus \{1, 2\}$, the $n \times n$ binary matrix $B_t^{(n)} \in \F_2^{n \times n}$ defined by
+\[
+  \bigl(B_t^{(n)}\bigr)_{i, j}
+  := \one\bigl[(j - i + 3 - t) \bmod (n + 3) \in \{0, 1, 2, 3\}\bigr]
+  \qquad (0 \le i, j \le n - 1)
+\]
+satisfies $\det_{\F_2} B_t^{(n)} = 1$.
+\end{lemma}
+
+\begin{proof}
+Since $-(n - 1) \le j - i \le n - 1$: for $t = 0$, the condition is $j - i \in \{-3, -2, -1, 0\}$ (lower unitriangular, $\det = 1$); for $t = 3$, it is $j - i \in \{0, 1, 2, 3\}$ (upper unitriangular, $\det = 1$). For $t \in \{4, \dots, n + 2\}$, put $c := t - 3 \in \{1, \dots, n - 1\}$ and partition rows into $I_{\mathrm{top}} := (n - c, \dots, n - 1)$ and $I_{\mathrm{bot}} := (0, \dots, n - 1 - c)$, and columns into $J_{\mathrm{left}} := (0, \dots, c - 1)$ and $J_{\mathrm{right}} := (c, \dots, n - 1)$:
+\begin{enumerate}
+  \item On $I_{\mathrm{bot}} \times J_{\mathrm{left}}$, $j - i - c \in [-(n - 1), -1]$, so $(j - i - c) \bmod (n + 3) \in [4, n + 2]$ is disjoint from $\{0, 1, 2, 3\}$; hence the $(n - c) \times c$ bottom-left block is identically zero.
+  \item On $I_{\mathrm{top}} \times J_{\mathrm{left}}$ ($i = n - c + p, j = q, 0 \le p, q \le c - 1$), $j - i - c \equiv q - p + 3 \pmod{n + 3}$ with $|q - p| \le n - 2$, which lies in $\{0, 1, 2, 3\}$ iff $q - p \in \{-3, -2, -1, 0\}$ (lower unitriangular, $\det = 1$).
+  \item On $I_{\mathrm{bot}} \times J_{\mathrm{right}}$ ($i = p, j = c + q, 0 \le p, q \le n - 1 - c$), $j - i - c = q - p \in [-(n - 2), n - 2]$, which lies in $\{0, 1, 2, 3\}$ iff $q - p \in \{0, 1, 2, 3\}$ (upper unitriangular, $\det = 1$).
+\end{enumerate}
+Hence $\det_{\F_2} B_t^{(n)} = 1 \cdot 1 = 1$.
+\end{proof}
+
+\begin{lemma}[Exact rank-$2$ alternating perturbation of a corank-$2$ matrix]
+\label{lem:rank2-pert}
+Let $A_0 \in \mathbb{K}^{d \times d}$ be an alternating matrix of exact corank~$2$ over a field $\mathbb{K}$ of characteristic~$2$, with $\ker(A_0) = \operatorname{span}_{\mathbb{K}}(\mathbf{k}_1, \mathbf{k}_2)$, and let $B \in \GL_d(\mathbb{K})$ be any completion of $(\mathbf{k}_1, \mathbf{k}_2)$ to a basis of $\mathbb{K}^d$ so that $B^T A_0 B = \diag(0_{2 \times 2}, A_{\mathrm{reg}})$ with $A_{\mathrm{reg}} \in \GL_{d - 2}(\mathbb{K})$. Then for any $x, y \in \mathbb{K}^d$ and $\Delta := x y^T + y x^T$,
+\[
+  \det(A_0 + \Delta) = (\det B)^{-2} \det(A_{\mathrm{reg}}) \cdot \langle \mathbf{k}_1, \Delta \mathbf{k}_2 \rangle^2.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $B^T(A_0 + \Delta) B = \diag(0_{2 \times 2}, A_{\mathrm{reg}}) + U J_2 U^T$, where $J_2 = \bigl(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\bigr)$ and $U := B^T [x \mid y] = \bigl(\begin{smallmatrix} U_W \\ U_R \end{smallmatrix}\bigr)$ has top $2 \times 2$ block $U_W = \bigl(\begin{smallmatrix} \langle \mathbf{k}_1, x \rangle & \langle \mathbf{k}_1, y \rangle \\ \langle \mathbf{k}_2, x \rangle & \langle \mathbf{k}_2, y \rangle \end{smallmatrix}\bigr)$ with $\det U_W = \langle \mathbf{k}_1, \Delta \mathbf{k}_2 \rangle$. Form the $(d + 2) \times (d + 2)$ bordered matrix
+\[
+  \mathcal{M} := \begin{pmatrix} J_2 & U_W^T & U_R^T \\ U_W & 0_{2 \times 2} & 0 \\ U_R & 0 & A_{\mathrm{reg}} \end{pmatrix}.
+\]
+Taking the Schur complement of $J_2$ ($J_2^{-1} = J_2, \det J_2 = 1$) gives $\det \mathcal{M} = (\det B)^2 \det(A_0 + \Delta)$, while taking the Schur complement of $A_{\mathrm{reg}}$ gives
+\[
+  \det \mathcal{M}
+  = \det(A_{\mathrm{reg}}) \det\!\begin{pmatrix} J_2 + U_R^T A_{\mathrm{reg}}^{-1} U_R & U_W^T \\ U_W & 0_{2 \times 2} \end{pmatrix}
+  = \det(A_{\mathrm{reg}}) (\det U_W)^2
+  = \det(A_{\mathrm{reg}}) \langle \mathbf{k}_1, \Delta \mathbf{k}_2 \rangle^2.
+\]
+Equating both evaluations proves the identity.
+\end{proof}
+
+\begin{theorem}[Universal all-$e_2 \ge 1$ complete and almost-complete corner theorem]
+\label{thm:all-e2-corner}
+For every integer $e_2 \ge 1$ and $K_{\mathrm{p}} := e_2 + 3$:
+\begin{enumerate}
+  \item[\textup{(1)}] If $e_2 \equiv 0, 1 \pmod 4$, then $\det D^{(e_2)}(K_{K_{\mathrm{p}}}) \not\equiv 0$ in $\F_2[w_0, \dots, w_{K_{\mathrm{p}} - 1}]$.
+  \item[\textup{(2)}] If $e_2 \equiv 2, 3 \pmod 4$, then for any single edge $e$ of $K_{K_{\mathrm{p}}}$, $\det D^{(e_2)}(K_{K_{\mathrm{p}}} - e) \not\equiv 0$ in $\F_2[w_0, \dots, w_{K_{\mathrm{p}} - 1}]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Base case $e_2 = 1$ ($K_{\mathrm{p}} = 4$).} Over $\F_4 = \F_2(\zeta)$ ($\zeta^3 = 1, \zeta \ne 1$), specialize $(w_0, w_1, w_2, w_3) := (0, 1, \zeta, \zeta^2)$. Every nonzero difference $w_i + w_j$ ($i \ne j$) lies in $\F_4^\times$, so $(w_i + w_j)^3 = 1$. Hence $D^{(1)}(K_4)|_{\mathrm{spec}} = I_4 + J_4$, which satisfies $(I_4 + J_4)^2 = I_4$ over $\F_2$, giving $\det D^{(1)}(K_4)|_{\mathrm{spec}} = 1 \ne 0$.
+
+Assume henceforth that $e_2 \ge 2$, and define the odd integer $M := K_{\mathrm{p}} = e_2 + 3$ if $e_2$ is even and $M := K_{\mathrm{p}} - 1 = e_2 + 2$ if $e_2$ is odd, so $M \ge 5$ always (ensuring $r \in \{0, 1, 2, 3\}$ are pairwise distinct modulo~$M$). Because $M$ is odd, $X^M + 1$ is separable over $\F_2$, so $\overline{\F_2}$ contains a primitive $M$-th root of unity~$\zeta$. Specialize the $K_{\mathrm{p}}$ pole variables in $\overline{\F_2}$ as: $w_j := \zeta^j$ ($0 \le j \le M - 1$) when $e_2 \ge 2$ is even; and $w_0 := 0$, $w_{1 + j} := \zeta^j$ ($0 \le j \le M - 1$) when $e_2 \ge 3$ is odd. The discrete Fourier matrix $F \in \overline{\F_2}^{M \times M}$, $F_{j, a} := \zeta^{-a j}$, satisfies $(F F^T)_{a, b} = M \cdot \one[a + b \equiv 0 \pmod M] = \one[a + b \equiv 0 \pmod M]$ (a permutation matrix), so $(\det F)^2 = 1$ and $\det F = 1$ in characteristic~$2$.
+
+\smallskip\noindent\emph{Step 1 (Fourier block-diagonalization of $D^{(e_2)}(K_{K_{\mathrm{p}}})|_{\mathrm{spec}}$, $e_2 \ge 2$).}
+On the $M \ge 5$ ring poles, pass to the Fourier basis $f_{a, m} := \sum_{j = 0}^{M - 1} \zeta^{-a j} e_{\mathrm{ring}(j), m}$ ($a \in \Z/M\Z$, $0 \le m \le e_2 - 1$). Since $(\zeta^i + \zeta^j)^3 = 0$ at $i = j$ and $r \in \{0, 1, 2, 3\}$ are distinct mod~$M \ge 5$, expanding $(\zeta^i + \zeta^j)^3 = \sum_{r = 0}^3 \zeta^{i(3 - r) + j r}$ over $\F_2$ gives
+\begin{align*}
+  \bigl\langle f_{a, m_1},\, D^{(e_2)}(K_{K_{\mathrm{p}}})\, f_{b, m_2} \bigr\rangle
+  &= \sum_{r = 0}^3 \left(\sum_{i = 0}^{M - 1} \zeta^{i(m_2 + 3 - r - a)}\right)\left(\sum_{j = 0}^{M - 1} \zeta^{j(m_1 + r - b)}\right) \\
+  &= \one\bigl[\exists\, r \in \{0, 1, 2, 3\} : a \equiv m_2 + 3 - r,\; b \equiv m_1 + r \pmod M\bigr].
+\end{align*}
+Re-indexing by $t := (a - m_1) \bmod M$ and $t' := (b - m_2) \bmod M$ forces $t + t' \equiv 3 \pmod M$, decoupling the ring block into $M$ independent $e_2 \times e_2$ binary blocks $B_t$ (coupling row group~$t$ to column group $3 - t \bmod M$) with entries $(B_t)_{m_1, m_2} = \one[(m_2 - m_1 + 3 - t) \bmod M \in \{0, 1, 2, 3\}]$.
+
+When $e_2 \ge 3$ is odd ($M = e_2 + 2 \ge 5$), pole~$0$ ($w_0 = 0$) pairs with the Fourier basis as $\langle e_{0, m_1}, D^{(e_2)} f_{b, m_2} \rangle = \delta_{m_2, 0}\one[b \equiv 3 + m_1 \pmod M]$ and $\langle f_{a, m_1}, D^{(e_2)} e_{0, m_2} \rangle = \delta_{m_1, 0}\one[a \equiv 3 + m_2 \pmod M]$. As $m_1$ ranges over $\{0, \dots, e_2 - 1\}$, $b = (3 + m_1) \bmod (e_2 + 2)$ ranges bijectively over $(\Z/M\Z) \setminus \{1, 2\}$ (and symmetrically for $a$). Since $t = a$ at $m_1 = 0$, $t' = b$ at $m_2 = 0$, and $t \notin \{1, 2\} \iff 3 - t \notin \{1, 2\} \pmod M$, eliminating the $e_2$ degree-$1$ rows and $e_2$ degree-$1$ columns of pole~$0$ (each with pivot~$1$) simply deletes row $m_1 = 0$ and column $m_2 = 0$ from every $B_t$ with $t \notin \{1, 2\}$---leaving $(e_2 - 1) \times (e_2 - 1)$ blocks ($e_2 - 1 \ge 2$) identically equal by shift invariance to $B_t^{(e_2 - 1)}$ on $M = (e_2 - 1) + 3$---while leaving $B_1$ and $B_2$ completely untouched of size $e_2 \times e_2$.
+
+\smallskip\noindent\emph{Step 2 (Proof of~(1): $e_2 \equiv 0, 1 \pmod 4$, $e_2 \ge 4$).}
+By Lemma~\ref{lem:cyclic-band} (with $n = e_2 \ge 4$ for even $e_2$ and $n = e_2 - 1 \ge 4$ for odd $e_2 \ge 5$), $\det_{\F_2} B_t = 1$ for every $t \notin \{1, 2\}$. At $t = 1$, since $3 - e_2 \le m_2 - m_1 + 2 \le e_2 + 1 < M$ and $3 - e_2 + M \in \{5, 6\}$, neither end wraps into $\{0, 1, 2, 3\}$; hence $B_1 = T_{e_2}$ and $B_2 = T_{e_2}^T$ identically. By Lemma~\ref{lem:toeplitz-4band}(2), $\det_{\F_2} B_1 = \det_{\F_2} B_2 = 1$, so $\det D^{(e_2)}(K_{K_{\mathrm{p}}})|_{\mathrm{spec}} = (\det F)^{-2 e_2}\prod_t \det B_t = 1 \ne 0$.
+
+\smallskip\noindent\emph{Step 3 (Proof of~(2): $e_2 \equiv 2, 3 \pmod 4$).}
+By symmetry of $K_{K_{\mathrm{p}}}$, first relabel the deleted edge $e = \{p, q\}$ onto the two ring poles with $w_p = 1$ ($j_p = 0$) and $w_q = \zeta$ ($j_q = 1$), leaving pole~$0$ untouched when $e_2$ is odd. By Lemmas~\ref{lem:toeplitz-4band}(3) and~\ref{lem:cyclic-band}, the full Fourier-transformed matrix $A_0$ is a binary matrix over $\F_2$ of exact corank~$2$ (corank~$1$ on each of $B_1 = T_{e_2}$ and $B_2 = T_{e_2}^T$, and $\det B_t = 1$ for all $t \notin \{1, 2\}$). Completing the two binary kernel vectors of $A_0$ to a basis over $\F_2$ gives $B \in \GL(\F_2)$ with $\det B = 1$ and $\det A_{\mathrm{reg}} = 1$. In the original pole basis, the two kernel vectors of $D^{(e_2)}(K_{K_{\mathrm{p}}})|_{\mathrm{spec}}$ are
+\[
+  \mathbf{k}_2 := \sum_{m = 0}^{e_2 - 1} v_m \sum_{j = 0}^{M - 1} \zeta^{-(m + 2) j} e_{\mathrm{ring}(j), m},
+  \qquad
+  \mathbf{k}_1 := \sum_{m = 0}^{e_2 - 1} u_m \sum_{j = 0}^{M - 1} \zeta^{-(m + 1) j} e_{\mathrm{ring}(j), m}
+\]
+(with $0$ on pole~$0$ when $e_2$ is odd, since $B_1, B_2$ live strictly on $t \in \{1, 2\}$). Deleting $\{p, q\}$ adds $\Delta_{\{p, q\}} = x y^T + y x^T$ over $\F_2$, where $x$ is supported solely on pole~$p$ with $x_{p, m} := (1 + \zeta)^3 \zeta^m$ and $y$ is supported solely on pole~$q$ with $y_{q, m} := 1$ ($0 \le m \le e_2 - 1$). By Lemma~\ref{lem:rank2-pert}, $\det D^{(e_2)}(K_{K_{\mathrm{p}}} - \{p, q\})|_{\mathrm{spec}} = \gamma^2$ where
+\[
+  \gamma := \langle \mathbf{k}_1, \Delta_{\{p, q\}} \mathbf{k}_2 \rangle
+  = (1 + \zeta)^3 \Bigl(U(\zeta)\,\zeta^{-2} V(\zeta^{-1}) + V(\zeta)\,\zeta^{-1} U(\zeta^{-1})\Bigr),
+\]
+with $V(z) := \sum_{m = 0}^{e_2 - 1} v_m z^m$ and $U(z) := \sum_{m = 0}^{e_2 - 1} u_m z^m = z^{e_2 - 1} V(z^{-1})$. Write $e_2 = 4r + 2$ or $e_2 = 4r + 3$ ($r \ge 0$); in both cases $M = 4r + 5$ ($\zeta^{4r + 4} = \zeta^{-1}$) and
+\[
+  V(\zeta) = (1 + \zeta)\sum_{k = 0}^r \zeta^{4k}
+  = (1 + \zeta)\frac{1 + \zeta^{4r + 4}}{1 + \zeta^4}
+  = \frac{\zeta^{-1}}{(1 + \zeta)^2},
+  \qquad
+  V(\zeta^{-1}) = \frac{\zeta^3}{(1 + \zeta)^2}.
+\]
+\begin{itemize}
+  \item For $e_2 = 4r + 2$ ($e_2 - 1 \equiv -4 \pmod M$): $U(\zeta)\zeta^{-2} V(\zeta^{-1}) = \zeta^{-6} V(\zeta^{-1})^2 = (1 + \zeta)^{-4}$ and $V(\zeta)\zeta^{-1} U(\zeta^{-1}) = \zeta^3 V(\zeta)^2 = \zeta(1 + \zeta)^{-4}$.
+  \item For $e_2 = 4r + 3$ ($e_2 - 1 \equiv -3 \pmod M$): $U(\zeta)\zeta^{-2} V(\zeta^{-1}) = \zeta^{-5} V(\zeta^{-1})^2 = \zeta(1 + \zeta)^{-4}$ and $V(\zeta)\zeta^{-1} U(\zeta^{-1}) = \zeta^2 V(\zeta)^2 = (1 + \zeta)^{-4}$.
+\end{itemize}
+In both cases $\gamma = (1 + \zeta)^3 \cdot (1 + \zeta)(1 + \zeta)^{-4} = 1$, whence $\det D^{(e_2)}(K_{K_{\mathrm{p}}} - \{p, q\})|_{\mathrm{spec}} = 1 \ne 0$. (Corroborated in $\F_{2^{12}}$ across $11$ cases $e_2 \in \{1, \dots, 7, 10, \dots, 13\}$ and generically in $\F_{2^{16}}$ for $e_2 = 1, \dots, 10$ in \texttt{verify\_conjd\_all\_e2\_infinite\_pure.py}, \S2.)
+\end{proof}
+
+\subsection{Unipotent Kronecker pencils and infinite families for every \texorpdfstring{$e_2 \ge 1$}{e2 >= 1}}
+
+\begin{lemma}[Exact unipotent pencil identity for $T_{2^k}$]
+\label{lem:unip-pencil}
+For every integer $s \ge 1$, the upper-triangular all-$1$ matrix $(U_s)_{i, j} := \one[i \le j] \in \F_2^{s \times s}$ satisfies in $\F_2[\lambda]$:
+\[
+  \det(\lambda U_s + U_s^T) = \sum_{r = 0}^s \lambda^r = \frac{\lambda^{s + 1} + 1}{\lambda + 1}.
+\]
+In particular, whenever $s = 2^k - 1$ ($k \ge 1$, $m = s + 1 = 2^k$), $\det(\lambda U_s + U_s^T) = (\lambda + 1)^{2^k - 1}$.
+\end{lemma}
+
+\begin{proof}
+In $H(\lambda) := \lambda U_s + U_s^T$, entry $(i, j)$ is $\lambda + 1$ ($i = j$), $\lambda$ ($i < j$), and $1$ ($i > j$). Replacing row $i + 1$ by $R_{i + 1} + R_i$ successively for $i = s - 1, \dots, 1$ preserves the determinant and produces a matrix with first row $(\lambda + 1, \lambda, \dots, \lambda)$ and lower bidiagonal submatrix (subdiagonal~$\lambda$, diagonal~$1$) in rows $2, \dots, s$. Expanding along the last row gives the recurrence $\det_s = \det_{s - 1} + \lambda^s$ with $\det_1 = \lambda + 1$, hence $\det(\lambda U_s + U_s^T) = \sum_{r = 0}^s \lambda^r$. When $s + 1 = 2^k$, $\lambda^{2^k} + 1 = (\lambda + 1)^{2^k}$ in $\F_2[\lambda]$, yielding $(\lambda + 1)^{2^k - 1}$. (Corroborated for $k = 1, 2, 3, 4$ in \texttt{verify\_conjd\_all\_e2\_infinite\_pure.py}, \S3.)
+\end{proof}
+
+\begin{theorem}[Unconditional all-$e_2 \ge 1$ infinite-family Conjecture~D theorem]
+\label{thm:all-e2-inf}
+Let $e_2 \ge 1$, $K_{\mathrm{p}} := e_2 + 3$, $m \ge 2$, $s := m - 1 \ge 1$, $N := m K_{\mathrm{p}}$, and $e_1 := s K_{\mathrm{p}}$. Let $M_0$ be \emph{any} $K_{\mathrm{p}}$-vertex tournament (relabeled so $1 \to 2$ when $e_2 \equiv 2, 3 \pmod 4$), and let $Q$ be \emph{any} $m$-vertex tournament with reference vertex $0 \in V(Q)$ whose switched adjacency matrix $A := I_s + \Gamma_0(Q) \in \F_2^{s \times s}$ (where $(\Gamma_0(Q))_{t_1, t_2} := Q_{t_2, t_1} + Q_{t_2, 0} + Q_{0, t_1}$ for $1 \le t_1 \ne t_2 \le s$ and $0$ on the diagonal) satisfies $\det_{\F_2[\lambda]}(\lambda A + A^T) = (\lambda + 1)^s$ (in particular, $Q = T_{2^k}$ for every $k \ge 1$ by Lemma~\ref{lem:unip-pencil}, and $48/64$ of all $4$-tournaments). Define $L_{Q, M_0}$ on $V = \{0, \dots, s\} \times \{0, \dots, K_{\mathrm{p}} - 1\}$ as in Theorem~\ref{thm:main-all-e2}, and set $G_{e_2} := K_{K_{\mathrm{p}}}$ ($e_2 \equiv 0, 1 \pmod 4$) or $K_{K_{\mathrm{p}}} - \{1, 2\}$ ($e_2 \equiv 2, 3 \pmod 4$). Then for \emph{every} tournament $L$ in the Seidel-switching class of $L_{Q, M_0}$,
+\[
+  \det D^{(e_2)}(L; P_0, \dots, P_{K_{\mathrm{p}} - 1})
+  = \Bigl(\det D^{(e_2)}(G_{e_2})\Bigr)^{m - 1} \not\equiv 0
+\]
+in $\F_2[w_0, \dots, w_{K_{\mathrm{p}} - 1}]$, whence $\det(B^{(3)}_{N, L}|_{\Pbox_{e_1 - 1, e_2 - 1}}) \not\equiv 0$ and $\Bform_{N, L}$ is non-degenerate on $\Pbox_{e_1, e_2}$ over $\F_2(w_1, \dots, w_N)$ and generically over $\Q(w_1, \dots, w_N)$.
+\end{theorem}
+
+\begin{proof}
+Because $e_2$ and $e_2 + 3$ have opposite parity, $e_1 e_2 = s e_2 (e_2 + 3)$ is \emph{always even}, so Theorem~\ref{thm:zero-bulk}(1) applies for every $e_2 \ge 1$ and $m \ge 2$. By Theorem~\ref{thm:seidel-inv}, take $L = L_{Q, M_0}$ and partition $V$ into the $K_{\mathrm{p}}$ blocks $P_k := \{0, \dots, s\} \times \{k\}$ of size $m = s + 1$ with reference $r_k := (0, k)$ and $D_k := \{(t, k) : 1 \le t \le s\}$. Notice that for $t_1 \ne t_2$, $(\Gamma_0(Q))_{t_1, t_2} + (\Gamma_0(Q))_{t_2, t_1} = (Q_{t_2, t_1} + Q_{t_1, t_2}) + (Q_{t_2, 0} + Q_{0, t_2}) + (Q_{0, t_1} + Q_{t_1, 0}) = 1$, so $A + A^T = J_s + I_s$.
+
+Evaluate the $s \times s$ cross-parity matrix $\delta^{(k_1, k_2)}$ for every $k_1 \ne k_2 \in \{0, \dots, K_{\mathrm{p}} - 1\}$:
+\begin{enumerate}
+  \item If $e_2 \equiv 2, 3 \pmod 4$ and $\{k_1, k_2\} = \{1, 2\}$, uniform orientation $P_1 \to P_2$ cancels every $4$-entry cross-parity identically, giving $\delta^{(1, 2)} = \delta^{(2, 1)} = 0_{s \times s}$.
+  \item For every edge $\{k_1, k_2\} \in E(G_{e_2})$: on the diagonal ($t_1 = t_2 = t$), $\delta^{(k_1, k_2)}_{t, t} = (M_0)_{k_2, k_1} + Q_{t, 0} + Q_{0, t} + (M_0)_{k_2, k_1} = 1$; off the diagonal ($t_1 \ne t_2$), $\delta^{(k_1, k_2)}_{t_1, t_2} = (\Gamma_0(Q))_{t_1, t_2} + (M_0)_{k_2, k_1}$. Since $A = I_s + \Gamma_0(Q)$ and $A^T = I_s + \Gamma_0(Q) + (J_s + I_s)$, we obtain $\delta^{(k_1, k_2)} = A$ if $(M_0)_{k_1, k_2} = 1$ and $\delta^{(k_1, k_2)} = A^T$ if $(M_0)_{k_1, k_2} = 0$.
+\end{enumerate}
+Define the $(K_{\mathrm{p}} e_2) \times (K_{\mathrm{p}} e_2)$ directed corner matrix $M_{\mathrm{dir}} \in \F_2[w_0, \dots, w_{K_{\mathrm{p}} - 1}]^{(K_{\mathrm{p}} e_2) \times (K_{\mathrm{p}} e_2)}$ by
+\[
+  (M_{\mathrm{dir}})_{(k_1, m_1), (k_2, m_2)}
+  := \one\bigl[\{k_1, k_2\} \in E(G_{e_2}) \text{ and } (M_0)_{k_1, k_2} = 1\bigr]\, (w_{k_1} + w_{k_2})^3 w_{k_2}^{m_1} w_{k_1}^{m_2}.
+\]
+Then $M_{\mathrm{dir}} + M_{\mathrm{dir}}^T = D^{(e_2)}(G_{e_2})$ identically, and indexing rows and columns by $((k, m), t)$ expresses $D^{(e_2)}(L; P_0, \dots, P_{K_{\mathrm{p}} - 1})$ as the exact Kronecker pencil
+\[
+  D^{(e_2)}(L; P_0, \dots, P_{K_{\mathrm{p}} - 1}) = M_{\mathrm{dir}} \otimes A + M_{\mathrm{dir}}^T \otimes A^T.
+\]
+Evaluating $\det_{\F_2[\lambda]}(\lambda A + A^T) = (\lambda + 1)^s$ at $\lambda = 0$ gives $\det_{\F_2} A = 1$, so $X := A^T A^{-1} \in \GL_s(\F_2)$ has characteristic polynomial $\det(\lambda I_s + X) = (\det A)^{-1}\det(\lambda A + A^T) = (\lambda + 1)^s$ in $\F_2[\lambda]$. Because all eigenvalues of $X$ equal $1 \in \F_2$, $X$ is unipotent and therefore triangularizable \emph{over $\F_2$}: there exists $S \in \GL_s(\F_2)$ such that $S^{-1} X S = U$ is upper unitriangular. Factoring $I_{K_{\mathrm{p}} e_2} \otimes A$ on the right, conjugating by $I_{K_{\mathrm{p}} e_2} \otimes S$, and permuting the tensor indices from $((k, m), t)$ to $(t, (k, m))$ transforms $M_{\mathrm{dir}} \otimes I_s + M_{\mathrm{dir}}^T \otimes U$ into an upper block-triangular matrix with $s$ diagonal $(K_{\mathrm{p}} e_2) \times (K_{\mathrm{p}} e_2)$ blocks each equal to $M_{\mathrm{dir}} + M_{\mathrm{dir}}^T = D^{(e_2)}(G_{e_2})$. Therefore, identically in $\F_2[w_0, \dots, w_{K_{\mathrm{p}} - 1}]$,
+\[
+  \det D^{(e_2)}(L; P_0, \dots, P_{K_{\mathrm{p}} - 1})
+  = (\det A)^{K_{\mathrm{p}} e_2}\Bigl(\det D^{(e_2)}(G_{e_2})\Bigr)^s
+  = \Bigl(\det D^{(e_2)}(G_{e_2})\Bigr)^{m - 1} \not\equiv 0
+\]
+by Theorem~\ref{thm:all-e2-corner}. Applying Theorem~\ref{thm:zero-bulk}(1) and Lemma~\ref{lem:bridge}(c) completes the proof. (Corroborated across all $e_2 = 1, \dots, 8$, $m \in \{2, 4\}$, arbitrary random $M_0$ with Seidel switching, plus direct full $B^{(3)}_{N, L}$ checks at $N = 8, 10, 12, 14$ in \texttt{verify\_conjd\_all\_e2\_infinite\_pure.py}, \S4.)
+\end{proof}
 
 %=============================================================================
 \section{Crossing-Number Consequences, Verification Suite, and Disclosure}
@@ -2299,12 +2652,12 @@ In the single-grid construction~\eqref{eq:dimS}, $l = 2$ is the exact threshold 
 \subsection{Standalone zero-SAT verification suite and honest disclosure}
 \label{subsec:verification}
 
-All computational certificates and algebraic corroborations are packaged in twenty-three standalone pure-Python standard-library scripts inside \texttt{verifiers/}: twenty-two Conjecture~D verifiers (including \texttt{verify\_\allowbreak conjd\_\allowbreak zero\_\allowbreak bulk\_\allowbreak and\_\allowbreak e2\_\allowbreak 3\_\allowbreak pure.py} for Section~\ref{sec:zero-bulk}) plus one optional finite-field corroboration script (\texttt{verify\_k2mn\_and\_alleven\_3axis.py}) for Corollary~\ref{cor:k2mn-harborth} (checking~\eqref{eq:dimS} for $1 \le m, N \le 60$ and verifying $\Omega_D$-isotropy and full rank $\operatorname{rank}(\mathrm{ev}_D|_{S(2, m, N)}) = H(2, m, N)$ over $\F_{2^{16}}$ on $21$ explicit optimal and suboptimal straight-line drawings across $K_{2, 1, 3}$ through $K_{2, 5, 5}$). Running \texttt{python3 -B -O -W error run\_all\_conjd.py} executes the full suite (zero SAT solvers, zero third-party packages, zero \texttt{assert} statements, zero temporary files). Table~\ref{tab:verifiers} summarizes their roles and verified outputs.
+All computational certificates and algebraic corroborations are packaged in twenty-five standalone pure-Python standard-library scripts inside \texttt{verifiers/}: twenty-four Conjecture~D verifiers (including \texttt{verify\_\allowbreak conjd\_\allowbreak zero\_\allowbreak bulk\_\allowbreak and\_\allowbreak e2\_\allowbreak 3\_\allowbreak pure.py} for Section~\ref{sec:zero-bulk}, \texttt{verify\_\allowbreak conjd\_\allowbreak all\_\allowbreak q\_\allowbreak m3\_\allowbreak blowups\_\allowbreak pure.py} for Section~\ref{sec:all-q-m3}, and \texttt{verify\_\allowbreak conjd\_\allowbreak all\_\allowbreak e2\_\allowbreak infinite\_\allowbreak pure.py} for Section~\ref{sec:all-e2}) plus one optional finite-field corroboration script (\texttt{verify\_k2mn\_and\_alleven\_3axis.py}) for Corollary~\ref{cor:k2mn-harborth} (checking~\eqref{eq:dimS} for $1 \le m, N \le 60$ and verifying $\Omega_D$-isotropy and full rank $\operatorname{rank}(\mathrm{ev}_D|_{S(2, m, N)}) = H(2, m, N)$ over $\F_{2^{16}}$ on $21$ explicit optimal and suboptimal straight-line drawings across $K_{2, 1, 3}$ through $K_{2, 5, 5}$). Running \texttt{python3 -B -O -W error run\_all\_conjd.py} executes the full suite (zero SAT solvers, zero third-party packages, zero \texttt{assert} statements, zero temporary files). Table~\ref{tab:verifiers} summarizes their roles and verified outputs.
 
 \begin{table}[ht]
 \centering
 \footnotesize
-\caption{Standalone pure-stdlib scripts in \texttt{verifiers/} ($23$ scripts: $22$ Conjecture~D verifiers + $1$ optional $K_{2, m, N}$ corroboration, zero SAT).}
+\caption{Standalone pure-stdlib scripts in \texttt{verifiers/} ($25$ scripts: $24$ Conjecture~D verifiers + $1$ optional $K_{2, m, N}$ corroboration, zero SAT).}
 \label{tab:verifiers}
 \setlength{\tabcolsep}{2.8pt}
 \begin{tabular}{@{}lcl>{\raggedright\arraybackslash}p{6.8cm}@{}}
@@ -2334,6 +2687,8 @@ Script / Suffix & Target & Proof Role & Key Certified Checks \\
 \texttt{n16\_85\_engines} & $16,(8,5)$ & Engines + $\F_{32}$ (part.) & Multi-target $42/40$ + peel; $10/10$ blowups $B B^{-1} = I_{40}$ \\
 \texttt{k2mn\_3axis}$^\dagger$ & $K_{2,m,N}$ & Corrob.\ (pure) & $\dim S{=}H$ ($1{\le}m,N{\le}60$); $21$ $\F_{2^{16}}$ drawings ($K_{2,1,3}$--$K_{2,5,5}$) \\
 \texttt{zero\_bulk\_and\_e2\_3} & Sec.~\ref{sec:zero-bulk} & \textbf{Proof} (certs + $\F_4(\tau)$) & $+1$ deriv.; $63/64$, $1{,}695/1{,}858$, $K_7/K_8$, $8/8$ blowups; $S_{1,6}{=}S_{1,2}$ \\
+\texttt{all\_q\_m3\_blowups} & Sec.~\ref{sec:all-q-m3} & Corrob.\ (pure) & Parity $2m{\le}10$; twin scalings; $6{\times}6$ Pf; $12$ blowups ($N{\le}24$) \\
+\texttt{all\_e2\_infinite} & Sec.~\ref{sec:all-e2} & Corrob.\ (pure) & $T_n$ ($n{\le}20$); $\F_{2^{12}}$ Fourier; $U_s$ pencil; $e_2{=}1\text{--}8$ ($N{\le}44$) \\
 \bottomrule
 \end{tabular}
 \smallskip\\
@@ -2344,8 +2699,8 @@ Script / Suffix & Target & Proof Role & Key Certified Checks \\
 \noindent\textbf{Methodological attribution, scope, dependencies, and AI-assistance disclosure.}
 \begin{itemize}
   \item \emph{Methodological attribution:} The characteristic-$2$ polynomial isotropy framework used here builds directly on the polynomial / Lagrange-weight method originated by OpenAI~(2026) and on the characteristic-$2$ edge-chain formulation, red--blue resolution pairing, and local-detector architecture of Schaefer and \v{S}tefankovi\v{c}~\cite{SS} (\texttt{arXiv:2611.21516v1}), which in turn acknowledges the foundational edge-chain crossing theory of Tutte~\cite{Tut}.
-  \item \emph{Dependencies:} Theorems~\ref{thm:main-e2}, \ref{thm:main-e3}, and~\ref{thm:main-e4} (and Corollary~\ref{cor:main-iocr}(a)) are algebraic theorems over $\F_2(w_1, \dots, w_N)$ that are self-contained relative to the balanced base case $|e_1 - e_2| \le 1$ of~\cite[Theorem~3]{SS}, \cite[Lemmas~6.2 and~6.4]{SS}, Edmonds' matroid-union theorem, and R\'edei's theorem. The $\iocr$ bounds in Corollary~\ref{cor:main-iocr}(b) and Corollary~\ref{cor:k2mn-harborth} use~\cite[Lemma~3.1, Corollary~3.1, and Theorem~3]{SS} (and~\cite{Har71,GHLPRY17}). By contrast, Theorem~\ref{thm:main-trans-cr} (Section~\ref{sec:transitive}) gives self-contained lower-bound proofs of $\crnum(K_{l, m, N}) \ge \dim_{\mathbb{K}} S(l, m, N)$, classical Zarankiewicz $\crnum(K_{m, N}) = Z(m, N)$, and classical Harborth $\crnum(K_{2, m, N}) = H(2, m, N)$ (combined with published straight-line upper bounds~\cite{Kle,Har71,GHLPRY17}) without relying on~\cite{SS}.
-  \item \emph{Pure mathematics vs.\ exact computation:} Every theorem in Section~\ref{sec:e2}, Sections~\ref{subsec:n12}--\ref{subsec:n13}, Section~\ref{sec:transitive}, Corollary~\ref{cor:k2mn-harborth}, and Theorems~\ref{thm:ext-deriv}, \ref{thm:zero-bulk}(1)--(3), \ref{thm:t2m-c3}, and~\ref{thm:two-target-ss} (with the symbolic $\F_4(\tau)^{6\times 6}$ cycle $S_{1, 6} = S_{1, 2}$ independently re-checked in \texttt{verify\_\allowbreak conjd\_\allowbreak zero\_\allowbreak bulk\_\allowbreak and\_\allowbreak e2\_\allowbreak 3\_\allowbreak pure.py}) is pure mathematics. All computational steps use exact integer, rational-function, and finite-field ($\F_4, \F_{16}, \F_{32}, \F_{2^{16}}$) arithmetic in pure standard-library Python without SAT solvers.
+  \item \emph{Dependencies:} Theorems~\ref{thm:main-e2}, \ref{thm:main-e3}, and~\ref{thm:main-e4} (and Corollary~\ref{cor:main-iocr}(a)) are algebraic theorems over $\F_2(w_1, \dots, w_N)$ that are self-contained relative to the balanced base case $|e_1 - e_2| \le 1$ of~\cite[Theorem~3]{SS}, \cite[Lemmas~6.2 and~6.4]{SS}, Edmonds' matroid-union theorem, and R\'edei's theorem. The $\iocr$ bounds in Corollary~\ref{cor:main-iocr}(b) and Corollary~\ref{cor:k2mn-harborth} use~\cite[Lemma~3.1, Corollary~3.1, and Theorem~3]{SS} (and~\cite{Har71,GHLPRY17}). By contrast, Theorem~\ref{thm:main-trans-cr} (Section~\ref{sec:transitive}) gives self-contained lower-bound proofs of $\crnum(K_{l, m, N}) \ge \dim_{\mathbb{K}} S(l, m, N)$, classical Zarankiewicz $\crnum(K_{m, N}) = Z(m, N)$, and classical Harborth $\crnum(K_{2, m, N}) = H(2, m, N)$ (combined with published straight-line upper bounds~\cite{Kle,Har71,GHLPRY17}) without relying on~\cite{SS}; likewise, Theorems~\ref{thm:main-all-q-m3} and~\ref{thm:main-all-e2} (Sections~\ref{sec:all-q-m3}--\ref{sec:all-e2}) are $100\%$ self-contained algebraic theorems over $\F_2(w_1, \dots, w_N)$ requiring neither~\cite{SS} nor computer search.
+  \item \emph{Pure mathematics vs.\ exact computation:} Every theorem in Section~\ref{sec:e2}, Sections~\ref{subsec:n12}--\ref{subsec:n13}, Section~\ref{sec:transitive}, Corollary~\ref{cor:k2mn-harborth}, Theorems~\ref{thm:ext-deriv}, \ref{thm:zero-bulk}(1)--(3), \ref{thm:t2m-c3}, and~\ref{thm:two-target-ss} (with the symbolic $\F_4(\tau)^{6\times 6}$ cycle $S_{1, 6} = S_{1, 2}$ independently re-checked in \texttt{verify\_\allowbreak conjd\_\allowbreak zero\_\allowbreak bulk\_\allowbreak and\_\allowbreak e2\_\allowbreak 3\_\allowbreak pure.py}), and every lemma and theorem in Sections~\ref{sec:all-q-m3} and~\ref{sec:all-e2} (corroborated by Steps~24 and~25 of Table~\ref{tab:verifiers}) is pure mathematics. All computational steps use exact integer, rational-function, and finite-field ($\F_4, \F_{16}, \F_{32}, \F_{2^{12}}, \F_{2^{16}}$) arithmetic in pure standard-library Python without SAT solvers.
   \item \emph{Origin and review status:} This manuscript and its verification suite were developed with AI assistance and independently checked by an automated referee; \emph{no human mathematician has refereed this manuscript yet}. Independent human review of both the proofs and the standalone verification scripts is warmly invited.
 \end{itemize}
 
