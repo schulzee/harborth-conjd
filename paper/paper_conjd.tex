@@ -16,6 +16,17 @@
 \emergencystretch=3em
 \raggedbottom
 
+\makeatletter
+\def\@setabstracta{%
+  \ifvoid\abstractbox
+  \else
+    \skip@18\p@ \advance\skip@-\lastskip
+    \advance\skip@-\baselineskip \vskip\skip@
+    \unvbox\abstractbox
+  \fi
+}
+\makeatother
+
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -48,9 +59,10 @@
 \newcommand{\Bform}{\mathcal{B}}
 
 \title[Unbalanced Tournament Detectors for Harborth's Conjecture]{%
-  Unbalanced Tournament Detectors for Harborth's Conjecture:\\
-  All $e_2 \le 2$, Zero-SAT $e_2 \in \{3, 4\}$ Through $N = 21$, Universal Transitive Detectors,\\
-  Zero-Bulk Coalescing, Arbitrary-Quotient $e_2 = 3$ Blowups, and All-$e_2$ Infinite Families%
+  Unbalanced Tournament Detectors for Harborth's\\
+  Conjecture: All $e_2 \le 2$, Zero-SAT $e_2 \in \{3, 4\}$ Through $N = 21$,\\
+  Universal Transitive Detectors, Zero-Bulk Coalescing,\\
+  Arbitrary-Quotient $e_2 = 3$ Blowups, and All-$e_2$ Infinite Families%
 }
 
 \author{Thomas Schulze}
@@ -59,13 +71,14 @@
 \begin{document}
 
 \begin{abstract}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}%
 Motivated by the characteristic-$2$ polynomial method for $\crnum(K_{l, m, N})$ and $\iocr(K_{l, m, N})$ of complete tripartite graphs, we investigate the tournament-weighted bivariate bilinear form
 \[
   \Bform_{N, L}(f, g)
   := \sum_{\substack{p, q \in V \\ p \ne q}} L_{p, q}\,\lambda_p^{(V)}\lambda_q^{(V)}(w_p - w_q)\, f(w_p, w_q)\, g(w_q, w_p)
 \]
 on rectangular boxes $\Pbox_{e_1, e_2} \subset \F_2(w_1, \dots, w_N)[X, Y]$ ($e_1 + e_2 = N - 3$), extending the balanced detector $|e_1 - e_2| \le 1$ of Schaefer and \v{S}tefankovi\v{c} (2026, \texttt{arXiv:2611.21516v1}) to arbitrary imbalance (\textbf{Conjecture~D}). We establish seven main results without SAT solvers:
-\begin{enumerate}
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\topsep}{1pt}\setlength{\parsep}{0pt}
   \item \emph{All $\min(e_1, e_2) \le 2$ ($N \ge 5$, Theorem~\ref{thm:main-e2}):} complete computer-free resolution of Conjecture~D across all four residue classes $N \bmod 4$ and all $|e_1 - e_2| \le 2$.
   \item \emph{All $e_2 \in \{3, 4\}$ through $N = 21$ and $e_2 = 5$ advances (Theorems~\ref{thm:main-e3}--\ref{thm:main-e4}, Proposition~\ref{prop:n16-85-engines}):} complete zero-SAT resolution of every $e_2 \le 4$ box for $N \le 21$ (pure math for $N = 12, 13$; exact reductions and every-leaf $\F_{16}/\F_{32}$ matrix-inverse certifications for $N \in \{14, \dots, 21\}$), plus $e_2 = 5$ closures at $N = 17, 18$ (completing all of $N \le 15$ and $N = 17$) and multi-target engines plus $10/10$ $\F_{32}$ blowup certificates for $N = 16, (8, 5)$.
   \item \emph{Tripartite $\iocr$ and $K_{2, m, N}$ Harborth equality (Corollaries~\ref{cor:main-iocr}--\ref{cor:k2mn-harborth}):} conditional on~\cite[Lemma~3.1, Corollary~3.1, Theorem~3]{SS}, $\iocr(K_{l, m, N}) \ge \dim S(l, m, N)$ holds for $N \le 15$, $N = 17$, and upgraded ranges at $N \in \{16, 18\text{--}21\}$, with full $\iocr(K_{2, m, N}) = \crnum(K_{2, m, N}) = \rcrnum(K_{2, m, N}) = H(2, m, N)$ for all $m, N \ge 1$.
@@ -79,8 +92,14 @@ All computational steps and algebraic corroborations are verified from scratch b
 
 \maketitle
 
+\newpage
 \noindent\textbf{Origin and review status.}
 This manuscript and its accompanying verification suite were developed with AI assistance and independently checked by an automated referee; \emph{no human mathematician has refereed this manuscript yet}. All computational components are explicitly separated from the pure-mathematics theorems and are directly reproducible via the standalone verification bundle (Section~\ref{sec:consequences}).
+
+\medskip
+\setcounter{tocdepth}{2}
+{\small\tableofcontents}
+\newpage
 
 %=============================================================================
 \section{Introduction and Main Results}
@@ -260,7 +279,28 @@ Throughout Sections~\ref{sec:prelim}--\ref{sec:e4}, we work over $K = \F_2(w_1, 
   \qquad
   \lambda_u^{(U)} := \prod_{v \in U \setminus \{u\}} (w_u + w_v)^{-1}.
 \]
-We abbreviate $B^{(3)}_{U, L|_U}$ for~\eqref{eq:B3-def} restricted to $U$, and for univariate polynomials $p(X), q(X)$ we write $B^{(3)}_{U, L|_U}(p, q) := \sum_{u, v \in U, L_{u,v}=1} \lambda_u^{(U)}\lambda_v^{(U)}(w_u + w_v)^3 p(w_u) q(w_v)$.
+We abbreviate $B^{(3)}_{U, L|_U}$ for~\eqref{eq:B3-def} restricted to $U$, and for univariate polynomials $p(X), q(X)$ we write $B^{(3)}_{U, L|_U}(p, q) := \sum_{u, v \in U, L_{u,v}=1} \lambda_u^{(U)}\lambda_v^{(U)}(w_u + w_v)^3 p(w_u) q(w_v)$. Table~\ref{tab:notation} collects the recurring symbols used throughout the paper.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Quick reference to recurring notation.}
+\label{tab:notation}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{10.8cm}@{}}
+\toprule
+Symbol & Definition / Meaning \\
+\midrule
+$L$, $L^{\mathrm{op}}$, $\Seidel(A)(L)$ & $N$-vertex tournament ($L_{p,q}+L_{q,p}=1$ for $p \ne q$), reversal, Seidel switch on $A \subseteq V$ \\
+$K$, $w_p$, $V(U)$, $\lambda_u^{(U)}$ & $\F_2(w_1,\dots,w_N)$, nodes, $\prod_{\{u,v\}\subset U}(w_u+w_v)$, Lagrange weights $\prod_{v\in U\setminus\{u\}}(w_u+w_v)^{-1}$ \\
+$\Pbox_{e_1,e_2}$ & Bidegree box $\operatorname{span}_K\{X^i Y^j : 0\le i\le e_1,\; 0\le j\le e_2\}$ with $e_1+e_2=N-3$ \\
+$\Bform_{N,L}$ & Tournament-weighted bilinear form~\eqref{eq:B-def} on $\Pbox_{e_1,e_2}$ \\
+$B^{(3)}_{N,L}$, $\mathcal{N}_{N,L}$ & Diagonal-reduced alternating form~\eqref{eq:B3-def} on $\Pbox_{e_1-1,e_2-1}$ and bordered matrix~\eqref{eq:N-def} \\
+$Q[M_1,\dots,M_m]$, $C_3$, $T_n$ & Tournament blowup of quotient $Q$ by modules $M_r$; cyclic $3$-cycle; transitive $n$-tournament \\
+$Z(m,n)$, $H(l,m,N)$, $S(l,m,N)$ & Zarankiewicz value, Harborth value, and tripartite polynomial space~\eqref{eq:dimS} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{lemma}[Lagrange moment identities]
 \label{lem:lagrange}
@@ -2652,7 +2692,7 @@ In the single-grid construction~\eqref{eq:dimS}, $l = 2$ is the exact threshold 
 \subsection{Standalone zero-SAT verification suite and honest disclosure}
 \label{subsec:verification}
 
-All computational certificates and algebraic corroborations are packaged in twenty-five standalone pure-Python standard-library scripts inside \texttt{verifiers/}: twenty-four Conjecture~D verifiers (including \texttt{verify\_\allowbreak conjd\_\allowbreak zero\_\allowbreak bulk\_\allowbreak and\_\allowbreak e2\_\allowbreak 3\_\allowbreak pure.py} for Section~\ref{sec:zero-bulk}, \texttt{verify\_\allowbreak conjd\_\allowbreak all\_\allowbreak q\_\allowbreak m3\_\allowbreak blowups\_\allowbreak pure.py} for Section~\ref{sec:all-q-m3}, and \texttt{verify\_\allowbreak conjd\_\allowbreak all\_\allowbreak e2\_\allowbreak infinite\_\allowbreak pure.py} for Section~\ref{sec:all-e2}) plus one optional finite-field corroboration script (\texttt{verify\_k2mn\_and\_alleven\_3axis.py}) for Corollary~\ref{cor:k2mn-harborth} (checking~\eqref{eq:dimS} for $1 \le m, N \le 60$ and verifying $\Omega_D$-isotropy and full rank $\operatorname{rank}(\mathrm{ev}_D|_{S(2, m, N)}) = H(2, m, N)$ over $\F_{2^{16}}$ on $21$ explicit optimal and suboptimal straight-line drawings across $K_{2, 1, 3}$ through $K_{2, 5, 5}$). Running \texttt{python3 -B -O -W error run\_all\_conjd.py} executes the full suite (zero SAT solvers, zero third-party packages, zero \texttt{assert} statements, zero temporary files). Table~\ref{tab:verifiers} summarizes their roles and verified outputs.
+All computational certificates and algebraic corroborations are packaged in twenty-five standalone pure-Python standard-library scripts inside \texttt{verifiers/}: twenty-four Conjecture~D verifiers (including \texttt{verify\_\allowbreak conjd\_\allowbreak zero\_\allowbreak bulk\_\allowbreak and\_\allowbreak e2\_\allowbreak 3\_\allowbreak pure.py} for Section~\ref{sec:zero-bulk}, \texttt{verify\_\allowbreak conjd\_\allowbreak all\_\allowbreak q\_\allowbreak m3\_\allowbreak blowups\_\allowbreak pure.py} for Section~\ref{sec:all-q-m3}, and \texttt{verify\_\allowbreak conjd\_\allowbreak all\_\allowbreak e2\_\allowbreak infinite\_\allowbreak pure.py} for Section~\ref{sec:all-e2}) plus one optional finite-field corroboration script (\texttt{verify\_\allowbreak k2mn\_\allowbreak and\_\allowbreak alleven\_\allowbreak 3axis.py}) for Corollary~\ref{cor:k2mn-harborth} (checking~\eqref{eq:dimS} for $1 \le m, N \le 60$ and verifying $\Omega_D$-isotropy and full rank $\operatorname{rank}(\mathrm{ev}_D|_{S(2, m, N)}) = H(2, m, N)$ over $\F_{2^{16}}$ on $21$ explicit optimal and suboptimal straight-line drawings across $K_{2, 1, 3}$ through $K_{2, 5, 5}$). Running \texttt{python3 -B -O -W error run\_all\_conjd.py} executes the full suite (zero SAT solvers, zero third-party packages, zero \texttt{assert} statements, zero temporary files). Table~\ref{tab:verifiers} summarizes their roles and verified outputs.
 
 \begin{table}[ht]
 \centering
